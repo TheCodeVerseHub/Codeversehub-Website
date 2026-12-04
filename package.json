@@ -25,14 +25,14 @@
     "tailwind-merge": "^3.7.0"
   },
   "devDependencies": {
-    "@netlify/plugin-nextjs": "^5.16.8",
+    "@netlify/plugin-nextjs": "^5.16.9",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.4.6",
-    "shadcn": "^4.23.0",
+    "shadcn": "^4.23.1",
     "tailwindcss": "^4",
     "typescript": "^7"
   }
