@@ -103,11 +103,11 @@ function FlowCard({
   return (
     <div className="cvh-flow-card card p-5 group">
       <div className="flex items-center gap-3 mb-3">
-        <span className="h-10 w-10 shrink-0 flex items-center justify-center border border-[#1a1a1a] bg-[#090909] font-mono text-[0.625rem] text-[#22d3ee]">
+        <span className="h-10 w-10 shrink-0 flex items-center justify-center border border-[#1a1a1a] bg-[#090909] font-mono text-[0.625rem] text-[#3b82f6]">
           {String(index + 1).padStart(2, "0")}
         </span>
         <div className="w-8 h-8 flex items-center justify-center border border-[#1a1a1a] bg-[rgba(255,255,255,0.03)] transition-all duration-300 group-hover:scale-110">
-          <Icon className="w-4 h-4 text-[#22d3ee]" />
+          <Icon className="w-4 h-4 text-[#3b82f6]" />
         </div>
         <h3 className="font-heading text-sm font-semibold text-white">
           {step.title}
@@ -137,23 +137,23 @@ export default function OpenSourceJourney() {
       <div className="section-divider mb-0" />
       <div className="section-container pt-10 md:pt-12">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-10">
+          <div className="text-left mb-10">
             <span className="section-label mb-6">Open Source</span>
             <h2
               id="journey-heading"
-              className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5"
+              className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4"
             >
               <ShinyText
                 text="Your open source journey"
-                shineColor="#ffffff"
-                color="#ffffff"
+                shineColor="#fefefe"
+                color="#fefefe"
                 speed={5}
                 spread={150}
                 direction="left"
                 yoyo={true}
               />
             </h2>
-            <p className="text-base md:text-lg text-[#666666] leading-relaxed max-w-2xl mx-auto">
+            <p className="text-base md:text-lg text-[#666666] leading-relaxed max-w-2xl">
               From first hello to maintainer, here is exactly how a member goes
               from lurker to shipping maintainer at The CodeVerse Hub.
             </p>
@@ -215,7 +215,7 @@ export default function OpenSourceJourney() {
                     className="card p-6 group text-center"
                   >
                     <div className="w-10 h-10 flex items-center justify-center mx-auto mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] transition-all duration-300 group-hover:scale-110">
-                      <Icon className="w-5 h-5 text-[#22d3ee]" />
+                      <Icon className="w-5 h-5 text-[#3b82f6]" />
                     </div>
                     <h3 className="font-heading text-sm font-semibold text-white mb-2">
                       {principle.title}

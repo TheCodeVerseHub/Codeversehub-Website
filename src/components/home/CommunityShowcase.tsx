@@ -32,29 +32,28 @@ export default function CommunityShowcase() {
     <section className="section-spacing" aria-labelledby="showcase-heading">
       <div className="section-divider mb-0" />
       <div className="section-container pt-10 md:pt-12">
-        <div className="text-center mb-10">
-          <span className="section-label mb-6">Showcase</span>
+        <div className="text-left mb-10">
           <h2
             id="showcase-heading"
-            className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5"
+            className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4"
           >
             <ShinyText
               text="Built by members"
-              shineColor="#ffffff"
-              color="#ffffff"
+              shineColor="#fefefe"
+              color="#fefefe"
               speed={5}
               spread={150}
               direction="left"
               yoyo={true}
             />
           </h2>
-          <p className="text-[#666666] text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+          <p className="text-[#a1a1aa] text-base md:text-lg leading-relaxed">
             What the community ships. Real projects, real people, real builds.
           </p>
         </div>
 
         {showcases.length > 0 ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl">
             {showcases.map((item) => (
               <article key={item.id} className="card p-6 group flex flex-col">
                 <div className="aspect-[16/9] mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] flex items-center justify-center overflow-hidden">
@@ -125,7 +124,7 @@ export default function CommunityShowcase() {
           </div>
         ) : (
           /* Honest placeholder no invented projects. */
-          <div className="grid gap-4 sm:grid-cols-3 max-w-5xl mx-auto">
+          <div className="grid gap-4 sm:grid-cols-3 max-w-5xl">
             {[0, 1, 2].map((i) => (
               <div
                 key={i}

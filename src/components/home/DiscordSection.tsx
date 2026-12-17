@@ -91,25 +91,25 @@ export default function DiscordSection() {
     <section className="section-spacing" aria-labelledby="discord-heading">
       <div className="section-divider mb-0" />
       <div className="section-container cvh-wide pt-10 md:pt-12">
-        <div className="text-center mb-10">
+        <div className="text-left mb-10">
           <span className="section-label mb-6">The Discord</span>
           <h2
             id="discord-heading"
-            className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5"
+            className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4"
           >
             <ShinyText
               text="What happens inside"
-              shineColor="#ffffff"
-              color="#ffffff"
+              shineColor="#fefefe"
+              color="#fefefe"
               speed={5}
               spread={150}
               direction="left"
               yoyo={true}
             />
             <br />
-            <span className="text-[#22d3ee]">the Discord</span>
+            <span className="text-[#3b82f6]">the Discord</span>
           </h2>
-          <p className="text-[#666666] text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="text-[#666666] text-base md:text-lg max-w-2xl leading-relaxed">
             It is not a chat room with a code channel bolted on. Every space in
             the server exists to move you from asking questions to shipping
             software.
@@ -126,7 +126,7 @@ export default function DiscordSection() {
             return (
               <div className="card p-6 group flex flex-col">
                 <div className="w-10 h-10 flex items-center justify-center mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] transition-all duration-300 group-hover:scale-110">
-                  <Icon className="w-5 h-5 text-[#22d3ee]" />
+                  <Icon className="w-5 h-5 text-[#3b82f6]" />
                 </div>
                 <h3 className="font-heading text-sm font-semibold text-white mb-2">
                   {area.title}
@@ -134,7 +134,7 @@ export default function DiscordSection() {
                 <p className="text-[0.8125rem] text-[#666666] leading-relaxed flex-1">
                   {area.description}
                 </p>
-                <p className="mt-4 pt-3 border-t border-[#1a1a1a] text-[0.6875rem] font-mono text-[#22d3ee]/70 leading-relaxed">
+                <p className="mt-4 pt-3 border-t border-[#1a1a1a] text-[0.6875rem] font-mono text-[#3b82f6]/70 leading-relaxed">
                   {area.why}
                 </p>
               </div>
@@ -143,7 +143,7 @@ export default function DiscordSection() {
         />
 
         {/* Audience strip (absorbed from the old "Who Is This For" section) */}
-        <div className="max-w-5xl mx-auto mt-10">
+        <div className="max-w-5xl mt-10">
           <p className="text-center text-[0.6875rem] font-mono text-white/30 tracking-widest uppercase mb-5">
             Who it&apos;s for
           </p>

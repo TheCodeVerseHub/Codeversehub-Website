@@ -17,7 +17,7 @@ interface GradientTextProps {
 export default function GradientText({
   children,
   className = '',
-  colors = ['#ffffff', '#afafaf', '#666666'],
+  colors = ['#fefefe', '#afafaf', '#666666'],
   animationSpeed = 8,
   showBorder = false,
   direction = 'horizontal',

@@ -26,76 +26,22 @@ export default function Home() {
 
       {/* ─── MAIN CONTENT ──────────────────────────────── */}
       <main>
-        {/* Visual break: the stacks we work in */}
-        <ScrollReveal delay={100}>
-          <TechMarquee />
-        </ScrollReveal>
-
-        {/* Community stats live where possible */}
-        <ScrollReveal delay={150}>
-          <div className="section-divider" />
-        </ScrollReveal>
-        <ScrollReveal delay={200}>
-          <CommunityStats />
-        </ScrollReveal>
-
-        {/* Featured projects */}
-        <ScrollReveal delay={250}>
-          <FeaturedProjects />
-        </ScrollReveal>
-
-        {/* Latest GitHub activity */}
-        <ScrollReveal delay={300}>
-          <GitHubActivity />
-        </ScrollReveal>
-
-        {/* Community pillars */}
-        <ScrollReveal delay={350}>
-          <CommunityPillars />
-        </ScrollReveal>
-
-        {/* Inside the Discord */}
-        <ScrollReveal delay={400}>
-          <DiscordSection />
-        </ScrollReveal>
-
-        {/* Recent community showcases */}
-        <ScrollReveal delay={450}>
-          <CommunityShowcase />
-        </ScrollReveal>
-
-        {/* Open source journey */}
-        <ScrollReveal delay={500}>
-          <OpenSourceJourney />
-        </ScrollReveal>
-
-        {/* Testimonials (placeholder until collected) */}
-        <ScrollReveal delay={550}>
-          <Testimonials />
-        </ScrollReveal>
-
-        {/* The people behind the work */}
+        {/* Remove unnecessary fade animations and keep only what communicates */}
+        <CommunityStats />
+        <FeaturedProjects />
+        <GitHubActivity />
+        <CommunityPillars />
+        <DiscordSection />
+        <CommunityShowcase />
+        <OpenSourceJourney />
+        <Testimonials />
         <Contributors />
-
-        {/* FAQ */}
-        <ScrollReveal delay={600}>
-          <FAQ />
-        </ScrollReveal>
-
-        {/* Join CTA */}
-        <ScrollReveal delay={650}>
-          <JoinCTA />
-        </ScrollReveal>
-
-        {/* Contact */}
-        <ScrollReveal delay={700}>
-          <ContactSection />
-        </ScrollReveal>
+        <FAQ />
+        <JoinCTA />
+        <ContactSection />
       </main>
 
-      <ScrollReveal delay={750}>
         <Footer />
-      </ScrollReveal>
     </div>
   );
 }

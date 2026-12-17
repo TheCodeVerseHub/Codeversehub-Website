@@ -5,32 +5,39 @@
    Black / White only.
    ═══════════════════════════════════════════════════════ */
 @theme inline {
-    --font-heading: "Space Grotesk", system-ui, sans-serif;
+    /* Characterful heading font with personality */
+    --font-heading: "Bodoni Moda", "Playfair Display", serif;
     --font-sans: "Geist", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", monospace;
     --font-pixel: "Geist Pixel", monospace;
 
-    --color-background: #050505;
-    --color-foreground: #ffffff;
-    --color-muted: #090909;
-    --color-muted-foreground: #666666;
-    --color-accent: #ffffff;
-    --color-accent-foreground: #050505;
-    --color-border: #1a1a1a;
-    --color-ring: #ffffff;
-    --color-cyan: #22d3ee;
+    /* Custom color palette - less saturated, more refined */
+    --color-background: #030305;
+    --color-foreground: #fefefe;
+    --color-muted: #060608;
+    --color-muted-foreground: #7a7a7a;
+    --color-accent: #38bdf8; /* Less saturated than neon cyan */
+    --color-accent-foreground: #020204;
+    --color-border: #161618;
+    --color-ring: #4a90e2; /* Soft blue instead of neon */
+    --color-cyan: #3b82f6; /* Muted cyan */
+    --color-green: #10b981; /* Soft green instead of acid */
+    --color-purple: #8b5cf6; /* Muted purple */
+    --color-orange: #f59e0b; /* Warm orange instead of acid */
 
-    --color-bg-primary: #050505;
-    --color-bg-secondary: #090909;
-    --color-bg-elevated: #111111;
-    --color-bg-card: #0a0a0a;
+    /* Custom semantic color palette */
+    --color-bg-primary: #030305;
+    --color-bg-secondary: #060608;
+    --color-bg-elevated: #0a0a0c;
+    --color-bg-card: #050507;
 
-    --color-text-primary: #ffffff;
-    --color-text-secondary: #afafaf;
-    --color-text-muted: #666666;
+    --color-text-primary: #fefefe;
+    --color-text-secondary: #a1a1aa; /* Better contrast than #afafaf */
+    --color-text-muted: #71717a;
 
-    --color-border-hover: #2a2a2a;
+    --color-border-hover: #27272a;
 
+    /* Radius scale */
     --radius-xs: 2px;
     --radius-sm: 3px;
     --radius-md: 4px;
@@ -42,16 +49,20 @@
    CSS Custom Properties
    ═══════════════════════════════════════════════════════ */
 :root {
-    --bg-primary: #050505;
-    --bg-secondary: #090909;
-    --bg-elevated: #111111;
-    --bg-card: #0a0a0a;
-    --text-primary: #ffffff;
-    --text-secondary: #afafaf;
-    --text-muted: #666666;
-    --accent: #ffffff;
-    --border: #1a1a1a;
-    --border-hover: #2a2a2a;
+    --bg-primary: #030305;
+    --bg-secondary: #060608;
+    --bg-elevated: #0a0a0c;
+    --bg-card: #050507;
+    --text-primary: #fefefe;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --accent: #38bdf8;
+    --border: #161618;
+    --border-hover: #27272a;
+    --color-cyan: #3b82f6;
+    --color-green: #10b981;
+    --color-purple: #8b5cf6;
+    --color-orange: #f59e0b;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -183,7 +194,7 @@
     font-size: 0.6875rem;
     font-weight: 500;
     letter-spacing: 0.06em;
-    color: #afafaf;
+    color: #a1a1aa;
     background: rgba(255, 255, 255, 0.03);
 }
 
@@ -191,7 +202,7 @@
     content: ">";
     font-size: 0.625rem;
     opacity: 0.6;
-    color: #22d3ee;
+    color: #3b82f6;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -232,7 +243,7 @@
 
 .btn-primary:hover {
     background: #afafaf;
-    border-color: #afafaf;
+    border-color: #a1a1aa;
 }
 
 .btn-primary:active {
@@ -248,7 +259,7 @@
     font-size: 0.8125rem;
     font-weight: 500;
     font-family: "Geist", system-ui, sans-serif;
-    color: #afafaf;
+    color: #a1a1aa;
     background: transparent;
     border: 1px solid #1a1a1a;
     cursor: pointer;
@@ -257,7 +268,7 @@
 }
 
 .btn-secondary:hover {
-    border-color: #666666;
+    border-color: #71717a;
     color: #ffffff;
 }
 
@@ -274,7 +285,7 @@
     font-size: 0.8125rem;
     font-weight: 500;
     font-family: "Geist", system-ui, sans-serif;
-    color: #666666;
+    color: #71717a;
     background: transparent;
     border: none;
     cursor: pointer;
@@ -289,7 +300,7 @@
 /* ═══════════════════════════════════════════════════════
    BACKGROUNDS
    ═══════════════════════════════════════════════════════ */
-.bg-grid {
+ {
     background-image:
         linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
@@ -563,7 +574,7 @@
     font-size: 0.6875rem;
     font-weight: 500;
     letter-spacing: 0.06em;
-    color: #afafaf;
+    color: #a1a1aa;
     background: rgba(255, 255, 255, 0.03);
 }
 
@@ -571,7 +582,7 @@
     content: ">";
     font-size: 0.625rem;
     opacity: 0.6;
-    color: #22d3ee;
+    color: #3b82f6;
 }
 
 .cvh-card {
@@ -606,7 +617,7 @@
 
 .cvh-btn-primary:hover {
     background: #afafaf;
-    border-color: #afafaf;
+    border-color: #a1a1aa;
 }
 
 .cvh-btn-primary:active {
@@ -622,7 +633,7 @@
     font-size: 0.8125rem;
     font-weight: 500;
     font-family: "Geist", system-ui, sans-serif;
-    color: #afafaf;
+    color: #a1a1aa;
     background: transparent;
     border: 1px solid #1a1a1a;
     cursor: pointer;
@@ -631,7 +642,7 @@
 }
 
 .cvh-btn-secondary:hover {
-    border-color: #666666;
+    border-color: #71717a;
     color: #ffffff;
 }
 
@@ -648,7 +659,7 @@
     font-size: 0.8125rem;
     font-weight: 500;
     font-family: "Geist", system-ui, sans-serif;
-    color: #666666;
+    color: #71717a;
     background: transparent;
     border: none;
     cursor: pointer;
@@ -721,7 +732,7 @@
 }
 
 .content-body a:hover {
-    color: #afafaf;
+    color: #a1a1aa;
 }
 
 .content-body strong {
@@ -850,7 +861,7 @@
     padding: 0.375rem 0.75rem;
     font-size: 0.8125rem;
     line-height: 1.4;
-    color: #666666;
+    color: #71717a;
     transition: all 0.15s ease;
     cursor: pointer;
     background: none;
@@ -859,7 +870,7 @@
 }
 
 .doc-toc-item:hover {
-    color: #afafaf;
+    color: #a1a1aa;
     background: rgba(255, 255, 255, 0.02);
 }
 
@@ -939,7 +950,7 @@
     --cvh-muted: #666666;
     --cvh-soft: #afafaf;
     --cvh-cream: #ffffff;
-    --cvh-accent: #22d3ee;
+    --cvh-accent: #3b82f6;
     --cvh-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -1295,7 +1306,7 @@
     bottom: 8px;
     font-family: "JetBrains Mono", monospace;
     font-size: 10px;
-    color: #666666;
+    color: #71717a;
 }
 
 .cvh-hero-sub {
@@ -1857,14 +1868,14 @@
     border: 1px solid #1a1a1a;
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.02);
-    color: #afafaf;
+    color: #a1a1aa;
     cursor: pointer;
     transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
 
 .cvh-carousel-controls button:hover {
-    border-color: #22d3ee;
-    color: #22d3ee;
+    border-color: #3b82f6;
+    color: #3b82f6;
     background: rgba(34, 211, 238, 0.06);
 }
 
@@ -1931,14 +1942,14 @@
     border: 1px solid #1a1a1a;
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.02);
-    color: #afafaf;
+    color: #a1a1aa;
     cursor: pointer;
     transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
 
 .cvh-inf-controls button:hover {
-    border-color: #22d3ee;
-    color: #22d3ee;
+    border-color: #3b82f6;
+    color: #3b82f6;
     background: rgba(34, 211, 238, 0.06);
 }
 
@@ -1982,7 +1993,7 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    color: #22d3ee;
+    color: #3b82f6;
 }
 
 .cvh-flow-arrow--left {
@@ -2010,7 +2021,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #22d3ee;
+    color: #3b82f6;
 }
 
 .cvh-flow-turn--right .cvh-flow-turn-inner { grid-column: 3; }
@@ -2060,7 +2071,7 @@
     border: 1px solid #1a1a1a;
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.03);
-    color: #afafaf;
+    color: #a1a1aa;
     transition:
         color 0.25s var(--cvh-ease, ease),
         border-color 0.25s var(--cvh-ease, ease),
@@ -2071,7 +2082,7 @@
 
 .cvh-contact-social:hover,
 .cvh-contact-social:focus-visible {
-    color: #22d3ee;
+    color: #3b82f6;
     border-color: rgba(34, 211, 238, 0.5);
     background: rgba(34, 211, 238, 0.07);
     transform: translateY(-2px);
@@ -2112,8 +2123,8 @@
     white-space: nowrap;
 }
 
-.cvh-map-eyebrow { color: #666666; }
-.cvh-map-count { color: #22d3ee; }
+.cvh-map-eyebrow { color: #71717a; }
+.cvh-map-count { color: #3b82f6; }
 
 .cvh-contact-map {
     position: relative;
@@ -2159,7 +2170,7 @@
     position: absolute;
     inset: 2px;
     border-radius: 50%;
-    background: #22d3ee;
+    background: #3b82f6;
     box-shadow:
         0 0 10px rgba(34, 211, 238, 0.9),
         0 0 22px rgba(34, 211, 238, 0.45);
@@ -2175,7 +2186,7 @@
     border: 1px solid rgba(34, 211, 238, 0.35);
     border-radius: 4px;
     background: #090909;
-    color: #22d3ee;
+    color: #3b82f6;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.625rem;
     line-height: 1;
@@ -2198,7 +2209,7 @@
 }
 
 .cvh-map-marker:focus-visible {
-    outline: 1px solid #22d3ee;
+    outline: 1px solid #3b82f6;
     outline-offset: 3px;
     border-radius: 50%;
 }
@@ -2220,7 +2231,7 @@
     margin-top: 16px;
     padding-top: 14px;
     border-top: 1px solid #1a1a1a;
-    color: #666666;
+    color: #71717a;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.625rem;
     letter-spacing: 0.1em;
@@ -2232,7 +2243,7 @@
     height: 6px;
     flex: 0 0 6px;
     border-radius: 50%;
-    background: #22d3ee;
+    background: #3b82f6;
     box-shadow: 0 0 8px rgba(34, 211, 238, 0.8);
 }
 
@@ -2270,7 +2281,7 @@
     border: 1px solid #1a1a1a;
     border-radius: 8px;
     background: #090909;
-    color: #afafaf;
+    color: #a1a1aa;
     font-family: "Geist", system-ui, sans-serif;
     font-size: 0.875rem;
     font-weight: 500;
@@ -2307,7 +2318,7 @@
 }
 
 .cvh-faq-cat.is-active::before {
-    background: #22d3ee;
+    background: #3b82f6;
 }
 
 .cvh-faq-cat-label {
@@ -2315,7 +2326,7 @@
 }
 
 .cvh-faq-cat-chevron {
-    color: #666666;
+    color: #71717a;
     transition:
         transform 0.25s var(--cvh-ease, ease),
         color 0.25s var(--cvh-ease, ease);
@@ -2323,7 +2334,7 @@
 
 .cvh-faq-cat:hover .cvh-faq-cat-chevron,
 .cvh-faq-cat.is-active .cvh-faq-cat-chevron {
-    color: #22d3ee;
+    color: #3b82f6;
     transform: translateX(3px);
 }
 
@@ -2368,7 +2379,7 @@
 
 .cvh-faq-question:hover,
 .cvh-faq-item.is-open .cvh-faq-question {
-    color: #22d3ee;
+    color: #3b82f6;
 }
 
 .cvh-faq-question-text {
@@ -2383,13 +2394,13 @@
     width: 24px;
     height: 24px;
     flex: 0 0 24px;
-    color: #666666;
+    color: #71717a;
     transition: color 0.2s ease;
 }
 
 .cvh-faq-question:hover .cvh-faq-icon,
 .cvh-faq-item.is-open .cvh-faq-icon {
-    color: #22d3ee;
+    color: #3b82f6;
 }
 
 .cvh-faq-icon-plus,
@@ -2439,7 +2450,7 @@
 .cvh-faq-answer-inner p {
     margin: 0;
     padding: 0 18px 18px;
-    color: #666666;
+    color: #71717a;
     font-size: 0.8125rem;
     line-height: 1.75;
     white-space: pre-line;

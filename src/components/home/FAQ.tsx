@@ -25,23 +25,23 @@ export default function FAQ() {
       <div className="section-divider mb-0" />
       <div className="section-container cvh-wide pt-10 md:pt-12">
         <div className="cvh-faq-inner">
-          <div className="text-center mb-10 md:mb-12">
+          <div className="text-left mb-10 md:mb-12">
             <span className="section-label mb-6">FAQ</span>
             <h2
               id="faq-heading"
-              className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5"
+              className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4"
             >
               <ShinyText
                 text="Frequently Asked Questions"
-                shineColor="#ffffff"
-                color="#ffffff"
+                shineColor="#fefefe"
+                color="#fefefe"
                 speed={5}
                 spread={150}
                 direction="left"
                 yoyo={true}
               />
             </h2>
-            <p className="text-[#666666] text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+            <p className="text-[#666666] text-base md:text-lg max-w-xl leading-relaxed">
               Everything you need to know about joining, contributing, and
               growing at The CodeVerse Hub.
             </p>

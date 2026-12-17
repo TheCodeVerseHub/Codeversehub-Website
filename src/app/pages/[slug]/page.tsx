@@ -133,7 +133,7 @@ export default async function ContentPage({ params }: PageProps) {
                 <div className="flex-1 flex items-center justify-center px-4 py-16">
                     <div className="text-center">
                         <h1 className="text-4xl font-bold text-white mb-4">Page Not Found</h1>
-                        <Link href="/" className="text-[#ffffff] hover:text-[#ffffff] transition-colors duration-150">
+                        <Link href="/" className="text-[#fefefe] hover:text-[#fefefe] transition-colors duration-150">
                             Return Home
                         </Link>
                     </div>
@@ -153,7 +153,7 @@ export default async function ContentPage({ params }: PageProps) {
                 <div className="flex items-center justify-between gap-4 mb-6">
                     <Link
                         href="/"
-                        className="inline-flex items-center gap-2 text-[#ffffff] hover:text-[#ffffff] transition-colors duration-150"
+                        className="inline-flex items-center gap-2 text-[#fefefe] hover:text-[#fefefe] transition-colors duration-150"
                     >
                         <ArrowLeft className="w-4 h-4" />
                         Back to Home
@@ -165,7 +165,7 @@ export default async function ContentPage({ params }: PageProps) {
                     >
                         <Link
                             href="/pages"
-                            className="text-[#ffffff] hover:text-[#ffffff] font-medium transition-colors duration-150"
+                            className="text-[#fefefe] hover:text-[#fefefe] font-medium transition-colors duration-150"
                         >
                             Pages
                         </Link>
@@ -186,7 +186,7 @@ export default async function ContentPage({ params }: PageProps) {
                             <div className="flex items-start gap-4">
                                 {IconComponent && (
                                     <div className="doc-icon-badge flex-shrink-0">
-                                        <IconComponent className="w-6 h-6 text-[#ffffff]" />
+                                        <IconComponent className="w-6 h-6 text-[#fefefe]" />
                                     </div>
                                 )}
                                 <div className="flex-1">

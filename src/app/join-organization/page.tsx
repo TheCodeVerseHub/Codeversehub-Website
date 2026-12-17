@@ -63,15 +63,15 @@ export default function JoinOrganizationPage() {
                   <h1 className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-5 mt-5">
                     <ShinyText
                       text="Join The CodeVerse Hub"
-                      shineColor="#ffffff"
-                      color="#ffffff"
+                      shineColor="#fefefe"
+                      color="#fefefe"
                       speed={5}
                       spread={150}
                       direction="left"
                       yoyo={true}
                     />
                     <br />
-                    <span className="text-[#22d3ee]">GitHub Organization</span>
+                    <span className="text-[#3b82f6]">GitHub Organization</span>
                   </h1>
                   <p className="text-[#666666] text-base md:text-lg leading-relaxed">
                     Want to contribute to our open-source projects, collaborate
@@ -89,7 +89,7 @@ export default function JoinOrganizationPage() {
                     return (
                       <div key={item.title} className="card p-5">
                         <div className="w-10 h-10 flex items-center justify-center mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)]">
-                          <Icon className="w-5 h-5 text-[#22d3ee]" />
+                          <Icon className="w-5 h-5 text-[#3b82f6]" />
                         </div>
                         <h2 className="text-sm font-semibold text-white mb-2">
                           {item.title}

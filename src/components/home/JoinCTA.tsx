@@ -15,7 +15,7 @@ export default function JoinCTA() {
 
             <span className="relative z-10 section-label mb-6">Get Involved</span>
             <h2 className="relative z-10 heading-lg text-3xl sm:text-4xl md:text-5xl text-white mb-5 mt-5">
-              Ready to <span className="text-[#22d3ee]">ship</span>?
+              Ready to <span className="text-[#3b82f6]">ship</span>?
             </h2>
             <p className="relative z-10 text-[#666666] text-base md:text-lg max-w-lg mx-auto leading-relaxed mb-10">
               No gatekeeping. No fake guru culture. Just developers building
@@ -42,15 +42,15 @@ export default function JoinCTA() {
 
             <div className="relative z-10 mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[0.75rem] text-[#666666]">
               <span className="flex items-center gap-1.5">
-                <Check className="w-3 h-3 text-[#ffffff]" />
+                <Check className="w-3 h-3 text-[#fefefe]" />
                 No application required
               </span>
               <span className="flex items-center gap-1.5">
-                <Check className="w-3 h-3 text-[#ffffff]" />
+                <Check className="w-3 h-3 text-[#fefefe]" />
                 All skill levels welcome
               </span>
               <span className="flex items-center gap-1.5">
-                <Check className="w-3 h-3 text-[#ffffff]" />
+                <Check className="w-3 h-3 text-[#fefefe]" />
                 Active 24/7
               </span>
             </div>

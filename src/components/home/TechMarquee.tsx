@@ -6,7 +6,7 @@ const techRow1 = [
   { name: "Rust", color: "#DEA584" },
   { name: "Go", color: "#00ADD8" },
   { name: "React", color: "#61DAFB" },
-  { name: "Next.js", color: "#ffffff" },
+  { name: "Next.js", color: "#fefefe" },
   { name: "Node.js", color: "#22C55E" },
   { name: "Django", color: "#10B981" },
   { name: "FastAPI", color: "#009688" },
@@ -27,8 +27,8 @@ const techRow2 = [
   { name: "Prisma", color: "#2D3748" },
   { name: "Linux", color: "#FCC624" },
   { name: "AWS", color: "#FF9900" },
-  { name: "GitHub", color: "#ffffff" },
-  { name: "CI/CD", color: "#ffffff" },
+  { name: "GitHub", color: "#fefefe" },
+  { name: "CI/CD", color: "#fefefe" },
   { name: "Terraform", color: "#7B42BC" },
   { name: "Tauri", color: "#FFC131" },
   { name: "Bun", color: "#F9F1E1" },
@@ -85,12 +85,11 @@ function MarqueeTrack({
 export default function TechMarquee() {
   return (
     <section className="section-spacing overflow-hidden">
-      <div className="section-container mb-12 text-center">
-        <span className="section-label mb-6">Languages & Tools</span>
-        <h2 className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5 text-white">
-          Pick your <span className="text-[#22d3ee]">stack</span>
+      <div className="section-container mb-12 text-left">
+        <h2 className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 text-white">
+          Pick your <span className="text-[#3b82f6]">stack</span>
         </h2>
-        <p className="text-[#666666] text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+        <p className="text-[#a1a1aa] text-base md:text-lg leading-relaxed">
           Python, Rust, Go, TypeScript. Whatever you build in, you will find
           your people.
         </p>

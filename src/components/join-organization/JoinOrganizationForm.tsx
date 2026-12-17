@@ -135,7 +135,7 @@ type FormState = {
 };
 
 const inputClasses =
-  "w-full px-3.5 py-2.5 rounded-lg bg-[rgba(255,255,255,0.04)] border border-[#1a1a1a] text-white text-sm placeholder-[#666666] focus:border-[#22d3ee]/50 focus:ring-1 focus:ring-[#22d3ee]/30 outline-none transition-colors duration-150";
+  "w-full px-3.5 py-2.5 rounded-lg bg-[rgba(255,255,255,0.04)] border border-[#1a1a1a] text-white text-sm placeholder-[#666666] focus:border-[#3b82f6]/50 focus:ring-1 focus:ring-[#3b82f6]/30 outline-none transition-colors duration-150";
 const inputErrorClasses =
   "w-full px-3.5 py-2.5 rounded-lg bg-[rgba(255,255,255,0.04)] border border-red-500/40 text-white text-sm placeholder-[#666666] focus:border-red-500/50 focus:ring-1 focus:ring-red-500/30 outline-none transition-colors duration-150";
 
@@ -346,7 +346,7 @@ function GitHubProfileCard({
   if (status === "loading") {
     return (
       <div className="mt-3 flex items-center gap-2 text-xs text-white/40 border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] px-3.5 py-2.5 rounded-lg">
-        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#22d3ee]" />
+        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#3b82f6]" />
         <span>Fetching GitHub profile…</span>
       </div>
     );
@@ -380,13 +380,13 @@ function GitHubProfileCard({
   if (status !== "found" || !profile) return null;
 
   return (
-    <div className="mt-3 border border-[#22d3ee]/25 bg-[rgba(34,211,238,0.04)] rounded-lg p-4">
+    <div className="mt-3 border border-[#3b82f6]/25 bg-[rgba(34,211,238,0.04)] rounded-lg p-4">
       <div className="flex items-center gap-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={profile.avatar_url}
           alt={`${profile.login} avatar`}
-          className="w-12 h-12 rounded-full border border-[#22d3ee]/30"
+          className="w-12 h-12 rounded-full border border-[#3b82f6]/30"
           width={48}
           height={48}
         />
@@ -398,7 +398,7 @@ function GitHubProfileCard({
             href={profile.html_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#22d3ee] text-xs hover:underline inline-flex items-center gap-1"
+            className="text-[#3b82f6] text-xs hover:underline inline-flex items-center gap-1"
           >
             @{profile.login}
             <ExternalLink className="w-3 h-3" />
@@ -450,7 +450,7 @@ function GitHubProfileCard({
         </div>
       </div>
 
-      <div className="mt-3 flex items-center gap-1.5 text-[#22d3ee]">
+      <div className="mt-3 flex items-center gap-1.5 text-[#3b82f6]">
         <CheckCircle2 className="w-3.5 h-3.5" />
         <span className="text-xs font-medium">GitHub account verified</span>
       </div>
@@ -630,8 +630,8 @@ export default function JoinOrganizationForm() {
     return (
       <div className="max-w-2xl mx-auto">
         <div className="text-center">
-          <div className="inline-flex items-center justify-center w-16 h-16 border border-[#22d3ee]/30 bg-[rgba(34,211,238,0.06)] rounded-full mb-6">
-            <CheckCircle2 className="w-8 h-8 text-[#22d3ee]" />
+          <div className="inline-flex items-center justify-center w-16 h-16 border border-[#3b82f6]/30 bg-[rgba(34,211,238,0.06)] rounded-full mb-6">
+            <CheckCircle2 className="w-8 h-8 text-[#3b82f6]" />
           </div>
           <h2 className="heading-md text-2xl md:text-3xl text-white mb-3">
             Application Submitted!
@@ -658,7 +658,7 @@ export default function JoinOrganizationForm() {
         <div className="mt-8 border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] rounded-lg divide-y divide-[#1a1a1a]">
           <div className="p-5">
             <div className="flex items-center gap-3 mb-2">
-              <span className="w-7 h-7 flex items-center justify-center rounded-full border border-[#22d3ee]/40 text-[#22d3ee] text-xs font-semibold shrink-0">1</span>
+              <span className="w-7 h-7 flex items-center justify-center rounded-full border border-[#3b82f6]/40 text-[#3b82f6] text-xs font-semibold shrink-0">1</span>
               <h3 className="text-sm font-semibold text-white">
                 What happens next
               </h3>
@@ -670,7 +670,7 @@ export default function JoinOrganizationForm() {
           </div>
           <div className="p-5">
             <div className="flex items-center gap-3 mb-2">
-              <span className="w-7 h-7 flex items-center justify-center rounded-full border border-[#22d3ee]/40 text-[#22d3ee] text-xs font-semibold shrink-0">2</span>
+              <span className="w-7 h-7 flex items-center justify-center rounded-full border border-[#3b82f6]/40 text-[#3b82f6] text-xs font-semibold shrink-0">2</span>
               <h3 className="text-sm font-semibold text-white">
                 Review process
               </h3>
@@ -683,7 +683,7 @@ export default function JoinOrganizationForm() {
           </div>
           <div className="p-5">
             <div className="flex items-center gap-3 mb-2">
-              <span className="w-7 h-7 flex items-center justify-center rounded-full border border-[#22d3ee]/40 text-[#22d3ee] text-xs font-semibold shrink-0">3</span>
+              <span className="w-7 h-7 flex items-center justify-center rounded-full border border-[#3b82f6]/40 text-[#3b82f6] text-xs font-semibold shrink-0">3</span>
               <h3 className="text-sm font-semibold text-white">
                 Expected response time
               </h3>
@@ -696,7 +696,7 @@ export default function JoinOrganizationForm() {
           </div>
           <div className="p-5">
             <div className="flex items-center gap-3 mb-2">
-              <span className="w-7 h-7 flex items-center justify-center rounded-full border border-[#22d3ee]/40 text-[#22d3ee] text-xs font-semibold shrink-0">4</span>
+              <span className="w-7 h-7 flex items-center justify-center rounded-full border border-[#3b82f6]/40 text-[#3b82f6] text-xs font-semibold shrink-0">4</span>
               <h3 className="text-sm font-semibold text-white">
                 Where announcements happen
               </h3>
@@ -976,7 +976,7 @@ export default function JoinOrganizationForm() {
                 key={option}
                 className={`flex items-center gap-2 border px-3 py-2 text-sm cursor-pointer transition-colors duration-150 ${
                   checked
-                    ? "border-[#22d3ee]/40 bg-[rgba(34,211,238,0.06)] text-white"
+                    ? "border-[#3b82f6]/40 bg-[rgba(34,211,238,0.06)] text-white"
                     : "border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] text-[#afafaf] hover:border-[#2a2a2a] hover:text-white"
                 }`}
               >
@@ -994,7 +994,7 @@ export default function JoinOrganizationForm() {
                   className="sr-only"
                 />
                 <span className="w-3.5 h-3.5 border border-[#2a2a2a] flex items-center justify-center bg-[#090909]">
-                  {checked ? <span className="w-2 h-2 bg-[#22d3ee]" /> : null}
+                  {checked ? <span className="w-2 h-2 bg-[#3b82f6]" /> : null}
                 </span>
                 <span>{option}</span>
               </label>
@@ -1014,7 +1014,7 @@ export default function JoinOrganizationForm() {
                 key={option}
                 className={`flex items-center gap-2 border px-3 py-2 text-sm cursor-pointer transition-colors duration-150 ${
                   checked
-                    ? "border-[#22d3ee]/40 bg-[rgba(34,211,238,0.06)] text-white"
+                    ? "border-[#3b82f6]/40 bg-[rgba(34,211,238,0.06)] text-white"
                     : "border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] text-[#afafaf] hover:border-[#2a2a2a] hover:text-white"
                 }`}
               >
@@ -1032,7 +1032,7 @@ export default function JoinOrganizationForm() {
                   className="sr-only"
                 />
                 <span className="w-3.5 h-3.5 border border-[#2a2a2a] flex items-center justify-center bg-[#090909]">
-                  {checked ? <span className="w-2 h-2 bg-[#22d3ee]" /> : null}
+                  {checked ? <span className="w-2 h-2 bg-[#3b82f6]" /> : null}
                 </span>
                 <span>{option}</span>
               </label>
@@ -1247,7 +1247,7 @@ export default function JoinOrganizationForm() {
                 key={option}
                 className={`flex items-center gap-2 border px-3 py-2 text-sm cursor-pointer transition-colors duration-150 ${
                   checked
-                    ? "border-[#22d3ee]/40 bg-[rgba(34,211,238,0.06)] text-white"
+                    ? "border-[#3b82f6]/40 bg-[rgba(34,211,238,0.06)] text-white"
                     : "border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] text-[#afafaf] hover:border-[#2a2a2a] hover:text-white"
                 }`}
               >
@@ -1265,7 +1265,7 @@ export default function JoinOrganizationForm() {
                   className="sr-only"
                 />
                 <span className="w-3.5 h-3.5 border border-[#2a2a2a] flex items-center justify-center bg-[#090909]">
-                  {checked ? <span className="w-2 h-2 bg-[#22d3ee]" /> : null}
+                  {checked ? <span className="w-2 h-2 bg-[#3b82f6]" /> : null}
                 </span>
                 <span>{option}</span>
               </label>
@@ -1354,7 +1354,7 @@ export default function JoinOrganizationForm() {
           onChange={(e) =>
             setForm((current) => ({ ...current, agreement: e.target.checked }))
           }
-          className="mt-1 h-4 w-4 border-[#2a2a2a] bg-[#090909] text-[#22d3ee] focus:ring-[#22d3ee] focus:ring-offset-0"
+          className="mt-1 h-4 w-4 border-[#2a2a2a] bg-[#090909] text-[#3b82f6] focus:ring-[#3b82f6] focus:ring-offset-0"
         />
         <label htmlFor="agreement" className="text-sm text-[#afafaf] leading-relaxed">
           I confirm that the information provided is accurate and understand

@@ -89,7 +89,7 @@ export default function ContributingPage() {
       <main className="flex-1 max-w-7xl mx-auto px-4 py-16 w-full">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-[#ffffff] hover:text-[#ffffff] mb-8 transition-colors duration-150 text-sm"
+          className="inline-flex items-center gap-2 text-[#fefefe] hover:text-[#fefefe] mb-8 transition-colors duration-150 text-sm"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Home
@@ -143,7 +143,7 @@ export default function ContributingPage() {
           <div className="grid sm:grid-cols-2 gap-3">
             {tips.map((tip) => (
               <div key={tip.title} className="cvh-card p-6">
-                <div className="w-0.5 h-8 rounded-full bg-[#ffffff] mb-4" />
+                <div className="w-0.5 h-8 rounded-full bg-[#fefefe] mb-4" />
                 <h3 className="text-white font-semibold mb-1.5">{tip.title}</h3>
                 <p className="text-white/40 text-sm leading-relaxed">
                   {tip.description}

@@ -53,7 +53,7 @@ export default function DocSidebar({ toc, pages }: DocSidebarProps) {
         <>
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="doc-sidebar-toggle lg:hidden fixed bottom-6 right-6 z-50 w-11 h-11 rounded-lg bg-[#ffffff] text-[#050505] flex items-center justify-center shadow-lg hover:bg-[#ffffff] transition-colors duration-150"
+                className="doc-sidebar-toggle lg:hidden fixed bottom-6 right-6 z-50 w-11 h-11 rounded-lg bg-[#fefefe] text-[#050505] flex items-center justify-center shadow-lg hover:bg-[#fefefe] transition-colors duration-150"
                 aria-label="Table of Contents"
             >
                 <List className="w-5 h-5" />
@@ -71,7 +71,7 @@ export default function DocSidebar({ toc, pages }: DocSidebarProps) {
             >
                 <div className="doc-sidebar-inner">
                     <div className="flex items-center gap-2 mb-4 pb-3 border-b border-white/[0.06]">
-                        <List className="w-4 h-4 text-[#ffffff]" />
+                        <List className="w-4 h-4 text-[#fefefe]" />
                         <span className="text-xs font-semibold text-white/50 uppercase tracking-wider">
                             Docs navigation
                         </span>

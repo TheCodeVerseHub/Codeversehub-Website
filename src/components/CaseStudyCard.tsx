@@ -18,7 +18,7 @@ export default function CaseStudyCard({
       {/* Category + title */}
       <div className="mb-4">
         <span className="cvh-label mb-3">{study.category}</span>
-        <h3 className="text-xl font-bold text-white tracking-tight group-hover:text-[#ffffff] transition-colors duration-150">
+        <h3 className="text-xl font-bold text-white tracking-tight group-hover:text-[#fefefe] transition-colors duration-150">
           {study.title}
         </h3>
       </div>
@@ -69,7 +69,7 @@ export default function CaseStudyCard({
           href={study.links.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-[0.8125rem] text-white/40 hover:text-[#ffffff] transition-colors duration-150 ml-auto"
+          className="inline-flex items-center gap-1.5 text-[0.8125rem] text-white/40 hover:text-[#fefefe] transition-colors duration-150 ml-auto"
         >
           <Github className="w-3.5 h-3.5" />
           Source

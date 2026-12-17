@@ -59,7 +59,7 @@ export default function Hero() {
           dotSize={3}
           gap={16}
           baseColor="#262626"
-          activeColor="#22d3ee"
+          activeColor="#3b82f6"
           proximity={120}
           shockRadius={200}
           shockStrength={3}
