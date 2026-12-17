@@ -91,7 +91,7 @@ export default async function AboutPage() {
           <span className="cvh-label mb-4">About</span>
           <h1 className="heading-xl text-4xl md:text-5xl text-white mb-6 tracking-tight">
             We build open-source software.{" "}
-            <span className="text-[#22d3ee]">Together.</span>
+            <span className="text-[#3b82f6]">Together.</span>
           </h1>
           <p className="text-white/50 text-base md:text-lg leading-relaxed max-w-2xl">
             The CodeVerse Hub is an open-source developer community, not just a
@@ -141,7 +141,7 @@ export default async function AboutPage() {
               return (
                 <div key={p.title} className="cvh-card p-6 group">
                   <div className="w-10 h-10 flex items-center justify-center mb-3.5 border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] transition-all duration-300 group-hover:scale-110">
-                    <Icon className="w-5 h-5 text-[#22d3ee]" />
+                    <Icon className="w-5 h-5 text-[#3b82f6]" />
                   </div>
                   <h3 className="text-white font-semibold mb-1.5">{p.title}</h3>
                   <p className="text-white/40 text-sm leading-relaxed">
@@ -170,7 +170,7 @@ export default async function AboutPage() {
                   {step}
                 </span>
                 {i < journey.length - 1 && (
-                  <ArrowRight className="w-3.5 h-3.5 text-[#22d3ee]/60" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#3b82f6]/60" />
                 )}
               </div>
             ))}
@@ -214,7 +214,7 @@ export default async function AboutPage() {
         {/* Vision */}
         <section className="cvh-card p-8 md:p-10">
           <div className="w-11 h-11 rounded-lg bg-[rgba(255,255,255,0.06)] flex items-center justify-center mb-4">
-            <Eye className="w-5 h-5 text-[#22d3ee]" />
+            <Eye className="w-5 h-5 text-[#3b82f6]" />
           </div>
           <h2 className="text-xl font-bold text-white mb-3">
             The long-term vision

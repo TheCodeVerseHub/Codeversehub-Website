@@ -25,7 +25,7 @@ function BlueprintDecorations() {
         <path
           d="M 40 80 L 40 40 L 80 40"
           fill="none"
-          stroke="#ffffff"
+          stroke="#fefefe"
           strokeWidth="1"
         />
         <line
@@ -33,7 +33,7 @@ function BlueprintDecorations() {
           y1="40"
           x2="55"
           y2="40"
-          stroke="#ffffff"
+          stroke="#fefefe"
           strokeWidth="0.5"
         />
         <line
@@ -41,7 +41,7 @@ function BlueprintDecorations() {
           y1="40"
           x2="40"
           y2="55"
-          stroke="#ffffff"
+          stroke="#fefefe"
           strokeWidth="0.5"
         />
         <line
@@ -49,7 +49,7 @@ function BlueprintDecorations() {
           y1="60"
           x2="46"
           y2="60"
-          stroke="#ffffff"
+          stroke="#fefefe"
           strokeWidth="0.5"
         />
         <line
@@ -57,7 +57,7 @@ function BlueprintDecorations() {
           y1="100"
           x2="46"
           y2="100"
-          stroke="#ffffff"
+          stroke="#fefefe"
           strokeWidth="0.5"
         />
         <line
@@ -65,7 +65,7 @@ function BlueprintDecorations() {
           y1="140"
           x2="44"
           y2="140"
-          stroke="#ffffff"
+          stroke="#fefefe"
           strokeWidth="0.5"
         />
         <line
@@ -73,7 +73,7 @@ function BlueprintDecorations() {
           y1="40"
           x2="60"
           y2="46"
-          stroke="#ffffff"
+          stroke="#fefefe"
           strokeWidth="0.5"
         />
         <line
@@ -81,7 +81,7 @@ function BlueprintDecorations() {
           y1="40"
           x2="100"
           y2="46"
-          stroke="#ffffff"
+          stroke="#fefefe"
           strokeWidth="0.5"
         />
         <line
@@ -89,7 +89,7 @@ function BlueprintDecorations() {
           y1="40"
           x2="140"
           y2="44"
-          stroke="#ffffff"
+          stroke="#fefefe"
           strokeWidth="0.5"
         />
       </g>
@@ -99,7 +99,7 @@ function BlueprintDecorations() {
         <path
           d="M 100% 80 L 100% 40 L calc(100% - 40) 40"
           fill="none"
-          stroke="#ffffff"
+          stroke="#fefefe"
           strokeWidth="1"
         />
         <line
@@ -107,7 +107,7 @@ function BlueprintDecorations() {
           y1="60"
           x2="calc(100% - 6)"
           y2="60"
-          stroke="#ffffff"
+          stroke="#fefefe"
           strokeWidth="0.5"
         />
         <line
@@ -115,7 +115,7 @@ function BlueprintDecorations() {
           y1="100"
           x2="calc(100% - 6)"
           y2="100"
-          stroke="#ffffff"
+          stroke="#fefefe"
           strokeWidth="0.5"
         />
         <line
@@ -123,7 +123,7 @@ function BlueprintDecorations() {
           y1="40"
           x2="calc(100% - 20)"
           y2="46"
-          stroke="#ffffff"
+          stroke="#fefefe"
           strokeWidth="0.5"
         />
         <line
@@ -131,7 +131,7 @@ function BlueprintDecorations() {
           y1="40"
           x2="calc(100% - 60)"
           y2="46"
-          stroke="#ffffff"
+          stroke="#fefefe"
           strokeWidth="0.5"
         />
       </g>
@@ -163,7 +163,7 @@ function BlueprintDecorations() {
       </g>
 
       {/* Scattered tiny crosses */}
-      <g opacity="0.07" stroke="#ffffff" strokeWidth="0.5">
+      <g opacity="0.07" stroke="#fefefe" strokeWidth="0.5">
         <line x1="12%" y1="18%" x2="12.3%" y2="18%" />
         <line x1="12.15%" y1="17.7%" x2="12.15%" y2="18.3%" />
         <line x1="88%" y1="22%" x2="88.3%" y2="22%" />
@@ -179,13 +179,13 @@ function BlueprintDecorations() {
       </g>
 
       {/* Wireframe squares top-right area */}
-      <g opacity="0.06" stroke="#ffffff" strokeWidth="0.5" fill="none">
+      <g opacity="0.06" stroke="#fefefe" strokeWidth="0.5" fill="none">
         <rect x="80%" y="15%" width="40" height="40" />
         <rect x="81.5%" y="16.5%" width="25" height="25" />
       </g>
 
       {/* Wireframe squares bottom-left area */}
-      <g opacity="0.05" stroke="#ffffff" strokeWidth="0.5" fill="none">
+      <g opacity="0.05" stroke="#fefefe" strokeWidth="0.5" fill="none">
         <rect x="8%" y="75%" width="50" height="50" />
         <rect x="9.5%" y="76.5%" width="30" height="30" />
       </g>

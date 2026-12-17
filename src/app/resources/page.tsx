@@ -154,7 +154,7 @@ const badgeStyles: Record<
   Community: { icon: Users, className: "border-white/10 text-white/60" },
   Interactive: {
     icon: MousePointerClick,
-    className: "border-[#22d3ee]/40 text-[#22d3ee]",
+    className: "border-[#3b82f6]/40 text-[#3b82f6]",
   },
   "Video Course": { icon: PlayCircle, className: "border-white/10 text-white/60" },
   Documentation: {
@@ -207,11 +207,11 @@ function ResourceCard({ resource, contextLabel }: ResourceCardProps) {
       className="cvh-card p-4 group flex flex-col"
     >
       <div className="flex items-start justify-between gap-2 mb-2">
-        <h4 className="font-semibold text-white text-sm group-hover:text-[#ffffff] transition-colors duration-150 leading-snug">
+        <h4 className="font-semibold text-white text-sm group-hover:text-[#fefefe] transition-colors duration-150 leading-snug">
           {resource.title}
         </h4>
         <ExternalLink
-          className="w-3.5 h-3.5 text-white/20 group-hover:text-[#ffffff] shrink-0 mt-0.5 transition-colors duration-150"
+          className="w-3.5 h-3.5 text-white/20 group-hover:text-[#fefefe] shrink-0 mt-0.5 transition-colors duration-150"
           aria-hidden="true"
         />
       </div>
@@ -346,7 +346,7 @@ export default function ResourcesPage() {
       <div className="max-w-7xl mx-auto px-4 py-12">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-[#ffffff] hover:text-[#ffffff] mb-8 transition-colors duration-150"
+          className="inline-flex items-center gap-2 text-[#fefefe] hover:text-[#fefefe] mb-8 transition-colors duration-150"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Home
@@ -510,7 +510,7 @@ export default function ResourcesPage() {
                   {active.subcategories.map((section) => (
                     <div key={section.id}>
                       <h3 className="text-lg font-semibold text-white/80 mb-4 flex items-center gap-2">
-                        <div className="w-0.5 h-5 rounded-full bg-[#ffffff]" />
+                        <div className="w-0.5 h-5 rounded-full bg-[#fefefe]" />
                         {logos[section.id] ?? (
                           <span className="w-5 h-5 rounded-md bg-white/[0.08] flex items-center justify-center text-[10px] font-bold text-white/40">
                             {section.label.charAt(0)}
@@ -538,7 +538,7 @@ export default function ResourcesPage() {
             <Link
               href="https://discord.gg/3xKFvKhuGR"
               target="_blank"
-              className="text-[#ffffff] hover:text-[#ffffff] transition-colors duration-150"
+              className="text-[#fefefe] hover:text-[#fefefe] transition-colors duration-150"
             >
               Join our Discord
             </Link>

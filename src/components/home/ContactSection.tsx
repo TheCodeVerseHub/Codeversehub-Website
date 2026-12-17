@@ -75,7 +75,7 @@ function validateForm(data: {
 }
 
 const inputClasses =
-  "w-full px-3.5 py-2.5 rounded-lg bg-[rgba(255,255,255,0.04)] border border-[#1a1a1a] text-white text-sm placeholder-[#666666] focus:border-[#22d3ee]/50 focus:ring-1 focus:ring-[#22d3ee]/30 outline-none transition-all duration-150";
+  "w-full px-3.5 py-2.5 rounded-lg bg-[rgba(255,255,255,0.04)] border border-[#1a1a1a] text-white text-sm placeholder-[#666666] focus:border-[#3b82f6]/50 focus:ring-1 focus:ring-[#3b82f6]/30 outline-none transition-all duration-150";
 
 const inputErrorClasses =
   "w-full px-3.5 py-2.5 rounded-lg bg-[rgba(255,255,255,0.04)] border border-red-500/40 text-white text-sm placeholder-[#666666] focus:border-red-500/50 focus:ring-1 focus:ring-red-500/30 outline-none transition-all duration-150";
@@ -118,7 +118,7 @@ export default function ContactSection() {
     <section className="section-spacing">
       <div className="section-container cvh-wide">
         <div className="cvh-contact-inner">
-          <div className="text-center mb-10">
+          <div className="text-left mb-10">
             <span className="section-label mb-6">Contact</span>
             <h2 className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5 text-white">
               Get in touch
@@ -160,7 +160,7 @@ export default function ContactSection() {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="mt-5 text-sm text-[#22d3ee] hover:text-[#67e8f9] transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
+                      className="mt-5 text-sm text-[#3b82f6] hover:text-[#67e8f9] transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
                     >
                       Send another message
                     </button>

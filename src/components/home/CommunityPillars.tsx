@@ -60,25 +60,24 @@ export default function CommunityPillars() {
   return (
     <section className="section-spacing" aria-labelledby="pillars-heading">
       <div className="section-container cvh-full">
-        <div className="text-center mb-12">
-          <span className="section-label mb-6">Community Pillars</span>
+        <div className="text-left mb-12">
           <h2
             id="pillars-heading"
-            className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5"
+            className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4"
           >
             <ShinyText
               text="Built by developers,"
-              shineColor="#ffffff"
-              color="#ffffff"
+              shineColor="#fefefe"
+              color="#fefefe"
               speed={5}
               spread={150}
               direction="left"
               yoyo={true}
             />
             <br />
-            <span className="text-[#22d3ee]">for developers</span>
+            <span className="text-[#3b82f6]">for developers</span>
           </h2>
-          <p className="text-[#666666] text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="text-[#a1a1aa] text-base md:text-lg leading-relaxed">
             The CodeVerse Hub is an open-source developer community where people
             of all skill levels collaborate on real-world projects, contribute
             to GitHub repositories, and grow together through hands-on
@@ -100,10 +99,10 @@ export default function CommunityPillars() {
                 </span>
 
                 <div className="w-10 h-10 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-110 border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)]">
-                  <Icon className="w-5 h-5 text-[#ffffff] transition-colors duration-300" />
+                  <Icon className="w-5 h-5 text-[#fefefe] transition-colors duration-300" />
                 </div>
 
-                <h3 className="font-heading text-sm font-semibold text-white mb-2 group-hover:text-[#ffffff] transition-colors duration-200">
+                <h3 className="font-heading text-sm font-semibold text-white mb-2 group-hover:text-[#fefefe] transition-colors duration-200">
                   {feature.title}
                 </h3>
                 <p className="text-[0.75rem] text-[#666666] leading-relaxed">

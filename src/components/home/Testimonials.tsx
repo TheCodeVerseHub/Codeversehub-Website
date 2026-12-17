@@ -47,9 +47,9 @@ function TestimonialCard({ t }: { t: TestimonialEntry }) {
         </div>
       </div>
 
-      <div className="flex items-center gap-1 text-[#22d3ee] mb-4">
+      <div className="flex items-center gap-1 text-[#3b82f6] mb-4">
         <Quote className="w-4 h-4 shrink-0" />
-        <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#22d3ee]/60">
+        <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#3b82f6]/60">
           Review
         </span>
       </div>
@@ -75,16 +75,16 @@ export default function Testimonials() {
   return (
     <section className="section-spacing" aria-labelledby="testimonials-heading">
       <div className="section-container cvh-wide">
-        <div className="text-center mb-10">
+        <div className="text-left mb-10">
           <span className="section-label mb-6">Testimonials</span>
           <h2
             id="testimonials-heading"
-            className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5"
+            className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4"
           >
             <ShinyText
               text="From the community"
-              shineColor="#ffffff"
-              color="#ffffff"
+              shineColor="#fefefe"
+              color="#fefefe"
               speed={5}
               spread={150}
               direction="left"
@@ -102,7 +102,7 @@ export default function Testimonials() {
           />
         ) : (
           /* Honest placeholder your words could be here. */
-          <div className="max-w-2xl mx-auto border border-dashed border-[#1a1a1a] p-10 md:p-14 text-center">
+          <div className="max-w-2xl border border-dashed border-[#1a1a1a] p-10 md:p-14 text-center">
             <Quote className="w-6 h-6 text-white/20 mx-auto mb-5" />
             <p className="text-white/50 text-base md:text-lg leading-relaxed">
               Testimonials are coming soon. Join the community, ship something,

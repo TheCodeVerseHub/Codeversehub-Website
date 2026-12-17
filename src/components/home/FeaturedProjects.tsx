@@ -52,7 +52,7 @@ const languageColors: Record<string, string> = {
 
 function langColor(lang: string | null): string {
   if (!lang) return "#666666";
-  return languageColors[lang] || "#ffffff";
+  return languageColors[lang] || "#fefefe";
 }
 
 const FallbackRepos: Repo[] = [
@@ -255,7 +255,7 @@ function RepoCard({ repo }: { repo: Repo }) {
           href={LINKS.DISCORD}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-[0.75rem] text-[#666666] hover:text-[#22d3ee] transition-colors duration-150"
+          className="inline-flex items-center gap-1.5 text-[0.75rem] text-[#666666] hover:text-[#3b82f6] transition-colors duration-150"
         >
           <MessageCircle className="w-3.5 h-3.5" />
           Discuss on Discord
@@ -299,16 +299,16 @@ export default function FeaturedProjects() {
     <section className="section-spacing" aria-labelledby="projects-heading">
       <div className="section-divider mb-0" />
       <div className="section-container cvh-wide pt-10 md:pt-12">
-        <div className="text-center mb-10">
+        <div className="text-left mb-10">
           <span className="section-label mb-6">Projects</span>
           <h2
             id="projects-heading"
-            className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5"
+            className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4"
           >
             <ShinyText
               text="What we build"
-              shineColor="#ffffff"
-              color="#ffffff"
+              shineColor="#fefefe"
+              color="#fefefe"
               speed={5}
               spread={150}
               direction="left"
@@ -319,7 +319,7 @@ export default function FeaturedProjects() {
 
         {/* Project categories description */}
         <div className="max-w-4xl mx-auto mb-12">
-          <p className="text-base md:text-lg text-[#666666] leading-relaxed text-center mb-10">
+          <p className="text-base md:text-lg text-[#666666] leading-relaxed text-left mb-10">
             Our projects span across multiple domains of software development.
             Each repository is open for contribution, with active maintainers
             ready to review your code and guide your first pull request.
@@ -331,7 +331,7 @@ export default function FeaturedProjects() {
               return (
                 <div key={cat.title} className="card p-6 group text-center">
                   <div className="w-10 h-10 flex items-center justify-center mx-auto mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] transition-all duration-300 group-hover:scale-110">
-                    <Icon className="w-5 h-5 text-[#22d3ee]" />
+                    <Icon className="w-5 h-5 text-[#3b82f6]" />
                   </div>
                   <h3 className="font-heading text-sm font-semibold text-white mb-2">
                     {cat.title}

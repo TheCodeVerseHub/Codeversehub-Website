@@ -105,31 +105,31 @@ export default function CommunityStats() {
   return (
     <section className="section-spacing" aria-labelledby="stats-heading">
       <div className="section-container">
-        <div className="text-center mb-10">
+        <div className="text-left mb-10">
           <span className="section-label mb-6">By the Numbers</span>
           <h2
             id="stats-heading"
-            className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5"
+            className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4"
           >
             <ShinyText
               text="Community Stats"
-              shineColor="#ffffff"
-              color="#ffffff"
+              shineColor="#fefefe"
+              color="#fefefe"
               speed={5}
               spread={150}
               direction="left"
               yoyo={true}
             />
           </h2>
-          <p className="text-[#666666] text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+          <p className="text-[#666666] text-base md:text-lg max-w-xl leading-relaxed">
             {live
               ? "Live numbers pulled straight from our GitHub organization/Discord Server."
               : "Estimates while we wire up live data, GitHub stats load automatically."}
           </p>
           {live && (
-            <p className="mt-3 inline-flex items-center gap-2 text-[0.6875rem] font-mono text-[#22d3ee] tracking-wider">
+            <p className="mt-3 inline-flex items-center gap-2 text-[0.6875rem] font-mono text-[#3b82f6] tracking-wider">
               <span
-                className="w-1.5 h-1.5 rounded-full bg-[#22d3ee]"
+                className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]"
                 style={{ animation: "glow-pulse 2s ease-in-out infinite" }}
               />
               LIVE ·{" "}
@@ -140,7 +140,7 @@ export default function CommunityStats() {
           )}
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl">
           {statCards.map((stat) => {
             const value =
               live && stat.live && snapshot
@@ -155,7 +155,7 @@ export default function CommunityStats() {
               >
                 <span
                   className={`font-heading text-4xl sm:text-5xl md:text-6xl font-bold tracking-tighter leading-none ${
-                    stat.key === "members" ? "text-[#22d3ee]" : "text-white"
+                    stat.key === "members" ? "text-[#3b82f6]" : "text-white"
                   } ${isPlaceholder ? "opacity-40" : ""}`}
                 >
                   {value}

@@ -198,7 +198,7 @@ function FeedPanel({ feed }: { feed: Feed }) {
   return (
     <div className="border border-[#1a1a1a] bg-[#090909] flex flex-col min-h-[12rem]">
       <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#1a1a1a] bg-[rgba(255,255,255,0.02)]">
-        <Icon className="w-3.5 h-3.5 text-[#22d3ee]" />
+        <Icon className="w-3.5 h-3.5 text-[#3b82f6]" />
         <span className="text-[0.6875rem] font-mono text-white/70 tracking-wider uppercase">
           {feed.label}
         </span>
@@ -226,7 +226,7 @@ function FeedPanel({ feed }: { feed: Feed }) {
                   {item.meta}
                 </p>
                 {item.sub && (
-                  <p className="text-[0.6875rem] text-[#22d3ee]/70 truncate">
+                  <p className="text-[0.6875rem] text-[#3b82f6]/70 truncate">
                     {item.sub}
                   </p>
                 )}
@@ -267,23 +267,23 @@ export default function GitHubActivity() {
     <section className="section-spacing" aria-labelledby="activity-heading">
       <div className="section-divider mb-0" />
       <div className="section-container cvh-wide pt-10 md:pt-12">
-        <div className="text-center mb-10">
+        <div className="text-left mb-10">
           <span className="section-label mb-6">GitHub</span>
           <h2
             id="activity-heading"
-            className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5"
+            className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4"
           >
             <ShinyText
               text="Latest GitHub Activity"
-              shineColor="#ffffff"
-              color="#ffffff"
+              shineColor="#fefefe"
+              color="#fefefe"
               speed={5}
               spread={150}
               direction="left"
               yoyo={true}
             />
           </h2>
-          <p className="text-[#666666] text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+          <p className="text-[#666666] text-base md:text-lg max-w-xl leading-relaxed">
             Real activity from our organization, fresh PRs, issues, repos and
             releases, straight from the GitHub API.
           </p>
@@ -306,7 +306,7 @@ export default function GitHubActivity() {
               href="https://github.com/TheCodeVerseHub"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-auto inline-flex items-center gap-1.5 text-[0.6875rem] font-mono text-[#22d3ee] hover:text-white transition-colors duration-150"
+              className="ml-auto inline-flex items-center gap-1.5 text-[0.6875rem] font-mono text-[#3b82f6] hover:text-white transition-colors duration-150"
             >
               github.com/TheCodeVerseHub
               <ExternalLink className="w-3 h-3" />

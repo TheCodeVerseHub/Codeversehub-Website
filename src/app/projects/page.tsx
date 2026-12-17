@@ -50,7 +50,7 @@ const languageColors: Record<string, string> = {
 
 function langColor(lang: string | null): string {
   if (!lang) return "#666";
-  return languageColors[lang] || "#ffffff";
+  return languageColors[lang] || "#fefefe";
 }
 
 function timeAgo(date: string): string {
@@ -93,7 +93,7 @@ function RepoCard({
             {repo.name}
           </h3>
         </a>
-        <ExternalLink className="w-3.5 h-3.5 text-white/20 group-hover:text-[#ffffff] shrink-0 transition-colors duration-150" />
+        <ExternalLink className="w-3.5 h-3.5 text-white/20 group-hover:text-[#fefefe] shrink-0 transition-colors duration-150" />
       </div>
 
       <p className="text-white/40 text-sm leading-relaxed mb-4 line-clamp-2">
@@ -157,7 +157,7 @@ function RepoCard({
         {study ? (
           <Link
             href={`/case-studies/${study.slug}`}
-            className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-[#22d3ee] hover:text-white transition-colors duration-150"
+            className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-[#3b82f6] hover:text-white transition-colors duration-150"
           >
             <FileText className="w-3.5 h-3.5" />
             Case Study

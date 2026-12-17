@@ -44,7 +44,7 @@ export default function LoadingScreen() {
     >
       <div className="font-mono text-center">
         <div className="flex items-center justify-center gap-2 text-sm mb-5">
-          <span className="text-[#ffffff]">$</span>
+          <span className="text-[#fefefe]">$</span>
           <span className="text-[#666666]">./init --env prod</span>
         </div>
         <div className="relative">
@@ -53,14 +53,14 @@ export default function LoadingScreen() {
           </span>
           {phase === "typing" && (
             <span
-              className="inline-block w-[2px] h-[1em] bg-[#ffffff] ml-0.5 align-middle"
+              className="inline-block w-[2px] h-[1em] bg-[#fefefe] ml-0.5 align-middle"
               style={{ animation: "cursor-blink 1s step-end infinite" }}
             />
           )}
         </div>
         <div className="mt-6 w-48 h-px bg-[#1a1a1a] mx-auto overflow-hidden">
           <div
-            className="h-full bg-[#ffffff]"
+            className="h-full bg-[#fefefe]"
             style={{
               animation: phase === "typing" ? "loading-progress 2s ease-in-out forwards" : "none",
               width: phase === "complete" ? "100%" : undefined,
@@ -70,7 +70,7 @@ export default function LoadingScreen() {
         </div>
         <div className="mt-4 flex items-center justify-center gap-2 font-mono text-[0.625rem] text-[#666666]">
           <span
-            className="inline-block w-1.5 h-1.5 rounded-full bg-[#ffffff]"
+            className="inline-block w-1.5 h-1.5 rounded-full bg-[#fefefe]"
             style={{
               animation: phase === "typing" ? "loading-pulse 1s ease-in-out infinite" : "none",
             }}
