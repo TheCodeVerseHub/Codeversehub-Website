@@ -19,8 +19,13 @@ function platformStyles(platform: TestimonialEntry["platform"]) {
 
 function TestimonialCard({ t }: { t: TestimonialEntry }) {
   return (
-    <figure className="card p-6 md:p-7 flex flex-col h-full">
-      <div className="flex items-start gap-4 mb-5">
+    <figure className="card testimonial-card relative p-6 md:p-8 flex flex-col h-full overflow-hidden">
+      <Quote
+        className="w-16 h-16 absolute top-5 right-5 text-[#3b82f6]/10 pointer-events-none"
+        aria-hidden="true"
+      />
+
+      <div className="relative flex items-center gap-4 mb-6">
         <Image
           src={t.avatarSource}
           alt={`${t.username} profile picture`}
@@ -31,42 +36,40 @@ function TestimonialCard({ t }: { t: TestimonialEntry }) {
           title={t.avatarNote}
         />
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2 mb-2">
-            <figcaption className="text-sm font-semibold text-white leading-none">
-              {t.username}
-            </figcaption>
+          <figcaption className="text-[0.9375rem] font-semibold text-white leading-tight truncate">
+            {t.username}
+          </figcaption>
+          <p className="mt-1.5 flex flex-wrap items-center gap-2 text-[0.6875rem] font-mono text-white/40">
             <span
-              className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[0.625rem] font-mono tracking-wider uppercase ${platformStyles(
+              className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[0.625rem] tracking-wider uppercase ${platformStyles(
                 t.platform,
               )}`}
             >
               {t.platform}
             </span>
-          </div>
-          <p className="text-[0.75rem] text-white/35 font-mono">{t.dateLabel}</p>
+            <span>{t.dateLabel}</span>
+          </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-1 text-[#3b82f6] mb-4">
-        <Quote className="w-4 h-4 shrink-0" />
-        <span className="text-[0.75rem] font-mono uppercase tracking-wider text-[#3b82f6]/60">
-          Review
-        </span>
-      </div>
-
-      <blockquote className="text-[0.9375rem] text-white/80 leading-relaxed flex-1">
+      <blockquote className="relative text-[0.9375rem] md:text-base text-white/80 leading-relaxed flex-1">
         {t.review}
       </blockquote>
 
-      <a
-        href={t.sourceUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-5 inline-flex items-center gap-1.5 text-[0.6875rem] font-mono uppercase tracking-wider text-[#666666] hover:text-white transition-colors duration-150"
-      >
-        View source
-        <ExternalLink className="w-3 h-3" />
-      </a>
+      <footer className="relative mt-6 pt-5 border-t border-[#1a1a1a] flex items-center justify-between gap-3">
+        <span className="text-[0.625rem] font-mono uppercase tracking-wider text-white/30">
+          Public review
+        </span>
+        <a
+          href={t.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1.5 text-[0.6875rem] font-mono uppercase tracking-wider text-[#666666] hover:text-white transition-colors duration-150"
+        >
+          View source
+          <ExternalLink className="w-3 h-3" />
+        </a>
+      </footer>
     </figure>
   );
 }

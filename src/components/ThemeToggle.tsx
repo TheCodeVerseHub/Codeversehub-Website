@@ -1,27 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
-
-type Theme = "dark" | "light";
+import { setTheme, useTheme } from "@/lib/theme";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
-
-  useEffect(() => {
-    const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-    setTheme(current);
-  }, []);
+  const theme = useTheme();
 
   const toggle = () => {
-    const next: Theme = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem("cvh-theme", next);
-    } catch {
-      // Storage can be blocked; the toggle still works for this visit.
-    }
+    setTheme(theme === "dark" ? "light" : "dark");
   };
 
   return (

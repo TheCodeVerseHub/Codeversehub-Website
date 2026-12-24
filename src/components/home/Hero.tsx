@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import DotGrid from "@/components/DotGrid";
+import { useTheme } from "@/lib/theme";
 
 const words = [
   "Real Software",
@@ -14,6 +15,7 @@ const words = [
 ];
 
 export default function Hero() {
+  const theme = useTheme();
   const [ready, setReady] = useState(false);
   const [wordIndex, setWordIndex] = useState(0);
   const [wordPhase, setWordPhase] = useState<"idle" | "out" | "in">("idle");
@@ -45,8 +47,8 @@ export default function Hero() {
         <DotGrid
           dotSize={3}
           gap={16}
-          baseColor="#262626"
-          activeColor="#3b82f6"
+          baseColor={theme === "light" ? "#cfcfd4" : "#262626"}
+          activeColor={theme === "light" ? "#2563eb" : "#3b82f6"}
           proximity={120}
           shockRadius={200}
           shockStrength={3}

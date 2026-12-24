@@ -127,6 +127,7 @@ export default function InfiniteCarousel<T>({
               className="cvh-inf-item"
               key={`${String(keyOf(item, i % count))}-${i}`}
               aria-hidden={i < count || i >= count * 2 ? true : undefined}
+              inert={i < count || i >= count * 2 ? true : undefined}
             >
               {renderItem(item, i % count)}
             </div>
