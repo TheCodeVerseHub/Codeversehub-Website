@@ -40,7 +40,8 @@ export default function Carousel<T>({
 
     const styles = window.getComputedStyle(track);
     const gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
-    const step = first.getBoundingClientRect().width + gap;
+    // Use offsetWidth (layout px) so CSS zoom on <html> does not skew the step.
+    const step = first.offsetWidth + gap;
     const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
     const nextPages = maxScroll > 0 ? Math.round(maxScroll / step) + 1 : 1;
 
@@ -67,7 +68,7 @@ export default function Carousel<T>({
 
     const styles = window.getComputedStyle(track);
     const gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
-    const step = first.getBoundingClientRect().width + gap;
+    const step = first.offsetWidth + gap;
     if (!step) return;
 
     const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);

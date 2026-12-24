@@ -77,7 +77,8 @@ export default function InfiniteCarousel<T>({
     const measure = () => {
       const styles = window.getComputedStyle(track);
       const gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
-      stepRef.current = first.getBoundingClientRect().width + gap;
+      // Use offsetWidth (layout px) so CSS zoom on <html> does not skew the step.
+      stepRef.current = first.offsetWidth + gap;
       applyTransform(false);
       setReady(true);
     };
