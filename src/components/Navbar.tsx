@@ -86,7 +86,7 @@ export default function Navbar() {
     <header className={`cvh-nav${scrolled ? " scrolled" : ""}${mobileOpen ? " open" : ""}`} id="nav">
       <Link href="/" className="cvh-nav-logo">
         <Image src="/logo.png" alt="" width={30} height={30} />
-        <span>CodeVerse</span>
+        <span>The CodeVerse Hub</span>
       </Link>
 
       <nav className="cvh-nav-links" id="navLinks">
