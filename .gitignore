@@ -45,3 +45,5 @@ yarn-error.log*
 next-env.d.ts
 fix_all_issues.sh
 fix_sections.py
+graphify*/
+audit.md
