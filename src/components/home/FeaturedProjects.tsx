@@ -322,25 +322,23 @@ export default function FeaturedProjects() {
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto mb-12">
-          <div className="grid gap-4 sm:grid-cols-3 max-w-3xl mx-auto mb-12">
-            {projectCategories.map((cat) => {
-              const Icon = cat.icon;
-              return (
-                <div key={cat.title} className="card p-6 group text-center">
-                  <div className="w-10 h-10 flex items-center justify-center mx-auto mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] transition-all duration-300 group-hover:scale-110">
-                    <Icon className="w-5 h-5 text-[#3b82f6]" />
-                  </div>
-                  <h3 className="font-heading text-sm font-semibold text-white mb-2">
-                    {cat.title}
-                  </h3>
-                  <p className="text-[0.75rem] text-[#666666] leading-relaxed">
-                    {cat.description}
-                  </p>
+        <div className="grid gap-4 sm:grid-cols-3 mb-10">
+          {projectCategories.map((cat) => {
+            const Icon = cat.icon;
+            return (
+              <div key={cat.title} className="card p-6 group text-center">
+                <div className="w-10 h-10 flex items-center justify-center mx-auto mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] transition-all duration-300 group-hover:scale-110">
+                  <Icon className="w-5 h-5 text-[#3b82f6]" />
                 </div>
-              );
-            })}
-          </div>
+                <h3 className="font-heading text-sm font-semibold text-white mb-2">
+                  {cat.title}
+                </h3>
+                <p className="text-[0.75rem] text-[#666666] leading-relaxed">
+                  {cat.description}
+                </p>
+              </div>
+            );
+          })}
         </div>
 
         {/* Repo cards */}
