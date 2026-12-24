@@ -5,7 +5,6 @@ import { LINKS } from "@/lib/constants";
 
 interface WidgetData {
   online: number;
-  invite: string | null;
 }
 
 /** Small live pill showing how many members are online in Discord. */
@@ -16,9 +15,9 @@ export default function DiscordPresence({ className = "" }: { className?: string
     let active = true;
     fetch("/api/discord/widget")
       .then((res) => (res.ok ? res.json() : null))
-      .then((json: { online?: number; invite?: string | null } | null) => {
+      .then((json: { online?: number } | null) => {
         if (!active || !json || typeof json.online !== "number") return;
-        setData({ online: json.online, invite: json.invite ?? null });
+        setData({ online: json.online });
       })
       .catch(() => {});
     return () => {
@@ -30,7 +29,7 @@ export default function DiscordPresence({ className = "" }: { className?: string
 
   return (
     <a
-      href={data.invite || LINKS.DISCORD}
+      href={LINKS.DISCORD}
       target="_blank"
       rel="noopener noreferrer"
       className={`cvh-presence ${className}`}
