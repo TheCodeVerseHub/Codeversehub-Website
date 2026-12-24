@@ -1,83 +1,172 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
+
+interface Greeting {
+  text: string;
+  lang: string;
+  code: string;
+  dir?: "rtl";
+}
+
+/* A world tour of "hello", from Apple's hello screen by way of the community. */
+const GREETINGS: Greeting[] = [
+  { text: "Hello", lang: "English", code: "EN" },
+  { text: "Bonjour", lang: "French", code: "FR" },
+  { text: "Hola", lang: "Spanish", code: "ES" },
+  { text: "Olá", lang: "Portuguese", code: "PT" },
+  { text: "Ciao", lang: "Italian", code: "IT" },
+  { text: "Hallo", lang: "German", code: "DE" },
+  { text: "Привет", lang: "Russian", code: "RU" },
+  { text: "Γεια σας", lang: "Greek", code: "EL" },
+  { text: "Merhaba", lang: "Turkish", code: "TR" },
+  { text: "नमस्ते", lang: "Hindi", code: "HI" },
+  { text: "こんにちは", lang: "Japanese", code: "JA" },
+  { text: "你好", lang: "Chinese", code: "ZH" },
+  { text: "안녕하세요", lang: "Korean", code: "KO" },
+  { text: "مرحبا", lang: "Arabic", code: "AR", dir: "rtl" },
+  { text: "שלום", lang: "Hebrew", code: "HE", dir: "rtl" },
+  { text: "Xin chào", lang: "Vietnamese", code: "VI" },
+];
+
+const GREETING_MS = 115;
+const WELCOME_HOLD_MS = 460;
+const EXIT_MS = 620;
+const TOTAL_MS = GREETINGS.length * GREETING_MS + WELCOME_HOLD_MS;
+
+type Stage = "greeting" | "welcome" | "leaving" | "hidden";
 
 export default function LoadingScreen() {
-  const [phase, setPhase] = useState<"typing" | "complete" | "fade" | "hidden">("typing");
-  const [displayText, setDisplayText] = useState("");
-  const fullText = "Welcome to TCVH";
+  const [stage, setStage] = useState<Stage>("greeting");
+  const [index, setIndex] = useState(0);
 
-  useEffect(() => {
-    let charIndex = 0;
-    const typeInterval = setInterval(() => {
-      charIndex++;
-      setDisplayText(fullText.slice(0, charIndex));
-      if (charIndex >= fullText.length) {
-        clearInterval(typeInterval);
-        setTimeout(() => setPhase("complete"), 300);
-      }
-    }, 65);
-    return () => clearInterval(typeInterval);
+  const skip = useCallback(() => {
+    setStage((current) => {
+      if (current === "hidden" || current === "leaving") return "hidden";
+      return "leaving";
+    });
   }, []);
 
+  // Cycle through the greetings, then hold on the welcome line.
   useEffect(() => {
-    if (phase === "complete") {
-      const fadeTimer = setTimeout(() => setPhase("fade"), 500);
-      const hideTimer = setTimeout(() => setPhase("hidden"), 1000);
-      return () => {
-        clearTimeout(fadeTimer);
-        clearTimeout(hideTimer);
-      };
-    }
-  }, [phase]);
+    if (stage !== "greeting") return;
 
-  if (phase === "hidden") return null;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const id = window.setTimeout(() => setStage("hidden"), 0);
+      return () => window.clearTimeout(id);
+    }
+
+    let step = 0;
+    const id = window.setInterval(() => {
+      step += 1;
+      if (step >= GREETINGS.length) {
+        window.clearInterval(id);
+        setStage("welcome");
+      } else {
+        setIndex(step);
+      }
+    }, GREETING_MS);
+    return () => window.clearInterval(id);
+  }, [stage]);
+
+  // Hold the final line, then slide the curtain up.
+  useEffect(() => {
+    if (stage !== "welcome") return;
+    const id = window.setTimeout(() => setStage("leaving"), WELCOME_HOLD_MS);
+    return () => window.clearTimeout(id);
+  }, [stage]);
+
+  useEffect(() => {
+    if (stage !== "leaving") return;
+    const id = window.setTimeout(() => setStage("hidden"), EXIT_MS);
+    return () => window.clearTimeout(id);
+  }, [stage]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") skip();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [skip]);
+
+  if (stage === "hidden") return null;
+
+  const isWelcome = stage === "welcome" || stage === "leaving";
+  const current = GREETINGS[index];
+  const pad = (n: number) => String(n).padStart(2, "0");
 
   return (
     <div
-      className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#050505]"
-      style={{
-        opacity: phase === "fade" ? 0 : 1,
-        transition: "opacity 0.5s ease-in-out",
-        pointerEvents: "none",
-      }}
+      className={`cvh-loader${stage === "leaving" ? " is-leaving" : ""}`}
+      onClick={skip}
     >
-      <div className="font-mono text-center">
-        <div className="flex items-center justify-center gap-2 text-sm mb-5">
-          <span className="text-[#fefefe]">$</span>
-          <span className="text-[#666666]">./init --env prod</span>
+      <span className="sr-only" role="status">
+        Loading The CodeVerse Hub
+      </span>
+
+      <div className="cvh-loader-grid" aria-hidden="true" />
+      <div className="cvh-loader-glow" aria-hidden="true" />
+
+      <header className="cvh-loader-top" aria-hidden="true">
+        <div className="cvh-loader-brand">
+          <Image src="/logo.png" alt="" width={26} height={26} />
+          <span>CodeVerse Hub</span>
         </div>
-        <div className="relative">
-          <span className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white tracking-tight">
-            {displayText}
-          </span>
-          {phase === "typing" && (
+        <span className="cvh-loader-cmd">
+          <i>$</i> say hello --all
+        </span>
+      </header>
+
+      <div className="cvh-loader-center" aria-hidden="true">
+        {isWelcome ? (
+          <div key="welcome" className="cvh-loader-word-wrap">
+            <span className="cvh-loader-word is-final">Hello, developer.</span>
+            <span className="cvh-loader-meta">
+              <b>Welcome to The CodeVerse Hub</b>
+            </span>
+          </div>
+        ) : (
+          <div key={current.code} className="cvh-loader-word-wrap">
             <span
-              className="inline-block w-[2px] h-[1em] bg-[#fefefe] ml-0.5 align-middle"
-              style={{ animation: "cursor-blink 1s step-end infinite" }}
-            />
-          )}
-        </div>
-        <div className="mt-6 w-48 h-px bg-[#1a1a1a] mx-auto overflow-hidden">
-          <div
-            className="h-full bg-[#fefefe]"
-            style={{
-              animation: phase === "typing" ? "loading-progress 2s ease-in-out forwards" : "none",
-              width: phase === "complete" ? "100%" : undefined,
-              transition: "width 0.4s ease",
-            }}
-          />
-        </div>
-        <div className="mt-4 flex items-center justify-center gap-2 font-mono text-[0.625rem] text-[#666666]">
-          <span
-            className="inline-block w-1.5 h-1.5 rounded-full bg-[#fefefe]"
-            style={{
-              animation: phase === "typing" ? "loading-pulse 1s ease-in-out infinite" : "none",
-            }}
-          />
-          <span>{phase === "typing" ? "initializing..." : "ready"}</span>
-        </div>
+              className="cvh-loader-word"
+              lang={current.code.toLowerCase()}
+              dir={current.dir}
+            >
+              {current.text}
+            </span>
+            <span className="cvh-loader-meta">
+              <b>{current.lang}</b>
+              <i />
+              <span>{current.code}</span>
+              <i />
+              <span>
+                {pad(index + 1)} / {pad(GREETINGS.length)}
+              </span>
+            </span>
+          </div>
+        )}
       </div>
+
+      <footer className="cvh-loader-bottom">
+        <span className="cvh-loader-status" aria-hidden="true">
+          <i className="cvh-loader-dot" /> initializing experience
+        </span>
+        <div className="cvh-loader-progress" aria-hidden="true">
+          <span style={{ animationDuration: `${TOTAL_MS}ms` }} />
+        </div>
+        <button
+          type="button"
+          className="cvh-loader-skip"
+          onClick={(event) => {
+            event.stopPropagation();
+            skip();
+          }}
+        >
+          skip <kbd>esc</kbd>
+        </button>
+      </footer>
     </div>
   );
 }
