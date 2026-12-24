@@ -21,7 +21,7 @@ export default function FAQ() {
   };
 
   return (
-    <section className="section-spacing" aria-labelledby="faq-heading">
+    <section className="section-spacing" id="faq" aria-labelledby="faq-heading">
       <div className="section-divider mb-0" />
       <div className="section-container pt-10 md:pt-12">
         <div className="cvh-faq-inner">
