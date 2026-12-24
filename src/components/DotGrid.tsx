@@ -164,15 +164,24 @@ export default function DotGrid({
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    const wrap = wrapperRef.current;
     if (!canvas) return;
 
     let frameId = 0;
+    let running = false;
+    let inView = true;
     const proximitySq = proximity * proximity;
 
     const render = () => {
       const ctx = canvas.getContext("2d");
       if (!ctx) {
         frameId = window.requestAnimationFrame(render);
+        return;
+      }
+
+      // Pause drawing while the tab is hidden; resume when it is visible again.
+      if (document.hidden) {
+        running = false;
         return;
       }
 
@@ -205,8 +214,35 @@ export default function DotGrid({
       frameId = window.requestAnimationFrame(render);
     };
 
-    frameId = window.requestAnimationFrame(render);
-    return () => window.cancelAnimationFrame(frameId);
+    const start = () => {
+      if (running || !inView || document.hidden) return;
+      running = true;
+      frameId = window.requestAnimationFrame(render);
+    };
+
+    const stop = () => {
+      running = false;
+      window.cancelAnimationFrame(frameId);
+    };
+
+    const sync = () => {
+      if (inView && !document.hidden) start();
+      else stop();
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      inView = entries[0]?.isIntersecting ?? true;
+      sync();
+    });
+    if (wrap) observer.observe(wrap);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+
+    return () => {
+      stop();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
   }, [activeRgb, baseColor, baseRgb, drawDot, proximity]);
 
   useEffect(() => {

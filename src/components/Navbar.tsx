@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Github } from "lucide-react";
+import { ChevronDown, Github, Search } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { LINKS } from "@/lib/constants";
 
@@ -22,6 +22,10 @@ const navLinks = [
 /* Secondary pages grouped under the "More" dropdown. */
 const moreLinks = [
   { href: "/pages", label: "All Pages" },
+  { href: "/events", label: "Events" },
+  { href: "/showcase", label: "Showcase" },
+  { href: "/changelog", label: "Changelog" },
+  { href: "/stats", label: "Open-source Stats" },
   { href: "/join-organization", label: "Join the Organization" },
   { href: "/pages/faq", label: "FAQ" },
   { href: "/pages/rules", label: "Rules" },
@@ -146,6 +150,15 @@ export default function Navbar() {
       </nav>
 
       <div className="cvh-nav-actions">
+        <button
+          type="button"
+          className="cvh-icon-btn"
+          aria-label="Search the site (Ctrl+K)"
+          title="Search (Ctrl+K)"
+          onClick={() => window.dispatchEvent(new Event("cvh:open-search"))}
+        >
+          <Search className="w-4 h-4" />
+        </button>
         <div className="cvh-nav-clock">
           <span className="muted">Local time</span>
           <b>{time}</b>

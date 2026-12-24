@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -42,6 +43,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ShinyText from "@/components/ShinyText";
 import type {
   Badge,
   Resource,
@@ -53,13 +55,13 @@ import { languages as initialLanguages } from "@/lib/resources/data/languages";
 
 function LogoImage({ src, alt }: { src: string; alt: string }) {
   return (
-    <img
+    <Image
       src={src}
       alt={alt}
       className="w-5 h-5"
-      loading="lazy"
       width={20}
       height={20}
+      unoptimized
     />
   );
 }
@@ -171,7 +173,7 @@ const badgeStyles: Record<
 };
 
 const pillBase =
-  "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border bg-white/[0.06]";
+  "inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border bg-white/[0.06]";
 
 function BadgePill({ badge }: { badge: Badge }) {
   const style = badgeStyles[badge];
@@ -186,7 +188,7 @@ function BadgePill({ badge }: { badge: Badge }) {
 
 function MetaPill({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border border-white/[0.06] bg-white/[0.04] text-white/45">
+    <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border border-white/[0.06] bg-white/[0.04] text-white/45">
       {children}
     </span>
   );
@@ -221,7 +223,7 @@ function ResourceCard({ resource, contextLabel }: ResourceCardProps) {
       </p>
       <div className="mt-auto pt-1 flex flex-wrap items-center gap-1.5">
         {contextLabel && (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border border-white/[0.08] bg-white/[0.03] text-white/50">
+          <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border border-white/[0.08] bg-white/[0.03] text-white/50">
             {contextLabel}
           </span>
         )}
@@ -349,22 +351,30 @@ export default function ResourcesPage() {
       <div className="max-w-6xl mx-auto px-4 md:px-6 pt-28 md:pt-32 pb-16">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-[#fefefe] hover:text-[#fefefe] mb-8 transition-colors duration-150"
+          className="inline-flex items-center gap-2 text-white/40 hover:text-white mb-8 transition-colors duration-150 text-sm"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Home
         </Link>
 
-        <div className="mb-8 text-center max-w-2xl mx-auto">
-          <span className="cvh-label mb-4">Resources</span>
-          <h1 className="heading-xl text-3xl md:text-5xl text-white mb-3 tracking-tight">
-            Learning Resources
+        <header className="mb-10 text-center max-w-2xl mx-auto">
+          <span className="section-label mb-6">Resources</span>
+          <h1 className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5">
+            <ShinyText
+              text="Learning Resources"
+              shineColor="#fefefe"
+              color="#fefefe"
+              speed={5}
+              spread={150}
+              direction="left"
+              yoyo={true}
+            />
           </h1>
-          <p className="text-white/50 text-base md:text-lg leading-relaxed">
+          <p className="text-[#666666] text-base md:text-lg leading-relaxed">
             Curated by the CodeVerse Hub community — pick a topic and dive in,
             or search the whole library below.
           </p>
-        </div>
+        </header>
 
         {/* Search */}
         <div
@@ -385,14 +395,14 @@ export default function ResourcesPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search 500+ resources across every topic…"
-            className="w-full pl-10 pr-10 py-3 rounded-lg bg-white/[0.03] border border-white/[0.08] text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/40 focus:bg-white/[0.05] transition-colors duration-150"
+            className="w-full pl-10 pr-10 py-3 bg-[rgba(255,255,255,0.03)] border border-[#1a1a1a] text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/40 focus:bg-white/[0.05] transition-colors duration-150"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-white/40 hover:text-white hover:bg-white/[0.06] transition-colors duration-150"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-white/40 hover:text-white hover:bg-white/[0.06] transition-colors duration-150"
             >
               <X className="w-4 h-4" />
             </button>
@@ -410,13 +420,13 @@ export default function ResourcesPage() {
                     key={id}
                     onClick={() => selectCategory(id)}
                     aria-pressed={isActive}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-lg text-left whitespace-nowrap transition-all duration-150 ${
+                    className={`flex items-center gap-3 px-4 py-3 text-left whitespace-nowrap transition-all duration-150 ${
                       isActive
                         ? "bg-white/[0.08] text-white border border-white/[0.12]"
                         : "text-white/50 hover:text-white hover:bg-white/[0.03] border border-transparent"
                     }`}
                   >
-                    <span className="p-1.5 rounded-lg bg-[#333333] text-white">
+                    <span className="w-8 h-8 flex items-center justify-center border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] text-[#3b82f6]">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <span className="font-medium text-sm">
@@ -451,7 +461,7 @@ export default function ResourcesPage() {
                 </div>
 
                 {searchResults.length === 0 ? (
-                  <div className="p-10 rounded-xl border border-white/[0.08] bg-white/[0.02] text-center">
+                  <div className="p-10 border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] text-center">
                     <p className="text-white/40 text-sm mb-2">
                       No resources match “{query.trim()}”.
                     </p>
@@ -467,7 +477,7 @@ export default function ResourcesPage() {
                       return (
                         <section key={catId}>
                           <h3 className="text-lg font-semibold text-white/80 mb-4 flex items-center gap-2">
-                            <span className="p-1.5 rounded-lg bg-[#333333] text-white">
+                            <span className="w-8 h-8 flex items-center justify-center border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] text-[#3b82f6]">
                               <Icon className="w-4 h-4" aria-hidden="true" />
                             </span>
                             {items[0].categoryLabel}
@@ -493,7 +503,7 @@ export default function ResourcesPage() {
             ) : !active ? (
               /* ── Category still loading or failed to load ───── */
               failedId === activeId ? (
-                <div className="p-10 rounded-xl border border-white/[0.08] bg-white/[0.02] text-center">
+                <div className="p-10 border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] text-center">
                   <p className="text-white/60 text-sm mb-2">
                     This topic could not be loaded.
                   </p>
@@ -509,16 +519,16 @@ export default function ResourcesPage() {
                   </button>
                 </div>
               ) : (
-                <div className="p-10 rounded-xl border border-white/[0.08] bg-white/[0.02] text-center">
+                <div className="p-10 border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] text-center">
                   <p className="text-white/40 text-sm">Loading resources…</p>
                 </div>
               )
             ) : (
               /* ── Category view ──────────────────────────────── */
               <>
-                <div className="mb-8 p-6 rounded-xl border border-white/[0.08] bg-white/[0.02]">
+                <div className="mb-8 p-6 border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)]">
                   <div className="flex items-center gap-3 mb-2">
-                    <span className="p-2 rounded-lg bg-[#333333] text-white">
+                    <span className="w-10 h-10 flex items-center justify-center border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] text-[#3b82f6]">
                       <ActiveIcon className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <h2 className="text-2xl font-bold text-white tracking-tight">
@@ -532,9 +542,9 @@ export default function ResourcesPage() {
                   {active.subcategories.map((section) => (
                     <div key={section.id}>
                       <h3 className="text-lg font-semibold text-white/80 mb-4 flex items-center gap-2">
-                        <div className="w-0.5 h-5 rounded-full bg-[#fefefe]" />
+                        <div className="w-0.5 h-5 bg-[#fefefe]" />
                         {logos[section.id] ?? (
-                          <span className="w-5 h-5 rounded-md bg-white/[0.08] flex items-center justify-center text-[10px] font-bold text-white/40">
+                          <span className="w-5 h-5 bg-white/[0.08] flex items-center justify-center text-[10px] font-bold text-white/40">
                             {section.label.charAt(0)}
                           </span>
                         )}

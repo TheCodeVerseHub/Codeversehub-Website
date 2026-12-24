@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import ShinyText from "@/components/ShinyText";
 import InfiniteCarousel from "@/components/InfiniteCarousel";
-import { ExternalLink, MessageCircle, Quote } from "lucide-react";
+import TestimonialForm from "@/components/home/TestimonialForm";
+import { ExternalLink, MessageCircle, PenLine, Quote } from "lucide-react";
 import { LINKS } from "@/lib/constants";
 import {
   testimonialSourceLinks,
@@ -17,7 +19,16 @@ function platformStyles(platform: TestimonialEntry["platform"]) {
     : "border-[#1a1a1a] bg-[rgba(255,255,255,0.03)] text-[#afafaf]";
 }
 
+const REVIEW_LIMIT = 220;
+
 function TestimonialCard({ t }: { t: TestimonialEntry }) {
+  const [expanded, setExpanded] = useState(false);
+  const isLong = t.review.length > REVIEW_LIMIT + 20;
+  const shown =
+    !isLong || expanded
+      ? t.review
+      : `${t.review.slice(0, REVIEW_LIMIT).replace(/\s+\S*$/, "")}…`;
+
   return (
     <figure className="card testimonial-card relative p-6 md:p-8 flex flex-col h-full overflow-hidden">
       <Quote
@@ -53,8 +64,18 @@ function TestimonialCard({ t }: { t: TestimonialEntry }) {
       </div>
 
       <blockquote className="relative text-[0.9375rem] md:text-base text-white/80 leading-relaxed flex-1">
-        {t.review}
+        {shown}
       </blockquote>
+      {isLong && (
+        <button
+          type="button"
+          onClick={() => setExpanded((value) => !value)}
+          aria-expanded={expanded}
+          className="relative mt-3 self-start text-[0.75rem] font-mono uppercase tracking-wider text-[#3b82f6] hover:text-white transition-colors duration-150"
+        >
+          {expanded ? "Show less" : "Show more"}
+        </button>
+      )}
 
       <footer className="relative mt-6 pt-5 border-t border-[#1a1a1a] flex items-center justify-between gap-3">
         <span className="text-[0.625rem] font-mono uppercase tracking-wider text-white/30">
@@ -75,6 +96,8 @@ function TestimonialCard({ t }: { t: TestimonialEntry }) {
 }
 
 export default function Testimonials() {
+  const [showForm, setShowForm] = useState(false);
+
   return (
     <section className="section-spacing" id="testimonials" aria-labelledby="testimonials-heading">
       <div className="section-container">
@@ -147,6 +170,24 @@ export default function Testimonials() {
           </a>{" "}
           listings.
         </p>
+
+        <div className="text-center mt-6">
+          <button
+            type="button"
+            onClick={() => setShowForm((value) => !value)}
+            aria-expanded={showForm}
+            className="btn-secondary h-10 px-6 text-[0.8125rem]"
+          >
+            <PenLine className="w-4 h-4" />
+            {showForm ? "Hide review form" : "Share your review"}
+          </button>
+        </div>
+
+        {showForm && (
+          <div className="mt-8">
+            <TestimonialForm />
+          </div>
+        )}
       </div>
     </section>
   );

@@ -8,24 +8,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { LINKS } from "@/lib/constants";
-
-/**
- * Data shape for a community showcase card. Currently empty populate from
- * a CMS, a Discord webhook, or a community form once available.
- */
-interface Showcase {
-  id: string;
-  title: string;
-  description: string;
-  author: string;
-  image?: string;
-  github?: string;
-  demo?: string;
-  discordThread?: string;
-  tech: string[];
-}
-
-const showcases: Showcase[] = [];
+import { showcaseProjects } from "@/lib/showcase";
 
 export default function CommunityShowcase() {
   return (
@@ -53,9 +36,9 @@ export default function CommunityShowcase() {
           </p>
         </div>
 
-        {showcases.length > 0 ? (
+        {showcaseProjects.length > 0 ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
-            {showcases.map((item) => (
+            {showcaseProjects.map((item) => (
               <article key={item.id} className="card p-6 group flex flex-col">
                 <div className="aspect-[16/9] mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] flex items-center justify-center overflow-hidden">
                   {item.image ? (

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import DotGrid from "@/components/DotGrid";
+import DiscordPresence from "@/components/DiscordPresence";
 import { useTheme } from "@/lib/theme";
 
 const words = [
@@ -104,6 +105,8 @@ export default function Hero() {
             See our projects
           </Link>
         </div>
+
+        <DiscordPresence className="mt-5" />
       </div>
 
       <div className="cvh-hero-bottom">

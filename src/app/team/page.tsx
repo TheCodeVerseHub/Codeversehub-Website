@@ -1,4 +1,5 @@
 import { getRepos, getContributors } from "@/lib/github";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Github, ExternalLink } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -88,9 +89,11 @@ export default async function TeamPage() {
                 rel="noopener noreferrer"
                 className="cvh-card p-5 flex items-center gap-4 group"
               >
-                <img
+                <Image
                   src={`https://avatars.githubusercontent.com/${m.login}?s=80`}
                   alt={m.login}
+                  width={48}
+                  height={48}
                   className="w-12 h-12 rounded-full"
                 />
                 <div className="min-w-0">
@@ -130,9 +133,11 @@ export default async function TeamPage() {
                   rel="noopener noreferrer"
                   className="cvh-card p-4 flex items-center gap-3 group"
                 >
-                  <img
+                  <Image
                     src={`${c.avatar_url}&s=48`}
                     alt={c.login}
+                    width={36}
+                    height={36}
                     className="w-9 h-9 rounded-full"
                   />
                   <div className="min-w-0 flex-1">

@@ -2,6 +2,7 @@
 
 import ShinyText from "@/components/ShinyText";
 import Carousel from "@/components/Carousel";
+import DiscordPresence from "@/components/DiscordPresence";
 import {
   MessageSquare,
   Code2,
@@ -179,6 +180,9 @@ export default function DiscordSection() {
             </svg>
             <span className="relative z-10">Join the Discord</span>
           </a>
+          <div className="mt-5 flex justify-center">
+            <DiscordPresence />
+          </div>
         </div>
       </div>
     </section>

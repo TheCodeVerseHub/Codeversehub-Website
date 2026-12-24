@@ -4,6 +4,8 @@ import localFont from "next/font/local";
 import "./globals.css";
 import LoadingScreen from "@/components/LoadingScreen";
 import SiteBackground from "@/components/SiteBackground";
+import CommandPalette from "@/components/CommandPalette";
+import Analytics from "@/components/Analytics";
 
 const geist = localGeist({
   src: "../../public/fonts/GeistVF.woff2",
@@ -131,20 +133,11 @@ export const metadata: Metadata = {
     siteName,
     type: "website",
     locale: "en_US",
-    images: [
-      {
-        url: "/logo.png",
-        width: 512,
-        height: 512,
-        alt: siteName,
-      },
-    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: siteName,
     description: siteDescription,
-    images: ["/logo.png"],
   },
   icons: {
     icon: "/logo.png",
@@ -230,6 +223,8 @@ export default function RootLayout({
 
         <SiteBackground />
         <LoadingScreen />
+        <CommandPalette />
+        <Analytics />
         {children}
       </body>
     </html>

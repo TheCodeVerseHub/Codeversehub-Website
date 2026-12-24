@@ -10,6 +10,7 @@ import {
   getCaseStudyForRepo,
   type CaseStudy,
 } from "@/lib/case-studies";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -135,10 +136,12 @@ function RepoCard({
         <div className="mt-4 pt-3 border-t border-white/[0.05] flex items-center gap-2">
           <div className="flex -space-x-2">
             {contributors.slice(0, 5).map((c) => (
-              <img
+              <Image
                 key={c.id}
                 src={`${c.avatar_url}&s=28`}
                 alt={c.login}
+                width={24}
+                height={24}
                 className="w-6 h-6 rounded-full border border-black"
                 title={`${c.login} ${c.contributions} contributions`}
               />

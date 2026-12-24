@@ -11,7 +11,8 @@ function StarField() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animId: number;
+    let animId = 0;
+    let running = false;
     let w = 0;
     let h = 0;
 
@@ -63,15 +64,33 @@ function StarField() {
       animId = requestAnimationFrame(draw);
     }
 
+    const start = () => {
+      if (running || document.hidden) return;
+      running = true;
+      animId = requestAnimationFrame(draw);
+    };
+
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(animId);
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) stop();
+      else start();
+    };
+
     init();
-    animId = requestAnimationFrame(draw);
+    start();
 
     const onResize = () => init();
     window.addEventListener("resize", onResize);
+    document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
-      cancelAnimationFrame(animId);
+      stop();
       window.removeEventListener("resize", onResize);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
