@@ -1,22 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import ShinyText from "@/components/ShinyText";
-import { Handshake, MessageCircle } from "lucide-react";
-import { LINKS } from "@/lib/constants";
-
-/**
- * Community partners. Empty until partner entries are added from a CMS,
- * the community form, or a manual list.
- */
-interface Partner {
-  id: string;
-  name: string;
-  description: string;
-  logo?: string;
-  href?: string;
-}
-
-const partners: Partner[] = [];
+import { Handshake } from "lucide-react";
+import { partners } from "@/lib/partners";
 
 export default function CommunityPartners() {
   return (
@@ -81,15 +68,13 @@ export default function CommunityPartners() {
         )}
 
         <div className="text-center mt-10">
-          <a
-            href={LINKS.DISCORD}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/partnership"
             className="btn-secondary h-10 px-6 text-[0.8125rem]"
           >
-            <MessageCircle className="w-4 h-4" />
+            <Handshake className="w-4 h-4" />
             Become a partner
-          </a>
+          </Link>
         </div>
       </div>
     </section>
