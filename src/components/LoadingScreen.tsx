@@ -30,7 +30,7 @@ const GREETINGS: Greeting[] = [
   { text: "Xin chào", lang: "Vietnamese", code: "VI" },
 ];
 
-const GREETING_MS = 115;
+const GREETING_MS = 150;
 const WELCOME_HOLD_MS = 460;
 const EXIT_MS = 620;
 const TOTAL_MS = GREETINGS.length * GREETING_MS + WELCOME_HOLD_MS;
