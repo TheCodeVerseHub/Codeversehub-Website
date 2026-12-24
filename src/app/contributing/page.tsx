@@ -86,7 +86,7 @@ export default function ContributingPage() {
   return (
     <div className="min-h-screen bg-black flex flex-col">
       <Navbar />
-      <main className="flex-1 max-w-7xl mx-auto px-4 py-16 w-full">
+      <main className="flex-1 max-w-5xl mx-auto px-4 md:px-6 pt-28 md:pt-32 pb-16 w-full">
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-[#fefefe] hover:text-[#fefefe] mb-8 transition-colors duration-150 text-sm"
@@ -95,12 +95,12 @@ export default function ContributingPage() {
           Back to Home
         </Link>
 
-        <header className="mb-12">
-          <p className="cvh-label mb-4">Get Involved</p>
-          <h1 className="text-3xl md:text-5xl font-bold text-white mb-4 tracking-tight">
+        <header className="mb-12 text-center max-w-2xl mx-auto">
+          <span className="cvh-label mb-4">Get Involved</span>
+          <h1 className="heading-xl text-3xl md:text-5xl text-white mb-4 tracking-tight">
             Contribution Guide
           </h1>
-          <p className="text-white/50 text-base md:text-lg max-w-2xl">
+          <p className="text-white/50 text-base md:text-lg leading-relaxed">
             We welcome contributions from developers of all experience levels.
             Here is how you can get started contributing to The Codeverse Hub
             open-source projects.

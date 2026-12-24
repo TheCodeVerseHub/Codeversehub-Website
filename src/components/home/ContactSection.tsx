@@ -116,14 +116,14 @@ export default function ContactSection() {
 
   return (
     <section className="section-spacing">
-      <div className="section-container cvh-wide">
+      <div className="section-container">
         <div className="cvh-contact-inner">
-          <div className="text-left mb-10">
+          <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="section-label mb-6">Contact</span>
             <h2 className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5 text-white">
               Get in touch
             </h2>
-            <p className="text-[#666666] text-base md:text-lg max-w-lg mx-auto leading-relaxed">
+            <p className="text-[#666666] text-base md:text-lg leading-relaxed">
               Questions, collaborations, or just want to say hi.
             </p>
           </div>

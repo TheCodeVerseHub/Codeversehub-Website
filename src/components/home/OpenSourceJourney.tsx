@@ -137,7 +137,7 @@ export default function OpenSourceJourney() {
       <div className="section-divider mb-0" />
       <div className="section-container pt-10 md:pt-12">
         <div className="max-w-4xl mx-auto">
-          <div className="text-left mb-10">
+          <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="section-label mb-6">Open Source</span>
             <h2
               id="journey-heading"
@@ -153,7 +153,7 @@ export default function OpenSourceJourney() {
                 yoyo={true}
               />
             </h2>
-            <p className="text-base md:text-lg text-[#666666] leading-relaxed max-w-2xl">
+            <p className="text-base md:text-lg text-[#666666] leading-relaxed">
               From first hello to maintainer, here is exactly how a member goes
               from lurker to shipping maintainer at The CodeVerse Hub.
             </p>

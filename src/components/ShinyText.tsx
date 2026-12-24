@@ -119,7 +119,7 @@ const ShinyText: React.FC<ShinyTextProps> = ({
 
   return (
     <motion.span
-      className={`inline-block ${className}`}
+      className={`shiny-text inline-block ${className}`}
       style={{ ...gradientStyle, backgroundPosition }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}

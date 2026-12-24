@@ -19,7 +19,7 @@ export default function CaseStudiesIndex() {
   return (
     <div className="min-h-screen bg-[#050505] flex flex-col">
       <Navbar />
-      <main className="flex-1 max-w-7xl mx-auto px-4 md:px-6 py-16 w-full">
+      <main className="flex-1 max-w-6xl mx-auto px-4 md:px-6 pt-28 md:pt-32 pb-16 w-full">
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors duration-150 text-sm mb-8"
@@ -28,18 +28,18 @@ export default function CaseStudiesIndex() {
           Back to Home
         </Link>
 
-        <header className="mb-12">
-          <p className="cvh-label mb-4">Case Studies</p>
+        <header className="mb-12 text-center max-w-2xl mx-auto">
+          <span className="cvh-label mb-4">Case Studies</span>
           <h1 className="heading-xl text-4xl md:text-5xl text-white mb-4 tracking-tight">
             How we build
           </h1>
-          <p className="text-white/50 text-base md:text-lg max-w-2xl leading-relaxed">
+          <p className="text-white/50 text-base md:text-lg leading-relaxed">
             Deep-dive write-ups on the engineering behind our flagship projects.
             Every case study walks through the problem, the architecture, the
             trade-offs, and the lessons learned the way we actually ship
             software at The CodeVerse Hub.
           </p>
-          <div className="flex flex-wrap gap-3 mt-8">
+          <div className="flex flex-wrap justify-center gap-3 mt-8">
             <Link
               href="/projects"
               className="btn-primary h-10 px-6 text-[0.8125rem]"

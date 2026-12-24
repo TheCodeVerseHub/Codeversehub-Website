@@ -3,14 +3,18 @@
  * Centralized to avoid duplication across the codebase.
  */
 export const COMMUNITY = {
-  /** Estimated active community members */
-  MEMBER_COUNT: "2000+",
+  /** Community members across Discord and other spaces */
+  MEMBER_COUNT: "2,400+",
   /** Number of GitHub repositories */
   REPO_COUNT: "15+",
   /** Total GitHub stars across all repos */
-  STAR_COUNT: "70+",
+  STAR_COUNT: "87+",
   /** Total GitHub forks across all repos */
-  FORK_COUNT: "30+",
+  FORK_COUNT: "50+",
+  /** Unique GitHub contributors */
+  CONTRIBUTOR_COUNT: "34+",
+  /** Merged pull requests across the org */
+  MERGED_PR_COUNT: "124",
   /** Number of countries with community members */
   COUNTRY_COUNT: "70+",
 } as const;

@@ -38,13 +38,14 @@ export default function Contributors() {
 
   return (
     <section className="cvh-contributors section-spacing" id="contributors" aria-labelledby="contributors-heading">
-      <div className="section-container">
-        <div className="cvh-contrib-head">
-          <span className="cvh-mono-label">07 — Contributors</span>
-          <h2 id="contributors-heading" className="cvh-section-title">
-            The People <em>Behind Us</em>
+      <div className="section-divider mb-0" />
+      <div className="section-container pt-10 md:pt-12">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <span className="section-label mb-6">Contributors</span>
+          <h2 id="contributors-heading" className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4">
+            The People <span className="text-[#666666]">Behind Us</span>
           </h2>
-          <p className="cvh-section-sub">
+          <p className="text-[#666666] text-base md:text-lg leading-relaxed">
             Building a structured open-source ecosystem where developers learn, contribute, and
             create impactful software together.
           </p>

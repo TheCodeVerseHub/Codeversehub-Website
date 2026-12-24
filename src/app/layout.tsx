@@ -203,8 +203,18 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${geist.variable} ${jetbrainsMono.variable} ${geistPixel.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${spaceGrotesk.variable} ${geist.variable} ${jetbrainsMono.variable} ${geistPixel.variable}`}
+    >
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            // Apply the saved day/night choice before paint to avoid a flash.
+            __html: `(function(){try{var p=new URLSearchParams(location.search).get("theme");var t=p||localStorage.getItem("cvh-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

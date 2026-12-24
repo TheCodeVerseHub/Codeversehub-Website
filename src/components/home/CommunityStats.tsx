@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import ShinyText from "@/components/ShinyText";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
+import CountUp from "@/components/reactbits/CountUp";
 import { COMMUNITY } from "@/lib/constants";
 import {
   fetchCommunitySnapshot,
@@ -25,8 +27,8 @@ const statCards: StatCard[] = [
     key: "members",
     label: "Discord Members",
     fallback: COMMUNITY.MEMBER_COUNT,
-    note: "community estimate",
-    liveNote: "community estimate",
+    note: "community members",
+    liveNote: "community members",
   },
   {
     key: "repositories",
@@ -55,18 +57,19 @@ const statCards: StatCard[] = [
   {
     key: "contributors",
     label: "Contributors",
-    fallback: "—",
-    live: (s) => s.stats?.contributorsCount?.toString() ?? "—",
-    note: "counting soon",
-    liveNote: "active contributors",
+    fallback: COMMUNITY.CONTRIBUTOR_COUNT,
+    live: (s) =>
+      s.stats ? `${s.stats.contributorsCount}+` : COMMUNITY.CONTRIBUTOR_COUNT,
+    note: "across the org",
+    liveNote: "live from GitHub",
   },
   {
     key: "merged-prs",
     label: "Merged PRs",
-    fallback: "—",
-    live: (s) => s.stats?.mergedPrsCount?.toLocaleString() ?? "—",
-    note: "counting soon",
-    liveNote: "merged pull requests",
+    fallback: COMMUNITY.MERGED_PR_COUNT,
+    live: (s) => s.stats?.mergedPrsCount?.toLocaleString() ?? COMMUNITY.MERGED_PR_COUNT,
+    note: "merged on GitHub",
+    liveNote: "live from GitHub",
   },
   {
     key: "countries",
@@ -78,9 +81,9 @@ const statCards: StatCard[] = [
   {
     key: "reviews",
     label: "Code Reviews",
-    fallback: "—",
-    note: "counting soon",
-    liveNote: "counting soon",
+    fallback: "24/7",
+    note: "peer reviews",
+    liveNote: "peer reviews",
   },
 ];
 
@@ -105,7 +108,7 @@ export default function CommunityStats() {
   return (
     <section className="section-spacing" aria-labelledby="stats-heading">
       <div className="section-container">
-        <div className="text-left mb-10">
+        <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="section-label mb-6">By the Numbers</span>
           <h2
             id="stats-heading"
@@ -121,10 +124,10 @@ export default function CommunityStats() {
               yoyo={true}
             />
           </h2>
-          <p className="text-[#666666] text-base md:text-lg max-w-xl leading-relaxed">
+          <p className="text-[#666666] text-base md:text-lg leading-relaxed">
             {live
-              ? "Live numbers pulled straight from our GitHub organization/Discord Server."
-              : "Estimates while we wire up live data, GitHub stats load automatically."}
+              ? "Live numbers pulled straight from our GitHub organization and Discord server."
+              : "Community numbers and GitHub stats that load automatically."}
           </p>
           {live && (
             <p className="mt-3 inline-flex items-center gap-2 text-[0.6875rem] font-mono text-[#3b82f6] tracking-wider">
@@ -140,33 +143,31 @@ export default function CommunityStats() {
           )}
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
           {statCards.map((stat) => {
             const value =
               live && stat.live && snapshot
                 ? stat.live(snapshot)
                 : stat.fallback;
-            const isPlaceholder = value === "—";
             const note = live && stat.liveNote ? stat.liveNote : stat.note;
             return (
-              <div
+              <SpotlightCard
                 key={stat.key}
                 className="card p-6 md:p-8 text-center group cursor-default"
               >
-                <span
+                <CountUp
+                  value={value}
                   className={`font-heading text-4xl sm:text-5xl md:text-6xl font-bold tracking-tighter leading-none ${
                     stat.key === "members" ? "text-[#3b82f6]" : "text-white"
-                  } ${isPlaceholder ? "opacity-40" : ""}`}
-                >
-                  {value}
-                </span>
+                  }`}
+                />
                 <span className="block mt-3 text-[0.6875rem] text-[#666666] uppercase tracking-[0.12em] font-medium font-mono">
                   {stat.label}
                 </span>
                 <span className="block mt-1 text-[0.625rem] text-white/25 font-mono">
                   {note}
                 </span>
-              </div>
+              </SpotlightCard>
             );
           })}
         </div>

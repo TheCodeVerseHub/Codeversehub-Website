@@ -90,8 +90,8 @@ export default function DiscordSection() {
   return (
     <section className="section-spacing" aria-labelledby="discord-heading">
       <div className="section-divider mb-0" />
-      <div className="section-container cvh-wide pt-10 md:pt-12">
-        <div className="text-left mb-10">
+      <div className="section-container pt-10 md:pt-12">
+        <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="section-label mb-6">The Discord</span>
           <h2
             id="discord-heading"
@@ -109,7 +109,7 @@ export default function DiscordSection() {
             <br />
             <span className="text-[#3b82f6]">the Discord</span>
           </h2>
-          <p className="text-[#666666] text-base md:text-lg max-w-2xl leading-relaxed">
+          <p className="text-[#666666] text-base md:text-lg leading-relaxed">
             It is not a chat room with a code channel bolted on. Every space in
             the server exists to move you from asking questions to shipping
             software.
@@ -143,7 +143,7 @@ export default function DiscordSection() {
         />
 
         {/* Audience strip (absorbed from the old "Who Is This For" section) */}
-        <div className="max-w-5xl mt-10">
+        <div className="max-w-5xl mx-auto mt-10">
           <p className="text-center text-[0.6875rem] font-mono text-white/30 tracking-widest uppercase mb-5">
             Who it&apos;s for
           </p>

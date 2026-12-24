@@ -149,7 +149,7 @@ export default async function ContentPage({ params }: PageProps) {
     return (
         <div className="min-h-screen bg-black flex flex-col">
             <Navbar />
-            <div className="flex-1 max-w-7xl mx-auto px-4 py-16">
+            <div className="flex-1 w-full max-w-6xl mx-auto px-4 md:px-6 pt-28 md:pt-32 pb-16">
                 <div className="flex items-center justify-between gap-4 mb-6">
                     <Link
                         href="/"

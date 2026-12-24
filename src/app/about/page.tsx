@@ -12,7 +12,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getRepos } from "@/lib/github";
-import { LINKS } from "@/lib/constants";
+import { COMMUNITY, LINKS } from "@/lib/constants";
 import type { Metadata } from "next";
 
 export const revalidate = 600;
@@ -78,7 +78,7 @@ export default async function AboutPage() {
   return (
     <div className="min-h-screen bg-[#050505] flex flex-col">
       <Navbar />
-      <main className="flex-1 max-w-4xl mx-auto px-4 md:px-6 py-16 w-full">
+      <main className="flex-1 max-w-5xl mx-auto px-4 md:px-6 pt-28 md:pt-32 pb-16 w-full">
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors duration-150 text-sm mb-10"
@@ -87,13 +87,13 @@ export default async function AboutPage() {
         </Link>
 
         {/* Hero */}
-        <section className="mb-20">
+        <section className="mb-20 text-center max-w-2xl mx-auto">
           <span className="cvh-label mb-4">About</span>
           <h1 className="heading-xl text-4xl md:text-5xl text-white mb-6 tracking-tight">
             We build open-source software.{" "}
             <span className="text-[#3b82f6]">Together.</span>
           </h1>
-          <p className="text-white/50 text-base md:text-lg leading-relaxed max-w-2xl">
+          <p className="text-white/50 text-base md:text-lg leading-relaxed">
             The CodeVerse Hub is an open-source developer community, not just a
             programming chat room. We&apos;re people who believe the best way to
             learn is to build real software, review real code, and ship real
@@ -192,7 +192,7 @@ export default async function AboutPage() {
               { value: stats?.repos ?? "15+", label: "Repositories" },
               { value: stats?.stars ?? "70+", label: "GitHub Stars" },
               { value: stats?.forks ?? "30+", label: "Forks" },
-              { value: "1,900+", label: "Community Members" },
+              { value: COMMUNITY.MEMBER_COUNT, label: "Community Members" },
             ].map((s) => (
               <div key={s.label} className="cvh-card px-5 py-6 text-center">
                 <p className="text-2xl md:text-3xl font-bold text-white">

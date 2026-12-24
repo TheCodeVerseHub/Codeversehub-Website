@@ -266,8 +266,8 @@ export default function GitHubActivity() {
   return (
     <section className="section-spacing" aria-labelledby="activity-heading">
       <div className="section-divider mb-0" />
-      <div className="section-container cvh-wide pt-10 md:pt-12">
-        <div className="text-left mb-10">
+      <div className="section-container pt-10 md:pt-12">
+        <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="section-label mb-6">GitHub</span>
           <h2
             id="activity-heading"
@@ -283,7 +283,7 @@ export default function GitHubActivity() {
               yoyo={true}
             />
           </h2>
-          <p className="text-[#666666] text-base md:text-lg max-w-xl leading-relaxed">
+          <p className="text-[#666666] text-base md:text-lg leading-relaxed">
             Real activity from our organization, fresh PRs, issues, repos and
             releases, straight from the GitHub API.
           </p>

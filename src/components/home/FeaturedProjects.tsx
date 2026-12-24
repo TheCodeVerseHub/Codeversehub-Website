@@ -298,8 +298,8 @@ export default function FeaturedProjects() {
   return (
     <section className="section-spacing" aria-labelledby="projects-heading">
       <div className="section-divider mb-0" />
-      <div className="section-container cvh-wide pt-10 md:pt-12">
-        <div className="text-left mb-10">
+      <div className="section-container pt-10 md:pt-12">
+        <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="section-label mb-6">Projects</span>
           <h2
             id="projects-heading"
@@ -315,16 +315,14 @@ export default function FeaturedProjects() {
               yoyo={true}
             />
           </h2>
-        </div>
-
-        {/* Project categories description */}
-        <div className="max-w-4xl mx-auto mb-12">
-          <p className="text-base md:text-lg text-[#666666] leading-relaxed text-left mb-10">
+          <p className="text-base md:text-lg text-[#666666] leading-relaxed">
             Our projects span across multiple domains of software development.
             Each repository is open for contribution, with active maintainers
             ready to review your code and guide your first pull request.
           </p>
+        </div>
 
+        <div className="max-w-4xl mx-auto mb-12">
           <div className="grid gap-4 sm:grid-cols-3 max-w-3xl mx-auto mb-12">
             {projectCategories.map((cat) => {
               const Icon = cat.icon;

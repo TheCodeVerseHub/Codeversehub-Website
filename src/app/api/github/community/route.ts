@@ -12,7 +12,6 @@ import { logger } from "@/lib/appeal-logger";
 export const revalidate = 600;
 
 const RELEASE_REPOS = 4;
-const CONTRIBUTOR_REPOS = 5;
 
 export async function GET() {
   try {
@@ -43,7 +42,7 @@ export async function GET() {
         }),
       ).catch(() => [] as null[]),
       Promise.all(
-        topByStars.slice(0, CONTRIBUTOR_REPOS).map(async (repo) => {
+        active.map(async (repo) => {
           try {
             const list = await getContributors(repo.name);
             return list.map<RepoContributor>((c) => ({ ...c, repo: repo.name }));
@@ -74,7 +73,10 @@ export async function GET() {
         });
       }
     }
-    const topContributors = [...contributorMap.values()]
+    const humanContributors = [...contributorMap.values()].filter(
+      (c) => !c.login.endsWith("[bot]"),
+    );
+    const topContributors = humanContributors
       .sort((a, b) => b.contributions - a.contributions)
       .slice(0, 8);
 
@@ -95,7 +97,7 @@ export async function GET() {
         activeRepoCount: active.length,
         totalStars,
         totalForks,
-        contributorsCount: topContributors.length,
+        contributorsCount: humanContributors.length,
         mergedPrsCount: merged.count,
         issueCount: issues.count,
         languages,

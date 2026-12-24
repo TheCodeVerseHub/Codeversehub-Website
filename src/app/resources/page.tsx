@@ -343,7 +343,7 @@ export default function ResourcesPage() {
   return (
     <div className="min-h-screen bg-black">
       <Navbar />
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-6xl mx-auto px-4 md:px-6 pt-28 md:pt-32 pb-16">
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-[#fefefe] hover:text-[#fefefe] mb-8 transition-colors duration-150"
@@ -352,11 +352,12 @@ export default function ResourcesPage() {
           Back to Home
         </Link>
 
-        <div className="mb-8">
-          <h1 className="text-3xl md:text-5xl font-bold text-white mb-3 tracking-tight">
+        <div className="mb-8 text-center max-w-2xl mx-auto">
+          <span className="cvh-label mb-4">Resources</span>
+          <h1 className="heading-xl text-3xl md:text-5xl text-white mb-3 tracking-tight">
             Learning Resources
           </h1>
-          <p className="text-white/50 text-base md:text-lg max-w-2xl">
+          <p className="text-white/50 text-base md:text-lg leading-relaxed">
             Curated by the CodeVerse Hub community — pick a topic and dive in,
             or search the whole library below.
           </p>
@@ -365,7 +366,7 @@ export default function ResourcesPage() {
         {/* Search */}
         <div
           role="search"
-          className="relative mb-10 max-w-2xl"
+          className="relative mb-10 max-w-2xl mx-auto"
           aria-label="Search resources"
         >
           <label htmlFor="resource-search" className="sr-only">

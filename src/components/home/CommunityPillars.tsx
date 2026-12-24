@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import ShinyText from "@/components/ShinyText";
+import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import {
   Code2,
   GitPullRequest,
@@ -59,8 +60,9 @@ const features = [
 export default function CommunityPillars() {
   return (
     <section className="section-spacing" aria-labelledby="pillars-heading">
-      <div className="section-container cvh-full">
-        <div className="text-left mb-12">
+      <div className="section-container">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <span className="section-label mb-6">What we do</span>
           <h2
             id="pillars-heading"
             className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4"
@@ -77,7 +79,7 @@ export default function CommunityPillars() {
             <br />
             <span className="text-[#3b82f6]">for developers</span>
           </h2>
-          <p className="text-[#a1a1aa] text-base md:text-lg leading-relaxed">
+          <p className="text-[#666666] text-base md:text-lg leading-relaxed">
             The CodeVerse Hub is an open-source developer community where people
             of all skill levels collaborate on real-world projects, contribute
             to GitHub repositories, and grow together through hands-on
@@ -86,13 +88,13 @@ export default function CommunityPillars() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
           {features.map((feature) => {
             const Icon = feature.icon;
             return (
-              <div
+              <SpotlightCard
                 key={feature.number}
-                className="card p-5 group relative flex flex-col"
+                className="card p-6 group relative flex flex-col"
               >
                 <span className="font-mono text-[0.625rem] text-[#666666] tracking-wider mb-3 block">
                   {feature.number}
@@ -109,13 +111,7 @@ export default function CommunityPillars() {
                   {feature.description}
                 </p>
 
-                <div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                  style={{
-                    background: `radial-gradient(400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.03), transparent 40%)`,
-                  }}
-                />
-              </div>
+              </SpotlightCard>
             );
           })}
         </div>

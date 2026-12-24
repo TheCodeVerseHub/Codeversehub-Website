@@ -209,7 +209,7 @@ export default async function ProjectsPage() {
   return (
     <div className="min-h-screen bg-[#050505] flex flex-col">
       <Navbar />
-      <main className="flex-1 max-w-7xl mx-auto px-4 md:px-6 py-16 w-full">
+      <main className="flex-1 max-w-6xl mx-auto px-4 md:px-6 pt-28 md:pt-32 pb-16 w-full">
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors duration-150 text-sm mb-8"
@@ -219,18 +219,18 @@ export default async function ProjectsPage() {
         </Link>
 
         {/* ── Header ─────────────────────────────────────── */}
-        <header className="mb-12">
-          <p className="cvh-label mb-4">Open Source</p>
+        <header className="mb-12 text-center max-w-2xl mx-auto">
+          <span className="cvh-label mb-4">Open Source</span>
           <h1 className="heading-xl text-4xl md:text-5xl text-white mb-4 tracking-tight">
             Our Projects
           </h1>
-          <p className="text-white/50 text-base md:text-lg max-w-2xl leading-relaxed">
+          <p className="text-white/50 text-base md:text-lg leading-relaxed">
             We build and maintain open-source software across multiple domains
             from Discord bots and developer tools to Linux distributions and a
             Wayland compositor. Every project is open for contributions, and our
             flagship builds come with full engineering case studies.
           </p>
-          <div className="flex flex-wrap gap-3 mt-8">
+          <div className="flex flex-wrap justify-center gap-3 mt-8">
             <Link
               href="/case-studies"
               className="btn-primary h-10 px-6 text-[0.8125rem]"

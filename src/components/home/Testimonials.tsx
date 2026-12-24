@@ -74,8 +74,8 @@ function TestimonialCard({ t }: { t: TestimonialEntry }) {
 export default function Testimonials() {
   return (
     <section className="section-spacing" aria-labelledby="testimonials-heading">
-      <div className="section-container cvh-wide">
-        <div className="text-left mb-10">
+      <div className="section-container">
+        <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="section-label mb-6">Testimonials</span>
           <h2
             id="testimonials-heading"
@@ -91,6 +91,9 @@ export default function Testimonials() {
               yoyo={true}
             />
           </h2>
+          <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+            Real words from members who build, review, and learn with us.
+          </p>
         </div>
 
         {testimonials.length > 0 ? (
