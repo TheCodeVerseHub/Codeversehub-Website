@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/team`, lastModified: new Date() },
     { url: `${siteUrl}/contributing`, lastModified: new Date() },
     { url: `${siteUrl}/resources`, lastModified: new Date() },
+    { url: `${siteUrl}/partnership`, lastModified: new Date() },
     { url: `${siteUrl}/pages`, lastModified: new Date() },
     { url: `${siteUrl}/ban-appeal`, lastModified: new Date() },
     ...getCaseStudies().map((cs) => ({

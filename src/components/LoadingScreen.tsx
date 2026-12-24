@@ -37,6 +37,27 @@ const TOTAL_MS = GREETINGS.length * GREETING_MS + WELCOME_HOLD_MS;
 
 type Stage = "greeting" | "welcome" | "leaving" | "hidden";
 
+const SEEN_KEY = "cvh-loader-seen";
+
+function shouldSkipIntro() {
+  if (document.documentElement.dataset.loader === "skip") return true;
+  // Deep links like /#faq should jump straight to the section.
+  if (window.location.hash.length > 1) return true;
+  try {
+    return sessionStorage.getItem(SEEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markIntroSeen() {
+  try {
+    sessionStorage.setItem(SEEN_KEY, "1");
+  } catch {
+    // Storage can be blocked; the intro simply plays again on the next load.
+  }
+}
+
 export default function LoadingScreen() {
   const [stage, setStage] = useState<Stage>("greeting");
   const [index, setIndex] = useState(0);
@@ -52,7 +73,13 @@ export default function LoadingScreen() {
   useEffect(() => {
     if (stage !== "greeting") return;
 
+    if (shouldSkipIntro()) {
+      const id = window.setTimeout(() => setStage("hidden"), 0);
+      return () => window.clearTimeout(id);
+    }
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      markIntroSeen();
       const id = window.setTimeout(() => setStage("hidden"), 0);
       return () => window.clearTimeout(id);
     }
@@ -79,6 +106,7 @@ export default function LoadingScreen() {
 
   useEffect(() => {
     if (stage !== "leaving") return;
+    markIntroSeen();
     const id = window.setTimeout(() => setStage("hidden"), EXIT_MS);
     return () => window.clearTimeout(id);
   }, [stage]);

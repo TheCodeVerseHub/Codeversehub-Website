@@ -7,7 +7,7 @@ import JoinOrganizationForm from "@/components/join-organization/JoinOrganizatio
 import { Github, Users2, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Join GitHub Organization | The CodeVerse Hub",
+  title: "Join GitHub Organization",
   description:
     "Apply to join The CodeVerse Hub GitHub Organization and contribute to our open-source projects, reviews, docs, testing, and engineering culture.",
   alternates: {

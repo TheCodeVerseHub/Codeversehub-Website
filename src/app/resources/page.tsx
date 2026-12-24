@@ -41,6 +41,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import type {
   Badge,
   Resource,
@@ -251,6 +252,7 @@ export default function ResourcesPage() {
     languages: initialLanguages,
   });
   const [query, setQuery] = useState("");
+  const [failedId, setFailedId] = useState<string | null>(null);
   const loadingRef = useRef<Set<string>>(new Set());
 
   const loadCategory = useCallback(
@@ -259,12 +261,13 @@ export default function ResourcesPage() {
       // so it is never fetched twice.
       if (loaded[id] || loadingRef.current.has(id)) return;
       loadingRef.current.add(id);
+      setFailedId((prev) => (prev === id ? null : prev));
       try {
         const cat = await categoryLoaders[id]();
         setLoaded((prev) => (prev[id] ? prev : { ...prev, [id]: cat }));
       } catch {
-        // A transient chunk failure just leaves the category unloaded;
-        // the user can retry by clicking the category again.
+        // Keep the failure visible so the user can retry the load.
+        setFailedId(id);
       } finally {
         loadingRef.current.delete(id);
       }
@@ -488,10 +491,28 @@ export default function ResourcesPage() {
                 )}
               </div>
             ) : !active ? (
-              /* ── Category still loading ─────────────────────── */
-              <div className="p-10 rounded-xl border border-white/[0.08] bg-white/[0.02] text-center">
-                <p className="text-white/40 text-sm">Loading resources…</p>
-              </div>
+              /* ── Category still loading or failed to load ───── */
+              failedId === activeId ? (
+                <div className="p-10 rounded-xl border border-white/[0.08] bg-white/[0.02] text-center">
+                  <p className="text-white/60 text-sm mb-2">
+                    This topic could not be loaded.
+                  </p>
+                  <p className="text-white/30 text-xs mb-5">
+                    Check your connection and try again.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => void loadCategory(activeId)}
+                    className="btn-secondary h-9 px-5 text-[0.75rem]"
+                  >
+                    Try again
+                  </button>
+                </div>
+              ) : (
+                <div className="p-10 rounded-xl border border-white/[0.08] bg-white/[0.02] text-center">
+                  <p className="text-white/40 text-sm">Loading resources…</p>
+                </div>
+              )
             ) : (
               /* ── Category view ──────────────────────────────── */
               <>
@@ -546,6 +567,7 @@ export default function ResourcesPage() {
           </p>
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

@@ -212,7 +212,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             // Apply the saved day/night choice before paint to avoid a flash.
-            __html: `(function(){try{var p=new URLSearchParams(location.search).get("theme");var t=p||localStorage.getItem("cvh-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();`,
+            __html: `(function(){try{var p=new URLSearchParams(location.search).get("theme");var t=p||localStorage.getItem("cvh-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}try{if(location.hash||sessionStorage.getItem("cvh-loader-seen")==="1")document.documentElement.dataset.loader="skip";}catch(e){}})();`,
           }}
         />
         <script

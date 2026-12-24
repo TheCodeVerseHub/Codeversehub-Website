@@ -32,9 +32,9 @@ export async function GET() {
     const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>The Codeverse Hub Latest Updates</title>
+    <title>The CodeVerse Hub Latest Updates</title>
     <link>${siteUrl}</link>
-    <description>Open-source project updates from The Codeverse Hub</description>
+    <description>Open-source project updates from The CodeVerse Hub</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${siteUrl}/feed.xml" rel="self" type="application/rss+xml"/>

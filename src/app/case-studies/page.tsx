@@ -7,7 +7,7 @@ import CaseStudyCard from "@/components/CaseStudyCard";
 import { getCaseStudies } from "@/lib/case-studies";
 
 export const metadata: Metadata = {
-  title: "Case Studies | The CodeVerse Hub",
+  title: "Case Studies",
   description:
     "Deep-dive engineering case studies of The CodeVerse Hub's flagship projects, Discord bots, Linux distributions, a Wayland compositor, and the community website.",
   alternates: { canonical: "/case-studies" },

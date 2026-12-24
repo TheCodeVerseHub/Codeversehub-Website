@@ -18,7 +18,7 @@ import type { Metadata } from "next";
 export const revalidate = 600;
 
 export const metadata: Metadata = {
-  title: "About | The Codeverse Hub",
+  title: "About",
   description:
     "Why The CodeVerse Hub exists: an open-source developer community built on learning by building, honest code reviews, and real projects shipped together.",
   alternates: { canonical: "/about" },
@@ -189,9 +189,9 @@ export default async function AboutPage() {
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {[
-              { value: stats?.repos ?? "15+", label: "Repositories" },
-              { value: stats?.stars ?? "70+", label: "GitHub Stars" },
-              { value: stats?.forks ?? "30+", label: "Forks" },
+              { value: stats?.repos ?? COMMUNITY.REPO_COUNT, label: "Repositories" },
+              { value: stats?.stars ?? COMMUNITY.STAR_COUNT, label: "GitHub Stars" },
+              { value: stats?.forks ?? COMMUNITY.FORK_COUNT, label: "Forks" },
               { value: COMMUNITY.MEMBER_COUNT, label: "Community Members" },
             ].map((s) => (
               <div key={s.label} className="cvh-card px-5 py-6 text-center">

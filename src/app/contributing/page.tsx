@@ -14,9 +14,9 @@ import Footer from "@/components/Footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contribution Guide | The Codeverse Hub",
+  title: "Contribution Guide",
   description:
-    "Learn how to contribute to open-source projects at The Codeverse Hub from first PR to becoming a maintainer.",
+    "Learn how to contribute to open-source projects at The CodeVerse Hub from first PR to becoming a maintainer.",
   alternates: { canonical: "/contributing" },
 };
 
@@ -102,7 +102,7 @@ export default function ContributingPage() {
           </h1>
           <p className="text-white/50 text-base md:text-lg leading-relaxed">
             We welcome contributions from developers of all experience levels.
-            Here is how you can get started contributing to The Codeverse Hub
+            Here is how you can get started contributing to The CodeVerse Hub
             open-source projects.
           </p>
         </header>

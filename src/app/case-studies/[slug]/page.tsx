@@ -37,10 +37,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) {
-    return { title: "Case Study Not Found | The Codeverse Hub" };
+    return { title: "Case Study Not Found" };
   }
   return {
-    title: `${study.title} -> Case Study | The Codeverse Hub`,
+    title: `${study.title} -> Case Study`,
     description: study.description,
     alternates: { canonical: `/case-studies/${study.slug}` },
     openGraph: {

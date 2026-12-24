@@ -8,8 +8,8 @@ import type { Metadata } from "next";
 export const revalidate = 600;
 
 export const metadata: Metadata = {
-  title: "Team & Contributors | The Codeverse Hub",
-  description: "Meet the maintainers and contributors building open-source projects at The Codeverse Hub.",
+  title: "Team & Contributors",
+  description: "Meet the maintainers and contributors building open-source projects at The CodeVerse Hub.",
   alternates: { canonical: "/team" },
 };
 

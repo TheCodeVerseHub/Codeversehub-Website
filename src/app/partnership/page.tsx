@@ -7,7 +7,8 @@ import { LINKS } from "@/lib/constants";
 import { partners } from "@/lib/partners";
 import { ExternalLink, Handshake, Mail, MessageCircle } from "lucide-react";
 
-const title = "Partnerships | The CodeVerse Hub";
+const title = "Partnerships";
+const fullTitle = "Partnerships | The CodeVerse Hub";
 const description =
   "Partner with The CodeVerse Hub. Meet the organizations that build alongside our community, or contact us to become a partner.";
 
@@ -16,14 +17,14 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/partnership" },
   openGraph: {
-    title,
+    title: fullTitle,
     description,
     url: "/partnership",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title,
+    title: fullTitle,
     description,
   },
 };

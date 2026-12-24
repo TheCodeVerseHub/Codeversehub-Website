@@ -333,6 +333,11 @@
     transform: translateY(-100%);
 }
 
+/* Set before paint for anchor links and repeat visits in the same tab. */
+html[data-loader="skip"] .cvh-loader {
+    display: none;
+}
+
 html[data-theme="light"] .cvh-loader {
     --ldr-bg: #f4f4f2;
     --ldr-text: #111113;

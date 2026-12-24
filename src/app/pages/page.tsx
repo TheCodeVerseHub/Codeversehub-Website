@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Pages | The CodeVerse Hub",
+  title: "Pages",
   description:
     "All server guides and reference pages of The CodeVerse Hub in one place.",
   alternates: { canonical: "/pages" },

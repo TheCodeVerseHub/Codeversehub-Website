@@ -22,6 +22,7 @@ const categories: LinkCategory[] = [
     links: [
       { name: "About", href: "/about" },
       { name: "Team", href: "/team" },
+      { name: "Become a Partner", href: "/partnership" },
       { name: "Join Discord", href: LINKS.DISCORD, external: true },
       { name: "Community Guidelines", href: "/pages/code-of-conduct" },
       { name: "Rules", href: "/pages/rules" },

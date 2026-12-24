@@ -30,7 +30,7 @@ import type { Metadata } from "next";
 export const revalidate = 600;
 
 export const metadata: Metadata = {
-  title: "Our Projects | The CodeVerse Hub",
+  title: "Our Projects",
   description:
     "Explore all open-source projects from The CodeVerse Hub -> Discord bots, Linux distros, developer tools, and more, with deep-dive case studies for our flagship builds.",
   alternates: { canonical: "/projects" },

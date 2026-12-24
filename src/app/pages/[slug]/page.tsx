@@ -93,14 +93,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     if (!page) {
         return {
-            title: "Page Not Found | The Codeverse Hub",
-            description: "The page you are looking for could not be found on The Codeverse Hub.",
+            title: "Page Not Found",
+            description: "The page you are looking for could not be found on The CodeVerse Hub.",
         };
     }
 
-    const title = `${page.title} | The Codeverse Hub`;
+    const title = page.title;
     const description =
-        page.description || "Guides and documentation from The Codeverse Hub community.";
+        page.description || "Guides and documentation from The CodeVerse Hub community.";
 
     return {
         title,

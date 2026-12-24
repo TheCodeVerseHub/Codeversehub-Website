@@ -48,6 +48,7 @@ export default function Navbar() {
   const [time, setTime] = useState("--:--");
   const [date, setDate] = useState("—");
   const moreRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -64,12 +65,19 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     const onPointerDown = (event: PointerEvent) => {
-      if (moreRef.current && !moreRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      if (moreRef.current && !moreRef.current.contains(target)) {
         setMoreOpen(false);
+      }
+      if (navRef.current && !navRef.current.contains(target)) {
+        setMobileOpen(false);
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMoreOpen(false);
+      if (event.key === "Escape") {
+        setMoreOpen(false);
+        setMobileOpen(false);
+      }
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -83,7 +91,11 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className={`cvh-nav${scrolled ? " scrolled" : ""}${mobileOpen ? " open" : ""}`} id="nav">
+    <header
+      ref={navRef}
+      className={`cvh-nav${scrolled ? " scrolled" : ""}${mobileOpen ? " open" : ""}`}
+      id="nav"
+    >
       <Link href="/" className="cvh-nav-logo">
         <Image src="/logo.png" alt="" width={30} height={30} />
         <span>The CodeVerse Hub</span>
@@ -95,6 +107,7 @@ export default function Navbar() {
             key={link.label}
             href={link.href}
             className={pathname === link.href ? "active" : undefined}
+            aria-current={pathname === link.href ? "page" : undefined}
             onClick={() => setMobileOpen(false)}
           >
             {link.label}
@@ -119,6 +132,7 @@ export default function Navbar() {
                 href={link.href}
                 role="menuitem"
                 className={pathname === link.href ? "active" : undefined}
+                aria-current={pathname === link.href ? "page" : undefined}
                 onClick={() => {
                   setMoreOpen(false);
                   setMobileOpen(false);
