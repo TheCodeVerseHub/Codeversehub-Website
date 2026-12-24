@@ -84,6 +84,8 @@
     }
 
     html {
+        /* Temporary test: scale the whole site like 110% browser zoom. */
+        zoom: 1.1;
         scroll-behavior: smooth;
         background-color: var(--bg-primary);
     }
