@@ -88,7 +88,7 @@ const audiences = [
 
 export default function DiscordSection() {
   return (
-    <section className="section-spacing" aria-labelledby="discord-heading">
+    <section className="section-spacing" id="discord" aria-labelledby="discord-heading">
       <div className="section-divider mb-0" />
       <div className="section-container pt-10 md:pt-12">
         <div className="text-center max-w-2xl mx-auto mb-10">

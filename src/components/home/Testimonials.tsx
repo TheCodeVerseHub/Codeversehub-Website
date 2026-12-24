@@ -76,7 +76,7 @@ function TestimonialCard({ t }: { t: TestimonialEntry }) {
 
 export default function Testimonials() {
   return (
-    <section className="section-spacing" aria-labelledby="testimonials-heading">
+    <section className="section-spacing" id="testimonials" aria-labelledby="testimonials-heading">
       <div className="section-container">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="section-label mb-6">Testimonials</span>

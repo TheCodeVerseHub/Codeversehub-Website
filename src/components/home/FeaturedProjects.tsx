@@ -296,7 +296,7 @@ export default function FeaturedProjects() {
   }, []);
 
   return (
-    <section className="section-spacing" aria-labelledby="projects-heading">
+    <section className="section-spacing" id="projects" aria-labelledby="projects-heading">
       <div className="section-divider mb-0" />
       <div className="section-container pt-10 md:pt-12">
         <div className="text-center max-w-2xl mx-auto mb-10">

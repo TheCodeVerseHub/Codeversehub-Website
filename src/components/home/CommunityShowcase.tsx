@@ -29,7 +29,7 @@ const showcases: Showcase[] = [];
 
 export default function CommunityShowcase() {
   return (
-    <section className="section-spacing" aria-labelledby="showcase-heading">
+    <section className="section-spacing" id="showcase" aria-labelledby="showcase-heading">
       <div className="section-divider mb-0" />
       <div className="section-container pt-10 md:pt-12">
         <div className="text-center max-w-2xl mx-auto mb-10">

@@ -115,7 +115,7 @@ export default function ContactSection() {
   const succeeded = fsState.succeeded;
 
   return (
-    <section className="section-spacing">
+    <section className="section-spacing" id="contact">
       <div className="section-container">
         <div className="cvh-contact-inner">
           <div className="text-center max-w-2xl mx-auto mb-10">

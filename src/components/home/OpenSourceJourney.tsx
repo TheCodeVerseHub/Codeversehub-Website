@@ -133,7 +133,7 @@ const flowRows = Array.from(
 
 export default function OpenSourceJourney() {
   return (
-    <section className="section-spacing" aria-labelledby="journey-heading">
+    <section className="section-spacing" id="journey" aria-labelledby="journey-heading">
       <div className="section-divider mb-0" />
       <div className="section-container pt-10 md:pt-12">
         <div className="max-w-4xl mx-auto">

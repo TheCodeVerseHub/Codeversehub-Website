@@ -59,7 +59,7 @@ const features = [
 
 export default function CommunityPillars() {
   return (
-    <section className="section-spacing" aria-labelledby="pillars-heading">
+    <section className="section-spacing" id="pillars" aria-labelledby="pillars-heading">
       <div className="section-container">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="section-label mb-6">What we do</span>
