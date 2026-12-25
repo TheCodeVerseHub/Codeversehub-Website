@@ -330,7 +330,7 @@ export default function GitHubActivity() {
             </a>
           </div>
         ) : (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
             {feeds?.map((feed) => (
               <FeedPanel key={feed.key} feed={feed} />
             ))}

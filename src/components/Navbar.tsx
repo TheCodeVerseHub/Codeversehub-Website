@@ -52,6 +52,7 @@ export default function Navbar() {
   const [time, setTime] = useState("--:--");
   const [date, setDate] = useState("—");
   const moreRef = useRef<HTMLDivElement>(null);
+  const burgerRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
 
@@ -81,6 +82,7 @@ export default function Navbar() {
       if (event.key === "Escape") {
         setMoreOpen(false);
         setMobileOpen(false);
+        if (navRef.current?.contains(document.activeElement)) burgerRef.current?.focus();
       }
     };
     document.addEventListener("pointerdown", onPointerDown);
@@ -105,7 +107,7 @@ export default function Navbar() {
         <span>The CodeVerse Hub</span>
       </Link>
 
-      <nav className="cvh-nav-links" id="navLinks">
+      <nav className="cvh-nav-links" id="navLinks" aria-label="Main navigation">
         {navLinks.map((link) => (
           <Link
             key={link.label}
@@ -192,7 +194,9 @@ export default function Navbar() {
       <button
         className="cvh-nav-burger"
         type="button"
-        aria-label="Menu"
+        ref={burgerRef}
+        aria-controls="navLinks"
+        aria-label={mobileOpen ? "Close menu" : "Open menu"}
         aria-expanded={mobileOpen}
         onClick={() => setMobileOpen((open) => !open)}
       >
