@@ -1,7 +1,7 @@
 # Graph Report - site  (2026-12-25)
 
 ## Corpus Check
-- 159 files · ~97,570 words
+- 159 files · ~97,563 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 22 file(s) not represented in the graph (top: .ttf 14, (none) 3, .woff2 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c7a2af25`
+- Built from commit: `dbc98b7e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -97,16 +97,16 @@
 10. `subcategory()` - 18 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `TeamPage()` --calls--> `Footer()`  [EXTRACTED]
-  src/app/team/page.tsx → src/components/Footer.tsx
-- `TeamPage()` --calls--> `Navbar()`  [EXTRACTED]
-  src/app/team/page.tsx → src/components/Navbar.tsx
+- `ContributingPage()` --calls--> `Footer()`  [EXTRACTED]
+  src/app/contributing/page.tsx → src/components/Footer.tsx
 - `ResourceCardProps` --references--> `Resource`  [EXTRACTED]
   src/app/resources/page.tsx → src/lib/resources/types.ts
 - `SearchItem` --references--> `Resource`  [EXTRACTED]
   src/app/resources/page.tsx → src/lib/resources/types.ts
 - `StatCard` --references--> `CommunitySnapshot`  [EXTRACTED]
   src/components/home/CommunityStats.tsx → src/lib/community.ts
+- `AnalysisInput` --references--> `GitHubProfile`  [EXTRACTED]
+  src/lib/application-analysis.ts → src/lib/github-profile.ts
 
 ## Import Cycles
 - None detected.
@@ -380,15 +380,15 @@ Nodes (3): Bots, Community Roles, Staff Roles
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `next` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `join-organization/route.ts`, `Navbar`, `github.ts`, `Footer`, `appeal-storage.ts`, `package.json`, `case-studies/index.ts`, `app/page.tsx`, `team/page.tsx`, `dependencies`, `app/layout.tsx`, `og-image.tsx`, `Testimonials.tsx`, `pages/[slug]/page.tsx`, `Hero.tsx`, `about/page.tsx`, `join-organization/page.tsx`, `events/page.tsx`, `FeaturedProjects.tsx`, `CommunityStats.tsx`, `changelog/page.tsx`, `GitHubActivity.tsx`, `FAQ.tsx`?**
-  _High betweenness centrality (0.163) - this node is a cross-community bridge._
+  _High betweenness centrality (0.165) - this node is a cross-community bridge._
 - **Should `resources/page.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.09175920514319112 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `CommunityStats.tsx` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `Icons.tsx`, `Navbar`, `package.json`, `case-studies/index.ts`, `HubFigure.tsx`, `app/page.tsx`, `dependencies`, `app/layout.tsx`, `Testimonials.tsx`, `pages/[slug]/page.tsx`, `Hero.tsx`, `about/page.tsx`, `join-organization/page.tsx`, `FeaturedProjects.tsx`, `changelog/page.tsx`, `GitHubActivity.tsx`, `ContactSection.tsx`, `motion`, `FAQ.tsx`?**
-  _High betweenness centrality (0.091) - this node is a cross-community bridge._
+  _High betweenness centrality (0.095) - this node is a cross-community bridge._
 - **Should `JoinOrganizationForm.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.06038961038961039 - nodes in this community are weakly interconnected._
 - **Why does `lucide-react` connect `next` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `Navbar`, `github.ts`, `Footer`, `package.json`, `case-studies/index.ts`, `app/page.tsx`, `team/page.tsx`, `dependencies`, `app/layout.tsx`, `Testimonials.tsx`, `pages/[slug]/page.tsx`, `Hero.tsx`, `about/page.tsx`, `join-organization/page.tsx`, `events/page.tsx`, `FeaturedProjects.tsx`, `CommunityStats.tsx`, `changelog/page.tsx`, `GitHubActivity.tsx`, `ContactSection.tsx`, `FAQ.tsx`?**
-  _High betweenness centrality (0.038) - this node is a cross-community bridge._
+  _High betweenness centrality (0.041) - this node is a cross-community bridge._
 - **Should `join-organization/route.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.08985507246376812 - nodes in this community are weakly interconnected._
 - **Should `Icons.tsx` be split into smaller, more focused modules?**

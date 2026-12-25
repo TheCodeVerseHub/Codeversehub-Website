@@ -143,7 +143,6 @@ export default function ContributingPage() {
           <div className="grid sm:grid-cols-2 gap-3">
             {tips.map((tip) => (
               <div key={tip.title} className="cvh-card p-6">
-                <div className="w-0.5 h-8 rounded-full bg-[#fefefe] mb-4" />
                 <h3 className="text-white font-semibold mb-1.5">{tip.title}</h3>
                 <p className="text-white/40 text-sm leading-relaxed">
                   {tip.description}
