@@ -223,7 +223,6 @@ export default async function ProjectsPage() {
 
         {/* ── Header ─────────────────────────────────────── */}
         <header className="mb-12 text-center max-w-2xl mx-auto">
-          <span className="cvh-label mb-4">Open Source</span>
           <h1 className="heading-xl text-4xl md:text-5xl text-white mb-4 tracking-tight">
             Our Projects
           </h1>

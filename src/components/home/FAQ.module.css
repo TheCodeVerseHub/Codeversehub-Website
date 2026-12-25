@@ -46,7 +46,6 @@
 .empty h4 { color: var(--text-primary); font-size: 18px; font-weight: 500; }
 .empty p { font-size: 13px; line-height: 1.7; }
 .support { display: flex; align-items: center; justify-content: space-between; gap: 28px; border-top: 1px solid var(--border-hover); margin-top: 40px; padding-top: 28px; }
-.supportLabel { color: var(--text-muted); font: 10px "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
 .support h3 { margin-top: 8px; font-family: "Space Grotesk", sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -.025em; }
 .support p { color: var(--text-secondary); font-size: 13px; line-height: 1.6; margin-top: 6px; }
 .support > a { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 48px; padding: 12px 20px; border-radius: 9px; border: 1px solid var(--border-hover); background: var(--bg-elevated); white-space: nowrap; font-size: 13px; transition: border-color .2s; }

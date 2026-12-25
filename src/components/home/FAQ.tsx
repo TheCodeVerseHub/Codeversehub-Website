@@ -24,7 +24,6 @@ export default function FAQ() {
       <div className="section-container pt-10 md:pt-12">
         <div className={styles.intro}>
           <div>
-            <span className="section-label mb-6">The community handbook</span>
             <h2 id="faq-heading" className={styles.title}>CodeVerse Hub<br /><span>FAQ</span></h2>
             <p className={styles.description}>Find out how to join Discord, open your first pull request, or become a maintainer.</p>
           </div>
@@ -87,7 +86,7 @@ export default function FAQ() {
         </div>
 
         <div className={styles.support}>
-          <div><span className={styles.supportLabel}>Discord support</span><h3>Still have a question?</h3><p>Ask in a help channel or open a support ticket.</p></div>
+          <div><h3>Still have a question?</h3><p>Ask in a help channel or open a support ticket.</p></div>
           <a href={LINKS.DISCORD} target="_blank" rel="noopener noreferrer">Ask on Discord <ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
       </div>

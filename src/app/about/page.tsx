@@ -88,7 +88,6 @@ export default async function AboutPage() {
 
         {/* Hero */}
         <section className="mb-20 text-center max-w-2xl mx-auto">
-          <span className="cvh-label mb-4">About</span>
           <h1 className="heading-xl text-4xl md:text-5xl text-white mb-6 tracking-tight">
             We build open-source software.{" "}
             <span className="text-[#3b82f6]">Together.</span>

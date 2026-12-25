@@ -37,7 +37,6 @@ export default function PartnershipPage() {
         <section className="section-spacing pt-28 md:pt-32">
           <div className="section-container">
             <div className="text-center max-w-2xl mx-auto">
-              <span className="section-label mb-6">Partnerships</span>
               <h1 className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-5 mt-5">
                 <ShinyText
                   text="Want to become a partner?"
@@ -80,7 +79,6 @@ export default function PartnershipPage() {
             <div className="section-divider mt-14 md:mt-16 mb-12" />
 
             <div className="text-center max-w-2xl mx-auto mb-10">
-              <span className="section-label mb-6">Our partners</span>
               <h2
                 id="partners-list-heading"
                 className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4"

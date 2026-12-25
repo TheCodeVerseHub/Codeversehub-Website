@@ -59,7 +59,6 @@ export default function JoinOrganizationPage() {
             <div className="max-w-5xl mx-auto">
               <ScrollReveal delay={50}>
                 <div className="text-center max-w-3xl mx-auto">
-                  <span className="section-label mb-6">Applications</span>
                   <h1 className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-5 mt-5">
                     <ShinyText
                       text="Join The CodeVerse Hub"

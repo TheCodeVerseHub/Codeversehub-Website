@@ -16,7 +16,6 @@ export default function CommunityShowcase() {
       <div className="section-divider mb-0" />
       <div className="section-container pt-10 md:pt-12">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="section-label mb-6">Showcase</span>
           <h2
             id="showcase-heading"
             className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4"

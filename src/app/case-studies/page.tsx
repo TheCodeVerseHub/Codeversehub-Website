@@ -29,7 +29,6 @@ export default function CaseStudiesIndex() {
         </Link>
 
         <header className="mb-12 text-center max-w-2xl mx-auto">
-          <span className="cvh-label mb-4">Case Studies</span>
           <h1 className="heading-xl text-4xl md:text-5xl text-white mb-4 tracking-tight">
             How we build
           </h1>

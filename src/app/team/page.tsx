@@ -69,7 +69,6 @@ export default async function TeamPage() {
         </Link>
 
         <header className="mb-12 text-center max-w-2xl mx-auto">
-          <span className="cvh-label mb-4">People</span>
           <h1 className="heading-xl text-3xl md:text-5xl text-white mb-4 tracking-tight">Team & Contributors</h1>
           <p className="text-white/50 text-base md:text-lg leading-relaxed">
             Our projects are built by a distributed team of maintainers and community contributors.

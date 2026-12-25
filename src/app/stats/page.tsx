@@ -153,7 +153,6 @@ export default async function StatsPage() {
             </Link>
 
             <header className="text-center max-w-2xl mx-auto mb-12">
-              <span className="section-label mb-6">Open source</span>
               <h1 className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5">
                 <ShinyText
                   text="Open-source stats"

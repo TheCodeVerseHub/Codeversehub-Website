@@ -358,7 +358,6 @@ export default function ResourcesPage() {
         </Link>
 
         <header className="mb-10 text-center max-w-2xl mx-auto">
-          <span className="section-label mb-6">Resources</span>
           <h1 className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5">
             <ShinyText
               text="Learning Resources"

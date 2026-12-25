@@ -119,7 +119,6 @@ export default function ContactSection() {
       <div className="section-container">
         <div className="cvh-contact-inner">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="section-label mb-6">Contact</span>
             <h2 className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5 text-white">
               Get in touch
             </h2>

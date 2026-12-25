@@ -20,7 +20,6 @@ export default function PagesIndex() {
       <Navbar />
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 md:px-6 pt-28 md:pt-32 pb-16">
         <header className="text-center max-w-2xl mx-auto mb-12">
-          <span className="cvh-label mb-4">Docs</span>
           <h1 className="heading-xl text-3xl md:text-5xl text-white mb-4 tracking-tight">
             Pages
           </h1>

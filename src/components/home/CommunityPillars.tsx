@@ -62,7 +62,6 @@ export default function CommunityPillars() {
     <section className="section-spacing" id="pillars" aria-labelledby="pillars-heading">
       <div className="section-container">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="section-label mb-6">What we do</span>
           <h2
             id="pillars-heading"
             className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4"

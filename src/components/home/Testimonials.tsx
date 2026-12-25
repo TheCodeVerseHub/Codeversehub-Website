@@ -102,7 +102,6 @@ export default function Testimonials() {
     <section className="section-spacing" id="testimonials" aria-labelledby="testimonials-heading">
       <div className="section-container">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="section-label mb-6">Testimonials</span>
           <h2
             id="testimonials-heading"
             className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4"
