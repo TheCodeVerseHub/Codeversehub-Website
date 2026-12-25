@@ -1,10 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import contributors from "@/data/contributors.json";
 
+const rankedContributors = [...contributors].sort((a, b) => b.contributions - a.contributions);
+
 export default function Contributors() {
+  const [expanded, setExpanded] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -34,7 +38,7 @@ export default function Contributors() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [expanded]);
 
   return (
     <section className="cvh-contributors section-spacing" id="contributors" aria-labelledby="contributors-heading">
@@ -51,8 +55,8 @@ export default function Contributors() {
           </p>
         </div>
 
-        <div className="cvh-contributors-grid" ref={gridRef}>
-          {contributors.map((person) => (
+        <div id="home-contributors-grid" className={`cvh-contributors-grid${expanded ? " is-expanded" : ""}`} ref={gridRef}>
+          {rankedContributors.map((person) => (
             <a
               key={person.login}
               className="cvh-contributor"
@@ -74,6 +78,22 @@ export default function Contributors() {
               </span>
             </a>
           ))}
+        </div>
+        <div className="mt-8 text-center">
+          {rankedContributors.length > 12 && (
+            <button
+              type="button"
+              className="btn-secondary hidden md:inline-flex min-h-11"
+              aria-expanded={expanded}
+              aria-controls="home-contributors-grid"
+              onClick={() => setExpanded((value) => !value)}
+            >
+              {expanded ? "Show less" : "Show more"}
+            </button>
+          )}
+          <Link href="/team" className="btn-secondary inline-flex md:hidden min-h-11">
+            Show all
+          </Link>
         </div>
       </div>
     </section>

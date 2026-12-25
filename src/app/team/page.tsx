@@ -23,6 +23,12 @@ interface ContributorData {
   repos: string[];
 }
 
+const maintainers = [
+  { login: "youngcoder45", role: "Founder & Lead Maintainer" },
+  { login: "sinisterMage", role: "Core Maintainer" },
+  { login: "HyScript7", role: "Maintainer" },
+];
+
 export default async function TeamPage() {
   let topContributors: ContributorData[] = [];
 
@@ -35,7 +41,7 @@ export default async function TeamPage() {
         try {
           const contribs = await getContributors(repo.name);
           for (const c of contribs) {
-            if (c.login === "youngcoder45" || c.login === "AdityaKodez") continue;
+            if (maintainers.some((maintainer) => maintainer.login.toLowerCase() === c.login.toLowerCase())) continue;
             const existing = contribMap.get(c.id);
             if (existing) {
               existing.contributions += c.contributions;
@@ -52,12 +58,6 @@ export default async function TeamPage() {
       .sort((a, b) => b.contributions - a.contributions)
       .slice(0, 30);
   } catch {}
-
-  const maintainers = [
-    { login: "youngcoder45", role: "Founder & Lead Maintainer" },
-    { login: "AdityaKodez", role: "Core Maintainer" },
-    { login: "1Frodox", role: "Maintainer" },
-  ];
 
   return (
     <div className="min-h-screen bg-black flex flex-col">

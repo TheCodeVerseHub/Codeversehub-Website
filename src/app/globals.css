@@ -2125,6 +2125,15 @@ html[data-theme="light"] .cvh-loader {
     gap: 14px;
 }
 
+/* Preview limits stay consistent across hydration and viewport changes. */
+@media (min-width: 768px) {
+    .cvh-contributors-grid:not(.is-expanded) > :nth-child(n + 13) { display: none; }
+}
+
+@media (max-width: 767px) {
+    .cvh-contributors-grid > :nth-child(n + 7) { display: none; }
+}
+
 .cvh-contributor {
     display: flex;
     flex-direction: column;
