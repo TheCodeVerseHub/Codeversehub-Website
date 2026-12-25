@@ -1,17 +1,17 @@
 # Graph Report - site  (2026-12-25)
 
 ## Corpus Check
-- 159 files · ~97,563 words
+- 160 files · ~98,430 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 22 file(s) not represented in the graph (top: .ttf 14, (none) 3, .woff2 2)
 
 ## Summary
-- 1105 nodes · 1928 edges · 67 communities (65 shown, 2 thin omitted)
+- 1105 nodes · 1927 edges · 69 communities (67 shown, 2 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 6 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dbc98b7e`
+- Built from commit: `5af5b4e3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,7 +23,7 @@
 - faq.md
 - Navbar
 - github.ts
-- Footer
+- ShinyText
 - appeal-storage.ts
 - components.json
 - package.json
@@ -39,7 +39,7 @@
 - attributes
 - attributes
 - attributes
-- team/page.tsx
+- DiscordSection.tsx
 - dependencies
 - app/layout.tsx
 - og-image.tsx
@@ -50,8 +50,8 @@
 - Testimonials.tsx
 - rules.md
 - General Python
-- pages/[slug]/page.tsx
-- Hero.tsx
+- theme.ts
+- DotGrid.tsx
 - about/page.tsx
 - join-organization/page.tsx
 - events/page.tsx
@@ -67,13 +67,14 @@
 - resources.md
 - Contributing to CodeVerse Hub
 - Security Policy
-- motion
+- ContactSection.tsx
 - eslint.config.mjs
 - clsx
 - AGENTS.md
 - Ponytail
 - hall-of-fame.md
 - privacy-policy.md
+- stats/page.tsx
 - scripts
 - FAQ.tsx
 - TechMarquee.tsx
@@ -83,13 +84,14 @@
 - server-info.md
 - acknowledgements.md
 - postcss.config.mjs
+- Footer.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `next` - 49 edges
 2. `lucide-react` - 40 edges
 3. `Navbar()` - 37 edges
 4. `Footer()` - 36 edges
-5. `ShinyText()` - 35 edges
+5. `ShinyText()` - 33 edges
 6. `react` - 33 edges
 7. `POST()` - 22 edges
 8. `getRepos()` - 20 edges
@@ -97,8 +99,6 @@
 10. `subcategory()` - 18 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `ContributingPage()` --calls--> `Footer()`  [EXTRACTED]
-  src/app/contributing/page.tsx → src/components/Footer.tsx
 - `ResourceCardProps` --references--> `Resource`  [EXTRACTED]
   src/app/resources/page.tsx → src/lib/resources/types.ts
 - `SearchItem` --references--> `Resource`  [EXTRACTED]
@@ -107,15 +107,17 @@
   src/components/home/CommunityStats.tsx → src/lib/community.ts
 - `AnalysisInput` --references--> `GitHubProfile`  [EXTRACTED]
   src/lib/application-analysis.ts → src/lib/github-profile.ts
+- `ResourcesPage()` --calls--> `ShinyText()`  [EXTRACTED]
+  src/app/resources/page.tsx → src/components/ShinyText.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (67 total, 2 thin omitted)
+## Communities (69 total, 2 thin omitted)
 
 ### Community 0 - "resources/page.tsx"
 Cohesion: 0.09
-Nodes (37): BadgePill(), badgeStyles, categoryIcons, categoryLabels, categoryLoaders, logos, MetaPill(), ResourceCard() (+29 more)
+Nodes (36): BadgePill(), badgeStyles, categoryIcons, categoryLabels, categoryLoaders, logos, MetaPill(), ResourceCard() (+28 more)
 
 ### Community 1 - "JoinOrganizationForm.tsx"
 Cohesion: 0.06
@@ -134,19 +136,19 @@ Cohesion: 0.06
 Nodes (31): 1. Joining & Getting Started, 2. Contributing to Open Source, 3. Maintainership & Ownership, 4. The Discord, 5. Bots & Commands, 6. Events, Contests & Projects, 7. Asking for Help, 8. Safety, Rules & Moderation (+23 more)
 
 ### Community 5 - "Navbar"
-Cohesion: 0.16
-Nodes (13): BanAppealPage(), SubmitState, Window, ContributingPage(), metadata, steps, tips, metadata (+5 more)
+Cohesion: 0.12
+Nodes (23): BanAppealPage(), SubmitState, Window, ContributingPage(), metadata, steps, tips, metadata (+15 more)
 
 ### Community 6 - "github.ts"
 Cohesion: 0.08
-Nodes (45): AboutPage(), GET(), revalidate, GET(), revalidate, GET(), revalidate, escapeXml() (+37 more)
+Nodes (45): GET(), revalidate, GET(), revalidate, GET(), revalidate, escapeXml(), GET() (+37 more)
 
-### Community 7 - "Footer"
-Cohesion: 0.20
-Nodes (10): metadata, PartnershipPage(), categories, Footer(), FooterLink, LinkCategory, LinkList(), socialLinks (+2 more)
+### Community 7 - "ShinyText"
+Cohesion: 0.18
+Nodes (12): metadata, PartnershipPage(), FlowCard(), flowRows, journey, JourneyStep, OpenSourceJourney(), principles (+4 more)
 
 ### Community 8 - "appeal-storage.ts"
-Cohesion: 0.17
+Cohesion: 0.18
 Nodes (21): containsSpamPatterns(), getClientIp(), isValidDiscordId(), normalizeOptionalString(), POST(), truncate(), verifyTurnstile(), AppealRecord (+13 more)
 
 ### Community 9 - "components.json"
@@ -158,8 +160,8 @@ Cohesion: 0.13
 Nodes (20): devDependencies, @netlify/plugin-nextjs@^5.16.8, shadcn@^4.23.0, tailwindcss@^4, @tailwindcss/postcss@^4, @types/node@^26, @types/react@^19, @types/react-dom@^19 (+12 more)
 
 ### Community 11 - "case-studies/index.ts"
-Cohesion: 0.08
-Nodes (36): dynamic, GET(), SearchItem, sitePages, trim(), ArchitectureBlock(), CaseStudyPage(), ChallengePair() (+28 more)
+Cohesion: 0.06
+Nodes (44): gray-matter@^4.0.3, gray-matter, dynamic, GET(), SearchItem, sitePages, trim(), ArchitectureBlock() (+36 more)
 
 ### Community 12 - "contributing.md"
 Cohesion: 0.10
@@ -182,8 +184,8 @@ Cohesion: 0.11
 Nodes (17): description, label, options, placeholder, render, value, body, attributes (+9 more)
 
 ### Community 17 - "app/page.tsx"
-Cohesion: 0.18
-Nodes (16): Home(), CommunityPartners(), CommunityPillars(), CommunityShowcase(), Contributors(), rankedContributors, DiscordSection(), FAQ() (+8 more)
+Cohesion: 0.31
+Nodes (8): Home(), CommunityPartners(), CommunityShowcase(), Contributors(), rankedContributors, FAQ(), FeaturedProjects(), Testimonials()
 
 ### Community 18 - "how-to-help.md"
 Cohesion: 0.12
@@ -205,13 +207,13 @@ Nodes (16): description, label, options, placeholder, value, body, attributes, i
 Cohesion: 0.12
 Nodes (16): description, label, options, placeholder, value, body, attributes, id (+8 more)
 
-### Community 23 - "team/page.tsx"
-Cohesion: 0.40
-Nodes (4): ContributorData, maintainers, metadata, revalidate
+### Community 23 - "DiscordSection.tsx"
+Cohesion: 0.20
+Nodes (11): Carousel(), go(), CarouselProps, jumpTo(), DiscordPresence(), WidgetData, areas, audiences (+3 more)
 
 ### Community 24 - "dependencies"
-Cohesion: 0.11
-Nodes (18): dependencies, @formspree/react@^3.0.0, geist@^1.10.0, gsap@^3.15.1, lucide-react@^0.563.0, next@^16.5.1, react@19.3.1, react-dom@19.3.1 (+10 more)
+Cohesion: 0.13
+Nodes (15): dependencies, geist@^1.10.0, lucide-react@^0.563.0, motion@^14.14.0, next@^16.5.1, react@19.3.1, react-dom@19.3.1, remark@^15.0.1 (+7 more)
 
 ### Community 25 - "app/layout.tsx"
 Cohesion: 0.10
@@ -238,8 +240,8 @@ Cohesion: 0.14
 Nodes (13): description, label, placeholder, value, body, attributes, id, type (+5 more)
 
 ### Community 31 - "Testimonials.tsx"
-Cohesion: 0.19
-Nodes (12): TestimonialForm(), createPlaceholderAvatar(), hashString(), TestimonialEntry, TestimonialPlatform, testimonials, testimonialSourceLinks, platformStyles() (+4 more)
+Cohesion: 0.18
+Nodes (11): TestimonialForm(), createPlaceholderAvatar(), hashString(), TestimonialEntry, TestimonialPlatform, testimonials, testimonialSourceLinks, platformStyles() (+3 more)
 
 ### Community 32 - "rules.md"
 Cohesion: 0.15
@@ -249,29 +251,29 @@ Nodes (12): Follow Discord Terms & Guidelines, No Advertising, No NSFW, Gore, or
 Cohesion: 0.15
 Nodes (12): args-kwargs, async-await, codeblock, cogs, Common Pitfalls, Discord.py / Nextcord, General Python, intents (+4 more)
 
-### Community 34 - "pages/[slug]/page.tsx"
-Cohesion: 0.11
-Nodes (22): gray-matter@^4.0.3, gray-matter, metadata, PagesIndex(), DocSidebar(), DocSidebarProps, TocItem, contentDirectory (+14 more)
+### Community 34 - "theme.ts"
+Cohesion: 0.31
+Nodes (9): ThemeToggle(), toggle(), getThemeServerSnapshot(), getThemeSnapshot(), listeners, setTheme(), subscribeTheme(), Theme (+1 more)
 
-### Community 35 - "Hero.tsx"
-Cohesion: 0.12
-Nodes (23): DiscordPresence(), Dot, DotGrid(), DotGridProps, hexToRgb(), PointerState, throttle(), BlueprintDecorations() (+15 more)
+### Community 35 - "DotGrid.tsx"
+Cohesion: 0.19
+Nodes (13): gsap@^3.15.1, gsap, Dot, DotGrid(), DotGridProps, hexToRgb(), PointerState, throttle() (+5 more)
 
 ### Community 36 - "about/page.tsx"
-Cohesion: 0.16
-Nodes (11): journey, metadata, philosophy, revalidate, WidgetData, areas, audiences, COMMUNITY (+3 more)
+Cohesion: 0.14
+Nodes (13): AboutPage(), journey, metadata, philosophy, revalidate, metadata, ShowcasePage(), COMMUNITY (+5 more)
 
 ### Community 37 - "join-organization/page.tsx"
-Cohesion: 0.38
-Nodes (5): highlights, JoinOrganizationPage(), metadata, ScrollReveal(), ScrollRevealProps
+Cohesion: 0.32
+Nodes (6): motion, highlights, JoinOrganizationPage(), metadata, ScrollReveal(), ScrollRevealProps
 
 ### Community 38 - "events/page.tsx"
 Cohesion: 0.26
 Nodes (10): EventCard(), EventsPage(), formatDate(), formats, formatTime(), metadata, CommunityEvent, EventKind (+2 more)
 
 ### Community 39 - "FeaturedProjects.tsx"
-Cohesion: 0.16
-Nodes (14): Carousel(), go(), CarouselProps, jumpTo(), Difficulty, difficultyColor, FallbackRepos, langColor() (+6 more)
+Cohesion: 0.22
+Nodes (10): Difficulty, difficultyColor, FallbackRepos, langColor(), languageColors, projectCategories, Repo, RepoCard() (+2 more)
 
 ### Community 40 - "code-of-conduct.md"
 Cohesion: 0.20
@@ -282,16 +284,16 @@ Cohesion: 0.20
 Nodes (9): Build, Deployment, Environment Variables, Features, Getting Started, License, Pages, Tech Stack (+1 more)
 
 ### Community 42 - "CommunityStats.tsx"
-Cohesion: 0.22
-Nodes (8): react, metadata, features, CommunityStats(), statCards, CountUp(), SpotlightCard(), useSpotlight()
+Cohesion: 0.16
+Nodes (10): react, metadata, GradientTextProps, CommunityPillars(), features, CommunityStats(), statCards, CountUp() (+2 more)
 
 ### Community 43 - "terms-of-service.md"
 Cohesion: 0.22
 Nodes (8): 1. The Basics, 2. Acceptable Use, 3. Content You Post, 4. Our Projects & This Website, 5. Moderation & Enforcement, 6. Privacy, 7. Changes to These Terms, 8. Contact
 
 ### Community 44 - "changelog/page.tsx"
-Cohesion: 0.19
-Nodes (8): ChangelogPage(), formatDate(), metadata, ShinyTextProps, changelog, ChangelogEntry, ShowcaseProject, showcaseProjects
+Cohesion: 0.38
+Nodes (5): ChangelogPage(), formatDate(), metadata, changelog, ChangelogEntry
 
 ### Community 45 - "check-links.mjs"
 Cohesion: 0.15
@@ -302,8 +304,8 @@ Cohesion: 0.17
 Nodes (17): StatCard, buildFeeds(), Feed, FeedPanel(), GitHubActivity(), repoNameFromUrl(), timeAgo(), CommunityContributor (+9 more)
 
 ### Community 47 - "ContactSection.tsx"
-Cohesion: 0.18
-Nodes (11): ContactSection(), FormErrors, socialLinks, validateForm(), MAP_MARKERS, MapMarker, WORLD_MAP_COLS, WORLD_MAP_MASK (+3 more)
+Cohesion: 0.32
+Nodes (6): MAP_MARKERS, MapMarker, WORLD_MAP_COLS, WORLD_MAP_MASK, WORLD_MAP_ROWS, landDots
 
 ### Community 48 - "resources.md"
 Cohesion: 0.29
@@ -317,9 +319,9 @@ Nodes (6): Code Style, Commit & PR Guidelines, Community & Support, Contributing
 Cohesion: 0.29
 Nodes (6): Disclosure Policy, Out of Scope, Reporting a Vulnerability, Security Policy, Supported Projects, Thank You
 
-### Community 51 - "motion"
-Cohesion: 0.40
-Nodes (3): motion@^14.14.0, motion, GradientTextProps
+### Community 51 - "ContactSection.tsx"
+Cohesion: 0.28
+Nodes (7): @formspree/react@^3.0.0, @formspree/react, ContactSection(), FormErrors, socialLinks, validateForm(), WorldMap()
 
 ### Community 52 - "eslint.config.mjs"
 Cohesion: 0.33
@@ -345,12 +347,16 @@ Nodes (4): Banner & Visuals, Everyone Who Helps, Server Boosters, Website Contri
 Cohesion: 0.40
 Nodes (4): Assurance on Processing, Contact, What Data Do We Store?, Your Rights
 
+### Community 58 - "stats/page.tsx"
+Cohesion: 0.36
+Nodes (7): Bars(), dynamic, languageColors, metadata, monthKey(), monthLabel(), StatsPage()
+
 ### Community 59 - "scripts"
 Cohesion: 0.33
 Nodes (6): scripts, build, check:links, dev, lint, start
 
 ### Community 60 - "FAQ.tsx"
-Cohesion: 0.50
+Cohesion: 0.40
 Nodes (3): faqCategories, FaqCategory, FaqQuestion
 
 ### Community 61 - "TechMarquee.tsx"
@@ -373,22 +379,26 @@ Nodes (3): Reporting a Vulnerability, Response, Scope
 Cohesion: 0.50
 Nodes (3): Bots, Community Roles, Staff Roles
 
+### Community 68 - "Footer.tsx"
+Cohesion: 0.33
+Nodes (5): categories, FooterLink, LinkCategory, LinkList(), socialLinks
+
 ## Knowledge Gaps
 - **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `next` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `join-organization/route.ts`, `Navbar`, `github.ts`, `Footer`, `appeal-storage.ts`, `package.json`, `case-studies/index.ts`, `app/page.tsx`, `team/page.tsx`, `dependencies`, `app/layout.tsx`, `og-image.tsx`, `Testimonials.tsx`, `pages/[slug]/page.tsx`, `Hero.tsx`, `about/page.tsx`, `join-organization/page.tsx`, `events/page.tsx`, `FeaturedProjects.tsx`, `CommunityStats.tsx`, `changelog/page.tsx`, `GitHubActivity.tsx`, `FAQ.tsx`?**
-  _High betweenness centrality (0.165) - this node is a cross-community bridge._
+- **Why does `next` connect `next` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `join-organization/route.ts`, `Navbar`, `github.ts`, `ShinyText`, `appeal-storage.ts`, `package.json`, `case-studies/index.ts`, `app/page.tsx`, `DiscordSection.tsx`, `dependencies`, `app/layout.tsx`, `og-image.tsx`, `Testimonials.tsx`, `about/page.tsx`, `join-organization/page.tsx`, `events/page.tsx`, `FeaturedProjects.tsx`, `CommunityStats.tsx`, `changelog/page.tsx`, `GitHubActivity.tsx`, `stats/page.tsx`, `FAQ.tsx`, `Footer.tsx`?**
+  _High betweenness centrality (0.166) - this node is a cross-community bridge._
 - **Should `resources/page.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.09175920514319112 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `CommunityStats.tsx` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `Icons.tsx`, `Navbar`, `package.json`, `case-studies/index.ts`, `HubFigure.tsx`, `app/page.tsx`, `dependencies`, `app/layout.tsx`, `Testimonials.tsx`, `pages/[slug]/page.tsx`, `Hero.tsx`, `about/page.tsx`, `join-organization/page.tsx`, `FeaturedProjects.tsx`, `changelog/page.tsx`, `GitHubActivity.tsx`, `ContactSection.tsx`, `motion`, `FAQ.tsx`?**
-  _High betweenness centrality (0.095) - this node is a cross-community bridge._
+  _Cohesion score 0.09376890502117362 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `CommunityStats.tsx` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `Icons.tsx`, `Navbar`, `ShinyText`, `package.json`, `case-studies/index.ts`, `HubFigure.tsx`, `app/page.tsx`, `DiscordSection.tsx`, `dependencies`, `app/layout.tsx`, `Testimonials.tsx`, `theme.ts`, `DotGrid.tsx`, `join-organization/page.tsx`, `FeaturedProjects.tsx`, `GitHubActivity.tsx`, `ContactSection.tsx`, `FAQ.tsx`?**
+  _High betweenness centrality (0.116) - this node is a cross-community bridge._
 - **Should `JoinOrganizationForm.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.06038961038961039 - nodes in this community are weakly interconnected._
-- **Why does `lucide-react` connect `next` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `Navbar`, `github.ts`, `Footer`, `package.json`, `case-studies/index.ts`, `app/page.tsx`, `team/page.tsx`, `dependencies`, `app/layout.tsx`, `Testimonials.tsx`, `pages/[slug]/page.tsx`, `Hero.tsx`, `about/page.tsx`, `join-organization/page.tsx`, `events/page.tsx`, `FeaturedProjects.tsx`, `CommunityStats.tsx`, `changelog/page.tsx`, `GitHubActivity.tsx`, `ContactSection.tsx`, `FAQ.tsx`?**
-  _High betweenness centrality (0.041) - this node is a cross-community bridge._
+- **Why does `lucide-react` connect `next` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `Navbar`, `github.ts`, `ShinyText`, `package.json`, `case-studies/index.ts`, `DiscordSection.tsx`, `dependencies`, `app/layout.tsx`, `Testimonials.tsx`, `theme.ts`, `about/page.tsx`, `join-organization/page.tsx`, `events/page.tsx`, `FeaturedProjects.tsx`, `CommunityStats.tsx`, `changelog/page.tsx`, `GitHubActivity.tsx`, `ContactSection.tsx`, `stats/page.tsx`, `FAQ.tsx`, `Footer.tsx`?**
+  _High betweenness centrality (0.046) - this node is a cross-community bridge._
 - **Should `join-organization/route.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.08985507246376812 - nodes in this community are weakly interconnected._
 - **Should `Icons.tsx` be split into smaller, more focused modules?**

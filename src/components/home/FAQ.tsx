@@ -2,121 +2,93 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import ShinyText from "@/components/ShinyText";
-import { ChevronRight, ExternalLink, Plus, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Search, X } from "lucide-react";
 import { faqCategories } from "@/components/home/faq-data";
+import { LINKS } from "@/lib/constants";
+import styles from "./FAQ.module.css";
 
 export default function FAQ() {
   const [activeId, setActiveId] = useState(faqCategories[0].id);
-  const [openQuestion, setOpenQuestion] = useState<string | null>(null);
-
-  const activeCategory =
-    faqCategories.find((category) => category.id === activeId) ??
-    faqCategories[0];
-
-  const selectCategory = (id: string) => {
-    if (id === activeId) return;
-    setActiveId(id);
-    setOpenQuestion(null);
-  };
+  const [query, setQuery] = useState("");
+  const search = query.trim().toLowerCase();
+  const activeCategory = faqCategories.find((category) => category.id === activeId) ?? faqCategories[0];
+  const questions = (search ? faqCategories : [activeCategory]).flatMap((category) =>
+    category.questions
+      .filter((item) => !search || `${item.q} ${item.a} ${category.label}`.toLowerCase().includes(search))
+      .map((item) => ({ ...item, category: category.label, id: `${category.id}-${category.questions.indexOf(item)}` })),
+  );
 
   return (
-    <section className="section-spacing" id="faq" aria-labelledby="faq-heading">
-      <div className="section-divider mb-0" />
+    <section className={`section-spacing ${styles.section}`} id="faq" aria-labelledby="faq-heading">
+      <div className="section-divider" />
       <div className="section-container pt-10 md:pt-12">
-        <div className="cvh-faq-inner">
-          <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
-            <span className="section-label mb-6">FAQ</span>
-            <h2
-              id="faq-heading"
-              className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4"
-            >
-              <ShinyText
-                text="Frequently Asked Questions"
-                shineColor="#fefefe"
-                color="#fefefe"
-                speed={5}
-                spread={150}
-                direction="left"
-                yoyo={true}
-              />
-            </h2>
-            <p className="text-[#666666] text-base md:text-lg max-w-xl leading-relaxed">
-              Everything you need to know about joining, contributing, and
-              growing at The CodeVerse Hub.
-            </p>
+        <div className={styles.intro}>
+          <div>
+            <span className="section-label mb-6">The community handbook</span>
+            <h2 id="faq-heading" className={styles.title}>Good questions.<br /><span>Clear answers.</span></h2>
+            <p className={styles.description}>Your first contribution starts with a little clarity. Find your way around CodeVerse.</p>
           </div>
-
-          <div className="cvh-faq-layout">
-            {/* Category navigation */}
-            <div className="cvh-faq-categories" role="tablist" aria-label="FAQ categories">
-              {faqCategories.map((category) => {
-                const isActive = category.id === activeId;
-                return (
-                  <button
-                    key={category.id}
-                    type="button"
-                    role="tab"
-                    id={`faq-tab-${category.id}`}
-                    aria-selected={isActive}
-                    aria-controls="faq-questions-panel"
-                    className={`cvh-faq-cat${isActive ? " is-active" : ""}`}
-                    onClick={() => selectCategory(category.id)}
-                  >
-                    <span className="cvh-faq-cat-label">{category.label}</span>
-                    <ChevronRight className="cvh-faq-cat-chevron w-4 h-4 shrink-0" aria-hidden="true" />
-                  </button>
-                );
-              })}
+          <div className={styles.searchArea}>
+            <label htmlFor="faq-search" className={styles.searchLabel}>What would you like to know?</label>
+            <div className={styles.searchBox}>
+              <Search size={18} aria-hidden="true" />
+              <input id="faq-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search questions and answers…" />
+              {query && <button type="button" aria-label="Clear FAQ search" onClick={() => setQuery("")}><X size={16} /></button>}
             </div>
+            <p className={styles.searchHint}>Joining, first pull requests, community life & more.</p>
+          </div>
+        </div>
 
-            {/* Questions accordion */}
-            <div
-              className="cvh-faq-questions"
-              id="faq-questions-panel"
-              role="tabpanel"
-              aria-labelledby={`faq-tab-${activeId}`}
-            >
-              {activeCategory.questions.map((item) => {
-                const isOpen = openQuestion === `${activeId}:${item.q}`;
-                const key = `${activeId}:${item.q}`;
-                return (
-                  <div
-                    key={key}
-                    className={`cvh-faq-item${isOpen ? " is-open" : ""}`}
-                  >
-                    <button
-                      type="button"
-                      className="cvh-faq-question"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenQuestion(isOpen ? null : key)}
-                    >
-                      <span className="cvh-faq-question-text">{item.q}</span>
-                      <span className="cvh-faq-icon" aria-hidden="true">
-                        <Plus className="cvh-faq-icon-plus w-4 h-4" />
-                        <X className="cvh-faq-icon-x w-4 h-4" />
-                      </span>
-                    </button>
-                    <div className="cvh-faq-answer">
-                      <div className="cvh-faq-answer-inner">
-                        <p>{item.a}</p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+        <div className={styles.layout}>
+          <nav className={styles.topics} aria-label="FAQ topics">
+            <p className={styles.eyebrow}>Explore by topic</p>
+            <div className={styles.topicList}>
+              {faqCategories.map((category) => (
+                <button
+                  key={category.id}
+                  type="button"
+                  aria-pressed={!search && activeId === category.id}
+                  className={styles.topic}
+                  onClick={() => { setActiveId(category.id); setQuery(""); }}
+                >
+                  <span>{category.label}</span><span className={styles.count}>{String(category.questions.length).padStart(2, "0")}</span>
+                </button>
+              ))}
+            </div>
+            <Link className={styles.guideLink} href="/pages/faq">Read the full handbook <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </nav>
+
+          <div className={styles.panel}>
+            <div className={styles.panelHeader}>
+              <h3>{search ? "Search results" : activeCategory.label}</h3>
+              <span role="status" aria-live="polite">{questions.length} {questions.length === 1 ? "answer" : "answers"}</span>
+            </div>
+            <div key={search ? `search-${search}` : activeId}>
+              {questions.map((item, index) => (
+                <details className={styles.item} key={item.id} open={index === 0}>
+                  <summary className={styles.question}>
+                    <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                    <span>{search && <span className={styles.resultTopic}>{item.category}</span>}{item.q}</span>
+                    <span className={styles.toggle}><ChevronDown size={17} aria-hidden="true" /></span>
+                  </summary>
+                  <div className={styles.answer}><p>{item.a}</p></div>
+                </details>
+              ))}
+              {questions.length === 0 && (
+                <div className={styles.empty}>
+                  <Search size={28} aria-hidden="true" />
+                  <h4>No matching questions yet.</h4>
+                  <p>Try a shorter phrase, browse a topic, or ask us on Discord.</p>
+                  <button className="btn-secondary" type="button" onClick={() => setQuery("")}>Browse all topics</button>
+                </div>
+              )}
             </div>
           </div>
+        </div>
 
-          <div className="text-center mt-10">
-            <Link
-              href="/pages/faq"
-              className="btn-ghost text-[0.8125rem] inline-flex items-center gap-1.5"
-            >
-              View full FAQ
-              <ExternalLink className="w-3.5 h-3.5" />
-            </Link>
-          </div>
+        <div className={styles.support}>
+          <div><span className={styles.supportLabel}>A conversation away</span><h3>Still have a question?</h3><p>Bring it to the community. We’ll help you find your next step.</p></div>
+          <a href={LINKS.DISCORD} target="_blank" rel="noopener noreferrer">Ask on Discord <ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
       </div>
     </section>
