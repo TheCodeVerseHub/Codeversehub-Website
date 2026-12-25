@@ -113,7 +113,7 @@ function FlowCard({
           {step.title}
         </h3>
       </div>
-      <p className="text-[0.8125rem] text-[#666666] leading-relaxed">
+      <p className="text-[0.8125rem] text-text-muted leading-relaxed">
         {step.description}
       </p>
     </div>
@@ -152,7 +152,7 @@ export default function OpenSourceJourney() {
                 yoyo={true}
               />
             </h2>
-            <p className="text-base md:text-lg text-[#666666] leading-relaxed">
+            <p className="text-base md:text-lg text-text-muted leading-relaxed">
               From first hello to maintainer, here is exactly how a member goes
               from lurker to shipping maintainer at The CodeVerse Hub.
             </p>
@@ -219,7 +219,7 @@ export default function OpenSourceJourney() {
                     <h3 className="font-heading text-sm font-semibold text-white mb-2">
                       {principle.title}
                     </h3>
-                    <p className="text-[0.8125rem] text-[#666666] leading-relaxed">
+                    <p className="text-[0.8125rem] text-text-muted leading-relaxed">
                       {principle.description}
                     </p>
                   </div>

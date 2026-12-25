@@ -23,7 +23,7 @@ export default function CaseStudyCard({
         </h3>
       </div>
 
-      <p className="text-sm text-white/40 leading-relaxed mb-5 flex-1">
+      <p className="text-sm text-text-secondary leading-relaxed mb-5 flex-1">
         {study.description}
       </p>
 
@@ -35,7 +35,7 @@ export default function CaseStudyCard({
               <div className="font-mono text-lg text-white leading-none">
                 {metric.value}
               </div>
-              <div className="text-[0.625rem] text-white/30 mt-1.5 tracking-wide uppercase">
+              <div className="text-[0.625rem] text-text-muted mt-1.5 tracking-wide uppercase">
                 {metric.label}
               </div>
             </div>
@@ -48,7 +48,7 @@ export default function CaseStudyCard({
         {study.techStack.slice(0, 4).map((tech) => (
           <span
             key={tech.name}
-            className="text-[0.625rem] font-mono text-white/40 border border-white/[0.06] bg-white/[0.03] px-2 py-0.5"
+            className="text-[0.625rem] font-mono text-text-secondary border border-white/[0.06] bg-white/[0.03] px-2 py-0.5"
           >
             {tech.name}
           </span>
@@ -59,7 +59,7 @@ export default function CaseStudyCard({
       <div className="flex items-center gap-2 border-t border-white/[0.05] pt-4">
         <Link
           href={`/case-studies/${study.slug}`}
-          className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-white hover:text-[#afafaf] transition-colors duration-150"
+          className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-white hover:text-text-secondary transition-colors duration-150"
         >
           <FileText className="w-3.5 h-3.5" />
           Case Study
@@ -69,7 +69,7 @@ export default function CaseStudyCard({
           href={study.links.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-[0.8125rem] text-white/40 hover:text-[#fefefe] transition-colors duration-150 ml-auto"
+          className="inline-flex items-center gap-1.5 text-[0.8125rem] text-text-secondary hover:text-[#fefefe] transition-colors duration-150 ml-auto"
         >
           <Github className="w-3.5 h-3.5" />
           Source

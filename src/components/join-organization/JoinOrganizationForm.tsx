@@ -328,7 +328,7 @@ function FieldError({ error }: { error?: string }) {
 
 function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <p className="text-[0.625rem] font-mono uppercase tracking-[0.2em] text-white/35 mb-4">
+    <p className="text-[0.625rem] font-mono uppercase tracking-[0.2em] text-text-muted mb-4">
       {children}
     </p>
   );
@@ -345,7 +345,7 @@ function GitHubProfileCard({
 }) {
   if (status === "loading") {
     return (
-      <div className="mt-3 flex items-center gap-2 text-xs text-white/40 border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] px-3.5 py-2.5 rounded-lg">
+      <div className="mt-3 flex items-center gap-2 text-xs text-text-secondary border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] px-3.5 py-2.5 rounded-lg">
         <Loader2 className="w-3.5 h-3.5 animate-spin text-[#3b82f6]" />
         <span>Fetching GitHub profile…</span>
       </div>
@@ -407,7 +407,7 @@ function GitHubProfileCard({
         <button
           type="button"
           onClick={onClear}
-          className="ml-auto text-white/30 hover:text-white text-xs transition-colors"
+          className="ml-auto text-text-muted hover:text-white text-xs transition-colors"
           aria-label="Clear GitHub lookup"
         >
           Clear
@@ -415,37 +415,37 @@ function GitHubProfileCard({
       </div>
 
       {profile.bio ? (
-        <p className="text-[#afafaf] text-xs leading-relaxed mt-3 line-clamp-2">
+        <p className="text-text-secondary text-xs leading-relaxed mt-3 line-clamp-2">
           {profile.bio}
         </p>
       ) : null}
 
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3 text-xs">
         <div className="border border-[#1a1a1a] bg-[#090909] px-2.5 py-2">
-          <p className="text-white/25 font-mono text-[0.625rem] uppercase tracking-wider">Followers</p>
+          <p className="text-text-muted font-mono text-[0.625rem] uppercase tracking-wider">Followers</p>
           <p className="text-white mt-0.5">{profile.followers}</p>
         </div>
         <div className="border border-[#1a1a1a] bg-[#090909] px-2.5 py-2">
-          <p className="text-white/25 font-mono text-[0.625rem] uppercase tracking-wider">Following</p>
+          <p className="text-text-muted font-mono text-[0.625rem] uppercase tracking-wider">Following</p>
           <p className="text-white mt-0.5">{profile.following}</p>
         </div>
         <div className="border border-[#1a1a1a] bg-[#090909] px-2.5 py-2">
-          <p className="text-white/25 font-mono text-[0.625rem] uppercase tracking-wider">Public Repos</p>
+          <p className="text-text-muted font-mono text-[0.625rem] uppercase tracking-wider">Public Repos</p>
           <p className="text-white mt-0.5">{profile.public_repos}</p>
         </div>
         <div className="border border-[#1a1a1a] bg-[#090909] px-2.5 py-2">
-          <p className="text-white/25 font-mono text-[0.625rem] uppercase tracking-wider">Account Age</p>
+          <p className="text-text-muted font-mono text-[0.625rem] uppercase tracking-wider">Account Age</p>
           <p className="text-white mt-0.5">{formatAccountAge(profile.created_at)}</p>
         </div>
         <div className="border border-[#1a1a1a] bg-[#090909] px-2.5 py-2 col-span-2 sm:col-span-1">
-          <p className="text-white/25 font-mono text-[0.625rem] uppercase tracking-wider">Location</p>
+          <p className="text-text-muted font-mono text-[0.625rem] uppercase tracking-wider">Location</p>
           <p className="text-white mt-0.5 flex items-center gap-1 truncate">
             <MapPin className="w-3 h-3 text-white/40 shrink-0" />
             {profile.location || "—"}
           </p>
         </div>
         <div className="border border-[#1a1a1a] bg-[#090909] px-2.5 py-2 sm:col-span-2">
-          <p className="text-white/25 font-mono text-[0.625rem] uppercase tracking-wider">Company</p>
+          <p className="text-text-muted font-mono text-[0.625rem] uppercase tracking-wider">Company</p>
           <p className="text-white mt-0.5 truncate">{profile.company || "—"}</p>
         </div>
       </div>
@@ -636,7 +636,7 @@ export default function JoinOrganizationForm() {
           <h2 className="heading-md text-2xl md:text-3xl text-white mb-3">
             Application Submitted!
           </h2>
-          <p className="text-[#666666] text-sm md:text-base leading-relaxed max-w-xl mx-auto">
+          <p className="text-text-muted text-sm md:text-base leading-relaxed max-w-xl mx-auto">
             Thanks for taking the time to apply. Here&apos;s what happens next.
           </p>
         </div>
@@ -663,7 +663,7 @@ export default function JoinOrganizationForm() {
                 What happens next
               </h3>
             </div>
-            <p className="text-[#afafaf] text-xs leading-relaxed pl-10">
+            <p className="text-text-secondary text-xs leading-relaxed pl-10">
               A staff member reviews your answers and GitHub profile manually.
               Nothing is auto-approved — every application is read by a person.
             </p>
@@ -675,7 +675,7 @@ export default function JoinOrganizationForm() {
                 Review process
               </h3>
             </div>
-            <p className="text-[#afafaf] text-xs leading-relaxed pl-10">
+            <p className="text-text-secondary text-xs leading-relaxed pl-10">
               We check for genuine contribution interest, relevant skills, and
               how you&apos;d fit into the projects we maintain. Strong applications
               are usually invited to introduce themselves in the Discord first.
@@ -688,7 +688,7 @@ export default function JoinOrganizationForm() {
                 Expected response time
               </h3>
             </div>
-            <p className="text-[#afafaf] text-xs leading-relaxed pl-10">
+            <p className="text-text-secondary text-xs leading-relaxed pl-10">
               Most applications are reviewed within 2–7 days. We&apos;ll reach out
               through Discord or the email you provided if we need more
               information.
@@ -701,7 +701,7 @@ export default function JoinOrganizationForm() {
                 Where announcements happen
               </h3>
             </div>
-            <p className="text-[#afafaf] text-xs leading-relaxed pl-10">
+            <p className="text-text-secondary text-xs leading-relaxed pl-10">
               Accepted members are announced in our Discord server. Make sure
               you&apos;re in there so you don&apos;t miss the invite.
             </p>
@@ -709,7 +709,7 @@ export default function JoinOrganizationForm() {
         </div>
 
         {applicationId ? (
-          <p className="text-center text-xs text-white/30 mt-6 font-mono">
+          <p className="text-center text-xs text-text-muted mt-6 font-mono">
             Reference: {applicationId}
           </p>
         ) : null}
@@ -737,7 +737,7 @@ export default function JoinOrganizationForm() {
         <div className="text-center mt-6">
           <Link
             href="/"
-            className="text-xs text-white/40 hover:text-white transition-colors duration-150 inline-flex items-center gap-1.5"
+            className="text-xs text-text-secondary hover:text-white transition-colors duration-150 inline-flex items-center gap-1.5"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Return home
@@ -762,8 +762,8 @@ export default function JoinOrganizationForm() {
 
       <div className="grid gap-6 md:grid-cols-2">
         <div>
-          <label htmlFor="fullName" className="block text-[#afafaf] text-xs font-medium mb-1.5">
-            Full Name <span className="text-white/35">(optional)</span>
+          <label htmlFor="fullName" className="block text-text-secondary text-xs font-medium mb-1.5">
+            Full Name <span className="text-text-muted">(optional)</span>
           </label>
           <input
             id="fullName"
@@ -779,7 +779,7 @@ export default function JoinOrganizationForm() {
         </div>
 
         <div>
-          <label htmlFor="githubUsername" className="block text-[#afafaf] text-xs font-medium mb-1.5">
+          <label htmlFor="githubUsername" className="block text-text-secondary text-xs font-medium mb-1.5">
             GitHub Username <span className="text-red-400">*</span>
           </label>
           <input
@@ -796,7 +796,7 @@ export default function JoinOrganizationForm() {
             aria-invalid={!!errors.githubUsername}
             aria-describedby="githubUsername-help"
           />
-          <p id="githubUsername-help" className="text-xs text-white/30 mt-1">
+          <p id="githubUsername-help" className="text-xs text-text-muted mt-1">
             Example: youngcoder45 — we fetch your profile automatically to
             verify your account. If GitHub is down, you can still submit and
             staff will verify from the link.
@@ -817,8 +817,8 @@ export default function JoinOrganizationForm() {
 
       <div className="grid gap-6 md:grid-cols-2">
         <div>
-          <label htmlFor="email" className="block text-[#afafaf] text-xs font-medium mb-1.5">
-            Email Address <span className="text-white/35">(optional)</span>
+          <label htmlFor="email" className="block text-text-secondary text-xs font-medium mb-1.5">
+            Email Address <span className="text-text-muted">(optional)</span>
           </label>
           <input
             id="email"
@@ -830,14 +830,14 @@ export default function JoinOrganizationForm() {
             onChange={(e) => setForm((current) => ({ ...current, email: e.target.value }))}
             className={errors.email ? inputErrorClasses : inputClasses}
           />
-          <p className="text-xs text-white/30 mt-1">
+          <p className="text-xs text-text-muted mt-1">
             Used only if we need to contact you outside Discord.
           </p>
           <FieldError error={errors.email} />
         </div>
 
         <div>
-          <label htmlFor="discordMember" className="block text-[#afafaf] text-xs font-medium mb-1.5">
+          <label htmlFor="discordMember" className="block text-text-secondary text-xs font-medium mb-1.5">
             Are you already a member of The CodeVerse Hub Discord?
           </label>
           <select
@@ -861,8 +861,8 @@ export default function JoinOrganizationForm() {
       {form.discordMember === "Yes" ? (
         <div className="grid gap-6 md:grid-cols-3">
           <div>
-            <label htmlFor="discordUsername" className="block text-[#afafaf] text-xs font-medium mb-1.5">
-              Discord Username <span className="text-white/35">(optional)</span>
+            <label htmlFor="discordUsername" className="block text-text-secondary text-xs font-medium mb-1.5">
+              Discord Username <span className="text-text-muted">(optional)</span>
             </label>
             <input
               id="discordUsername"
@@ -878,8 +878,8 @@ export default function JoinOrganizationForm() {
             <FieldError error={errors.discordUsername} />
           </div>
           <div>
-            <label htmlFor="discordUserId" className="block text-[#afafaf] text-xs font-medium mb-1.5">
-              Discord User ID <span className="text-white/35">(optional)</span>
+            <label htmlFor="discordUserId" className="block text-text-secondary text-xs font-medium mb-1.5">
+              Discord User ID <span className="text-text-muted">(optional)</span>
             </label>
             <input
               id="discordUserId"
@@ -896,7 +896,7 @@ export default function JoinOrganizationForm() {
             <FieldError error={errors.discordUserId} />
           </div>
           <div>
-            <label htmlFor="discordActivity" className="block text-[#afafaf] text-xs font-medium mb-1.5">
+            <label htmlFor="discordActivity" className="block text-text-secondary text-xs font-medium mb-1.5">
               Approximate activity in TCVH
             </label>
             <select
@@ -922,7 +922,7 @@ export default function JoinOrganizationForm() {
 
       <div className="grid gap-6 md:grid-cols-2">
         <div>
-          <label htmlFor="experience" className="block text-[#afafaf] text-xs font-medium mb-1.5">
+          <label htmlFor="experience" className="block text-text-secondary text-xs font-medium mb-1.5">
             Programming Experience <span className="text-red-400">*</span>
           </label>
           <select
@@ -943,7 +943,7 @@ export default function JoinOrganizationForm() {
         </div>
 
         <div>
-          <label htmlFor="openSourceExperience" className="block text-[#afafaf] text-xs font-medium mb-1.5">
+          <label htmlFor="openSourceExperience" className="block text-text-secondary text-xs font-medium mb-1.5">
             Open Source Experience <span className="text-red-400">*</span>
           </label>
           <select
@@ -977,7 +977,7 @@ export default function JoinOrganizationForm() {
                 className={`flex items-center gap-2 border px-3 py-2 text-sm cursor-pointer transition-colors duration-150 ${
                   checked
                     ? "border-[#3b82f6]/40 bg-[rgba(34,211,238,0.06)] text-white"
-                    : "border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] text-[#afafaf] hover:border-[#2a2a2a] hover:text-white"
+                    : "border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] text-text-secondary hover:border-[#2a2a2a] hover:text-white"
                 }`}
               >
                 <input
@@ -1015,7 +1015,7 @@ export default function JoinOrganizationForm() {
                 className={`flex items-center gap-2 border px-3 py-2 text-sm cursor-pointer transition-colors duration-150 ${
                   checked
                     ? "border-[#3b82f6]/40 bg-[rgba(34,211,238,0.06)] text-white"
-                    : "border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] text-[#afafaf] hover:border-[#2a2a2a] hover:text-white"
+                    : "border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] text-text-secondary hover:border-[#2a2a2a] hover:text-white"
                 }`}
               >
                 <input
@@ -1043,7 +1043,7 @@ export default function JoinOrganizationForm() {
 
         {form.projectTypes.includes("Other") ? (
           <div className="mt-3">
-            <label htmlFor="projectTypesOther" className="block text-[#afafaf] text-xs font-medium mb-1.5">
+            <label htmlFor="projectTypesOther" className="block text-text-secondary text-xs font-medium mb-1.5">
               Specify the other project types you enjoy <span className="text-red-400">*</span>
             </label>
             <input
@@ -1064,7 +1064,7 @@ export default function JoinOrganizationForm() {
 
       <div className="grid gap-6 md:grid-cols-2">
         <div>
-          <label htmlFor="weeklyHours" className="block text-[#afafaf] text-xs font-medium mb-1.5">
+          <label htmlFor="weeklyHours" className="block text-text-secondary text-xs font-medium mb-1.5">
             How many hours can you realistically contribute per week?{" "}
             <span className="text-red-400">*</span>
           </label>
@@ -1088,7 +1088,7 @@ export default function JoinOrganizationForm() {
         </div>
 
         <div>
-          <label htmlFor="priorOpenSource" className="block text-[#afafaf] text-xs font-medium mb-1.5">
+          <label htmlFor="priorOpenSource" className="block text-text-secondary text-xs font-medium mb-1.5">
             Have you contributed to another open source project before?
           </label>
           <select
@@ -1113,7 +1113,7 @@ export default function JoinOrganizationForm() {
         <div className="space-y-6 border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] p-4 md:p-5 rounded-lg">
           <div className="grid gap-6 md:grid-cols-2">
             <div>
-              <label htmlFor="priorProjectName" className="block text-[#afafaf] text-xs font-medium mb-1.5">
+              <label htmlFor="priorProjectName" className="block text-text-secondary text-xs font-medium mb-1.5">
                 Project Name <span className="text-red-400">*</span>
               </label>
               <input
@@ -1130,7 +1130,7 @@ export default function JoinOrganizationForm() {
               <FieldError error={errors.priorProjectName} />
             </div>
             <div>
-              <label htmlFor="priorProjectLink" className="block text-[#afafaf] text-xs font-medium mb-1.5">
+              <label htmlFor="priorProjectLink" className="block text-text-secondary text-xs font-medium mb-1.5">
                 GitHub Link <span className="text-red-400">*</span>
               </label>
               <input
@@ -1148,7 +1148,7 @@ export default function JoinOrganizationForm() {
             </div>
           </div>
           <div>
-            <label htmlFor="priorContribution" className="block text-[#afafaf] text-xs font-medium mb-1.5">
+            <label htmlFor="priorContribution" className="block text-text-secondary text-xs font-medium mb-1.5">
               What did you contribute? <span className="text-red-400">*</span>
             </label>
             <textarea
@@ -1168,7 +1168,7 @@ export default function JoinOrganizationForm() {
       ) : null}
 
       <div>
-        <label htmlFor="aboutYou" className="block text-[#afafaf] text-xs font-medium mb-1.5">
+        <label htmlFor="aboutYou" className="block text-text-secondary text-xs font-medium mb-1.5">
           Tell us about yourself <span className="text-red-400">*</span>
         </label>
         <textarea
@@ -1185,8 +1185,8 @@ export default function JoinOrganizationForm() {
       </div>
 
       <div>
-        <label htmlFor="projects" className="block text-[#afafaf] text-xs font-medium mb-1.5">
-          Projects <span className="text-white/35">(optional)</span>
+        <label htmlFor="projects" className="block text-text-secondary text-xs font-medium mb-1.5">
+          Projects <span className="text-text-muted">(optional)</span>
         </label>
         <textarea
           id="projects"
@@ -1201,7 +1201,7 @@ export default function JoinOrganizationForm() {
       </div>
 
       <div>
-        <label htmlFor="osMotivation" className="block text-[#afafaf] text-xs font-medium mb-1.5">
+        <label htmlFor="osMotivation" className="block text-text-secondary text-xs font-medium mb-1.5">
           What motivates you to contribute to open source?{" "}
           <span className="text-red-400">*</span>
         </label>
@@ -1221,7 +1221,7 @@ export default function JoinOrganizationForm() {
       </div>
 
       <div>
-        <label htmlFor="whyJoin" className="block text-[#afafaf] text-xs font-medium mb-1.5">
+        <label htmlFor="whyJoin" className="block text-text-secondary text-xs font-medium mb-1.5">
           Why do you want to join the GitHub Organization? <span className="text-red-400">*</span>
         </label>
         <textarea
@@ -1248,7 +1248,7 @@ export default function JoinOrganizationForm() {
                 className={`flex items-center gap-2 border px-3 py-2 text-sm cursor-pointer transition-colors duration-150 ${
                   checked
                     ? "border-[#3b82f6]/40 bg-[rgba(34,211,238,0.06)] text-white"
-                    : "border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] text-[#afafaf] hover:border-[#2a2a2a] hover:text-white"
+                    : "border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] text-text-secondary hover:border-[#2a2a2a] hover:text-white"
                 }`}
               >
                 <input
@@ -1276,8 +1276,8 @@ export default function JoinOrganizationForm() {
 
       <div className="grid gap-6 md:grid-cols-2">
         <div>
-          <label htmlFor="portfolio" className="block text-[#afafaf] text-xs font-medium mb-1.5">
-            Portfolio / Website <span className="text-white/35">(optional)</span>
+          <label htmlFor="portfolio" className="block text-text-secondary text-xs font-medium mb-1.5">
+            Portfolio / Website <span className="text-text-muted">(optional)</span>
           </label>
           <input
             id="portfolio"
@@ -1292,8 +1292,8 @@ export default function JoinOrganizationForm() {
         </div>
 
         <div>
-          <label htmlFor="linkedin" className="block text-[#afafaf] text-xs font-medium mb-1.5">
-            LinkedIn <span className="text-white/35">(optional)</span>
+          <label htmlFor="linkedin" className="block text-text-secondary text-xs font-medium mb-1.5">
+            LinkedIn <span className="text-text-muted">(optional)</span>
           </label>
           <input
             id="linkedin"
@@ -1309,9 +1309,9 @@ export default function JoinOrganizationForm() {
       </div>
 
       <div>
-        <label htmlFor="hopingToGain" className="block text-[#afafaf] text-xs font-medium mb-1.5">
+        <label htmlFor="hopingToGain" className="block text-text-secondary text-xs font-medium mb-1.5">
           What are you hoping to gain from joining The CodeVerse Hub?{" "}
-          <span className="text-white/35">(optional)</span>
+          <span className="text-text-muted">(optional)</span>
         </label>
         <textarea
           id="hopingToGain"
@@ -1328,8 +1328,8 @@ export default function JoinOrganizationForm() {
       </div>
 
       <div>
-        <label htmlFor="additionalNotes" className="block text-[#afafaf] text-xs font-medium mb-1.5">
-          Anything else? <span className="text-white/35">(optional)</span>
+        <label htmlFor="additionalNotes" className="block text-text-secondary text-xs font-medium mb-1.5">
+          Anything else? <span className="text-text-muted">(optional)</span>
         </label>
         <textarea
           id="additionalNotes"
@@ -1356,7 +1356,7 @@ export default function JoinOrganizationForm() {
           }
           className="mt-1 h-4 w-4 border-[#2a2a2a] bg-[#090909] text-[#3b82f6] focus:ring-[#3b82f6] focus:ring-offset-0"
         />
-        <label htmlFor="agreement" className="text-sm text-[#afafaf] leading-relaxed">
+        <label htmlFor="agreement" className="text-sm text-text-secondary leading-relaxed">
           I confirm that the information provided is accurate and understand
           that submitting this form does not guarantee acceptance.
           <FieldError error={errors.agreement} />
@@ -1382,12 +1382,12 @@ export default function JoinOrganizationForm() {
         <span>{submitting ? "Submitting..." : "Submit Application"}</span>
       </button>
 
-      <p className="text-center text-xs text-white/30 leading-relaxed">
+      <p className="text-center text-xs text-text-muted leading-relaxed">
         This application is reviewed manually and sent privately to our team
         through Discord.{" "}
         <Link
           href="/"
-          className="text-white/60 hover:text-white transition-colors duration-150 inline-flex items-center gap-1"
+          className="text-text-secondary hover:text-white transition-colors duration-150 inline-flex items-center gap-1"
         >
           Return home
           <ExternalLink className="w-3 h-3" />

@@ -65,18 +65,18 @@ function EventCard({ event }: { event: CommunityEvent }) {
         <span className="text-[0.625rem] font-mono uppercase tracking-widest text-[#3b82f6] border border-[#3b82f6]/30 px-2 py-0.5">
           {event.kind}
         </span>
-        <span className="text-[0.75rem] font-mono text-[#666666]">
+        <span className="text-[0.75rem] font-mono text-text-muted">
           {formatDate(event.date)} · {formatTime(event.date)}
         </span>
       </div>
       <h3 className="font-heading text-base font-semibold text-white mb-2">
         {event.title}
       </h3>
-      <p className="text-[0.8125rem] text-[#666666] leading-relaxed flex-1">
+      <p className="text-[0.8125rem] text-text-muted leading-relaxed flex-1">
         {event.description}
       </p>
       <div className="mt-4 pt-4 border-t border-[#1a1a1a] flex flex-wrap items-center justify-between gap-3">
-        <span className="text-[0.75rem] text-[#afafaf]">{event.location}</span>
+        <span className="text-[0.75rem] text-text-secondary">{event.location}</span>
         {event.link ? (
           <a
             href={event.link}
@@ -101,7 +101,7 @@ export default function EventsPage() {
           <div className="section-container">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-white/40 hover:text-white mb-8 transition-colors duration-150 text-sm"
+              className="inline-flex items-center gap-2 text-text-secondary hover:text-white mb-8 transition-colors duration-150 text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Home
@@ -119,7 +119,7 @@ export default function EventsPage() {
                   yoyo={true}
                 />
               </h1>
-              <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+              <p className="text-text-muted text-base md:text-lg leading-relaxed">
                 Live sessions run by maintainers and community members. Join in
                 voice, ask questions and build along.
               </p>
@@ -138,7 +138,7 @@ export default function EventsPage() {
               ) : (
                 <div className="border border-dashed border-[#1a1a1a] p-10 md:p-14 text-center">
                   <Calendar className="w-6 h-6 text-white/20 mx-auto mb-5" />
-                  <p className="text-white/50 text-base md:text-lg leading-relaxed">
+                  <p className="text-text-secondary text-base md:text-lg leading-relaxed">
                     No sessions are scheduled right now. The next workshop will
                     be announced on Discord first.
                   </p>
@@ -178,7 +178,7 @@ export default function EventsPage() {
                       <h3 className="font-heading text-sm font-semibold text-white mb-2">
                         {item.title}
                       </h3>
-                      <p className="text-[0.8125rem] text-[#666666] leading-relaxed">
+                      <p className="text-[0.8125rem] text-text-muted leading-relaxed">
                         {item.description}
                       </p>
                     </div>

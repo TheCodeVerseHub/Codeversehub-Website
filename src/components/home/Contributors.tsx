@@ -46,9 +46,9 @@ export default function Contributors() {
       <div className="section-container pt-10 md:pt-12">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h2 id="contributors-heading" className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4">
-            The People <span className="text-[#666666]">Behind Us</span>
+            The People <span className="text-text-muted">Behind Us</span>
           </h2>
-          <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+          <p className="text-text-muted text-base md:text-lg leading-relaxed">
             Building a structured open-source ecosystem where developers learn, contribute, and
             create impactful software together.
           </p>

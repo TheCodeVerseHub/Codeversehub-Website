@@ -30,7 +30,7 @@ export default function CommunityShowcase() {
               yoyo={true}
             />
           </h2>
-          <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+          <p className="text-text-muted text-base md:text-lg leading-relaxed">
             Browse projects shared by CodeVerse Hub members.
           </p>
         </div>
@@ -54,20 +54,20 @@ export default function CommunityShowcase() {
                 <h3 className="font-heading text-sm font-semibold text-white mb-1.5">
                   {item.title}
                 </h3>
-                <p className="text-[0.8125rem] text-[#666666] leading-relaxed mb-4 flex-1">
+                <p className="text-[0.8125rem] text-text-muted leading-relaxed mb-4 flex-1">
                   {item.description}
                 </p>
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {item.tech.map((t) => (
                     <span
                       key={t}
-                      className="text-[0.625rem] font-mono text-white/40 border border-white/[0.06] px-2 py-0.5"
+                      className="text-[0.625rem] font-mono text-text-secondary border border-white/[0.06] px-2 py-0.5"
                     >
                       {t}
                     </span>
                   ))}
                 </div>
-                <p className="text-[0.75rem] text-[#afafaf] mb-4">
+                <p className="text-[0.75rem] text-text-secondary mb-4">
                   by <span className="text-white">{item.author}</span>
                 </p>
                 <div className="flex items-center gap-3 border-t border-[#1a1a1a] pt-3">
@@ -76,7 +76,7 @@ export default function CommunityShowcase() {
                       href={item.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[0.75rem] text-white/50 hover:text-white transition-colors duration-150"
+                      className="inline-flex items-center gap-1.5 text-[0.75rem] text-text-secondary hover:text-white transition-colors duration-150"
                     >
                       <Github className="w-3.5 h-3.5" /> Source
                     </a>
@@ -86,7 +86,7 @@ export default function CommunityShowcase() {
                       href={item.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[0.75rem] text-white/50 hover:text-white transition-colors duration-150"
+                      className="inline-flex items-center gap-1.5 text-[0.75rem] text-text-secondary hover:text-white transition-colors duration-150"
                     >
                       <Rocket className="w-3.5 h-3.5" /> Demo
                     </a>
@@ -96,7 +96,7 @@ export default function CommunityShowcase() {
                       href={item.discordThread}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[0.75rem] text-white/50 hover:text-white transition-colors duration-150"
+                      className="inline-flex items-center gap-1.5 text-[0.75rem] text-text-secondary hover:text-white transition-colors duration-150"
                     >
                       <MessageCircle className="w-3.5 h-3.5" /> Thread
                     </a>
@@ -116,10 +116,10 @@ export default function CommunityShowcase() {
                 <div className="w-10 h-10 flex items-center justify-center mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.03)]">
                   <ImageIcon className="w-5 h-5 text-white/20" />
                 </div>
-                <p className="text-sm text-white/40 font-medium">
+                <p className="text-sm text-text-secondary font-medium">
                   Your project here
                 </p>
-                <p className="text-[0.75rem] text-white/25 mt-1.5 leading-relaxed">
+                <p className="text-[0.75rem] text-text-muted mt-1.5 leading-relaxed">
                   Showcases are coming soon. Built something with CVH? Share it
                   in the showcase channel.
                 </p>

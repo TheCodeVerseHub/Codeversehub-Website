@@ -25,7 +25,7 @@ export default function CommunityPartners() {
               yoyo={true}
             />
           </h2>
-          <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+          <p className="text-text-muted text-base md:text-lg leading-relaxed">
             Organizations and projects that build alongside our community.
           </p>
         </div>
@@ -37,7 +37,7 @@ export default function CommunityPartners() {
                 <h3 className="font-heading text-sm font-semibold text-white mb-1.5">
                   {partner.name}
                 </h3>
-                <p className="text-[0.8125rem] text-[#666666] leading-relaxed flex-1">
+                <p className="text-[0.8125rem] text-text-muted leading-relaxed flex-1">
                   {partner.description}
                 </p>
               </article>
@@ -54,10 +54,10 @@ export default function CommunityPartners() {
                 <div className="w-10 h-10 flex items-center justify-center mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.03)]">
                   <Handshake className="w-5 h-5 text-white/20" />
                 </div>
-                <p className="text-sm text-white/40 font-medium">
+                <p className="text-sm text-text-secondary font-medium">
                   Your logo here
                 </p>
-                <p className="text-[0.75rem] text-white/25 mt-1.5 leading-relaxed">
+                <p className="text-[0.75rem] text-text-muted mt-1.5 leading-relaxed">
                   Partners are coming soon. Want to work with the community?
                   Reach out on Discord.
                 </p>

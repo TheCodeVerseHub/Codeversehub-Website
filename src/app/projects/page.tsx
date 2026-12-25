@@ -90,19 +90,19 @@ function RepoCard({
             className="w-2.5 h-2.5 rounded-full shrink-0 mt-0.5"
             style={{ backgroundColor: langColor(repo.language) }}
           />
-          <h3 className="font-semibold text-white text-sm truncate group-hover/title:text-[#afafaf] transition-colors duration-150">
+          <h3 className="font-semibold text-white text-sm truncate group-hover/title:text-text-secondary transition-colors duration-150">
             {repo.name}
           </h3>
         </a>
         <ExternalLink className="w-3.5 h-3.5 text-white/20 group-hover:text-[#fefefe] shrink-0 transition-colors duration-150" />
       </div>
 
-      <p className="text-white/40 text-sm leading-relaxed mb-4 line-clamp-2">
+      <p className="text-text-secondary text-sm leading-relaxed mb-4 line-clamp-2">
         {repo.description || "No description provided."}
       </p>
 
       {/* Stats */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/40">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-text-secondary">
         {repo.language && (
           <span className="flex items-center gap-1.5">
             <span
@@ -147,7 +147,7 @@ function RepoCard({
               />
             ))}
           </div>
-          <span className="text-xs text-white/30">
+          <span className="text-xs text-text-muted">
             {contributors.length > 5
               ? `${contributors.length} contributors`
               : `${contributors.length} contributor${contributors.length !== 1 ? "s" : ""}`}
@@ -167,7 +167,7 @@ function RepoCard({
             <ArrowRight className="w-3 h-3" />
           </Link>
         ) : (
-          <span className="inline-flex items-center gap-1.5 text-[0.8125rem] text-white/25">
+          <span className="inline-flex items-center gap-1.5 text-[0.8125rem] text-text-muted">
             <FileText className="w-3.5 h-3.5" />
             Case study coming soon
           </span>
@@ -176,7 +176,7 @@ function RepoCard({
           href={repo.html_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-[0.8125rem] text-white/40 hover:text-white transition-colors duration-150 ml-auto"
+          className="inline-flex items-center gap-1.5 text-[0.8125rem] text-text-secondary hover:text-white transition-colors duration-150 ml-auto"
         >
           <Github className="w-3.5 h-3.5" />
           Repository
@@ -215,7 +215,7 @@ export default async function ProjectsPage() {
       <main className="flex-1 max-w-6xl mx-auto px-4 md:px-6 pt-28 md:pt-32 pb-16 w-full">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors duration-150 text-sm mb-8"
+          className="inline-flex items-center gap-2 text-text-secondary hover:text-white transition-colors duration-150 text-sm mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Home
@@ -226,7 +226,7 @@ export default async function ProjectsPage() {
           <h1 className="heading-xl text-4xl md:text-5xl text-white mb-4 tracking-tight">
             Our Projects
           </h1>
-          <p className="text-white/50 text-base md:text-lg leading-relaxed">
+          <p className="text-text-secondary text-base md:text-lg leading-relaxed">
             We build and maintain open-source software across multiple domains
             from Discord bots and developer tools to Linux distributions and a
             Wayland compositor. Every project is open for contributions, and our
@@ -263,13 +263,13 @@ export default async function ProjectsPage() {
                 >
                   Case Studies
                 </h2>
-                <span className="text-xs text-white/30 font-mono bg-white/[0.04] px-2 py-0.5 rounded-full">
+                <span className="text-xs text-text-muted font-mono bg-white/[0.04] px-2 py-0.5 rounded-full">
                   {studies.length}
                 </span>
               </div>
               <Link
                 href="/case-studies"
-                className="inline-flex items-center gap-1.5 text-sm text-white/40 hover:text-white transition-colors duration-150"
+                className="inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-white transition-colors duration-150"
               >
                 View all
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -291,7 +291,7 @@ export default async function ProjectsPage() {
         {error ? (
           <div className="rounded-xl border border-red-500/15 bg-red-500/[0.03] p-8 text-center">
             <p className="text-red-400">{error}</p>
-            <p className="text-white/40 text-sm mt-2">
+            <p className="text-text-secondary text-sm mt-2">
               The data should load automatically once the GitHub API is
               available.
             </p>
@@ -304,7 +304,7 @@ export default async function ProjectsPage() {
                   <h2 className="text-xl md:text-2xl font-bold text-white tracking-tight">
                     {category}
                   </h2>
-                  <span className="text-xs text-white/30 font-mono bg-white/[0.04] px-2 py-0.5 rounded-full">
+                  <span className="text-xs text-text-muted font-mono bg-white/[0.04] px-2 py-0.5 rounded-full">
                     {categoryRepos.length}
                   </span>
                 </div>

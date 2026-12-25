@@ -146,7 +146,7 @@ function LinkList({ links }: { links: FooterLink[] }) {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/link inline-flex items-center gap-1 text-[0.8125rem] text-[#666666] hover:text-[#afafaf] transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
+              className="group/link inline-flex items-center gap-1 text-[0.8125rem] text-text-muted hover:text-text-secondary transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
             >
               <span>{link.name}</span>
               <ExternalLink className="w-3 h-3 opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-150" />
@@ -154,7 +154,7 @@ function LinkList({ links }: { links: FooterLink[] }) {
           ) : (
             <Link
               href={link.href}
-              className="text-[0.8125rem] text-[#666666] hover:text-[#afafaf] transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
+              className="text-[0.8125rem] text-text-muted hover:text-text-secondary transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
             >
               {link.name}
             </Link>
@@ -185,7 +185,7 @@ export default function Footer() {
                 The CodeVerse Hub
               </span>
             </Link>
-            <p className="mt-3 max-w-xs text-[0.8125rem] text-[#666666] leading-relaxed">
+            <p className="mt-3 max-w-xs text-[0.8125rem] text-text-muted leading-relaxed">
               A developer community that builds real open-source software.
               Write code, review PRs, and ship together.
             </p>
@@ -198,7 +198,7 @@ export default function Footer() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center w-8 h-8 text-[#666666] hover:text-[#3b82f6] hover:bg-[rgba(34,211,238,0.05)] transition-all duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
+                  className="inline-flex items-center justify-center w-8 h-8 text-text-muted hover:text-[#3b82f6] hover:bg-[rgba(34,211,238,0.05)] transition-all duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
                   aria-label={link.name}
                   title={link.name}
                 >
@@ -211,7 +211,7 @@ export default function Footer() {
           {/* Link category columns */}
           {categories.map((category) => (
             <div key={category.title} className="lg:col-span-1">
-              <h4 className="text-[0.625rem] text-[#666666] font-semibold tracking-widest uppercase font-mono">
+              <h4 className="text-[0.625rem] text-text-muted font-semibold tracking-widest uppercase font-mono">
                 {category.title}
               </h4>
               <nav aria-label={`${category.title} links`}>
@@ -223,25 +223,25 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#1a1a1a] pt-6 sm:flex-row sm:items-center">
-          <p className="text-[0.75rem] text-[#666666]">
+          <p className="text-[0.75rem] text-text-muted">
             &copy; {new Date().getFullYear()} The CodeVerse Hub. All rights reserved.
           </p>
-          <div className="flex items-center gap-4 text-[0.75rem] text-[#666666]">
+          <div className="flex items-center gap-4 text-[0.75rem] text-text-muted">
             <Link
               href="/pages/privacy-policy"
-              className="hover:text-[#afafaf] transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
+              className="hover:text-text-secondary transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
             >
               Privacy
             </Link>
             <Link
               href="/pages/security-notice"
-              className="hover:text-[#afafaf] transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
+              className="hover:text-text-secondary transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
             >
               Security
             </Link>
             <Link
               href="/ban-appeal"
-              className="hover:text-[#afafaf] transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
+              className="hover:text-text-secondary transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
             >
               Ban Appeal
             </Link>

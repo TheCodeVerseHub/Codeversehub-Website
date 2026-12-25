@@ -51,10 +51,10 @@ function Bars({
       {rows.map((row) => (
         <div key={row.label}>
           <div className="flex items-baseline justify-between gap-3 mb-1.5">
-            <span className="text-[0.8125rem] text-white/70 truncate">
+            <span className="text-[0.8125rem] text-text-secondary truncate">
               {row.label}
             </span>
-            <span className="text-[0.75rem] font-mono text-[#666666] shrink-0">
+            <span className="text-[0.75rem] font-mono text-text-muted shrink-0">
               {row.value.toLocaleString()}
               {row.hint ? ` · ${row.hint}` : ""}
             </span>
@@ -146,7 +146,7 @@ export default async function StatsPage() {
           <div className="section-container">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-white/40 hover:text-white mb-8 transition-colors duration-150 text-sm"
+              className="inline-flex items-center gap-2 text-text-secondary hover:text-white mb-8 transition-colors duration-150 text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Home
@@ -164,14 +164,14 @@ export default async function StatsPage() {
                   yoyo={true}
                 />
               </h1>
-              <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+              <p className="text-text-muted text-base md:text-lg leading-relaxed">
                 Live numbers from the GitHub organization, refreshed every 10
                 minutes.
               </p>
             </header>
 
             {failed ? (
-              <p className="text-center text-[#666666]">
+              <p className="text-center text-text-muted">
                 GitHub data is not available right now. Please try again later.
               </p>
             ) : (
@@ -185,7 +185,7 @@ export default async function StatsPage() {
                         <p className="font-heading text-2xl md:text-3xl font-bold text-white tracking-tight leading-none">
                           {item.value}
                         </p>
-                        <p className="mt-2 text-[0.625rem] text-[#666666] uppercase tracking-[0.12em] font-mono">
+                        <p className="mt-2 text-[0.625rem] text-text-muted uppercase tracking-[0.12em] font-mono">
                           {item.label}
                         </p>
                       </div>
@@ -201,7 +201,7 @@ export default async function StatsPage() {
                     {starsByRepo.length > 0 ? (
                       <Bars rows={starsByRepo} />
                     ) : (
-                      <p className="text-sm text-[#666666]">
+                      <p className="text-sm text-text-muted">
                         No stars recorded yet.
                       </p>
                     )}
@@ -217,7 +217,7 @@ export default async function StatsPage() {
                         colorFor={(label) => languageColors[label] || "#3b82f6"}
                       />
                     ) : (
-                      <p className="text-sm text-[#666666]">
+                      <p className="text-sm text-text-muted">
                         No language data yet.
                       </p>
                     )}
@@ -229,7 +229,7 @@ export default async function StatsPage() {
                     <h2 className="font-heading text-base font-semibold text-white">
                       Merged pull requests
                     </h2>
-                    <span className="text-[0.6875rem] font-mono text-[#666666]">
+                    <span className="text-[0.6875rem] font-mono text-text-muted">
                       Last 6 months · latest {merged.length} merged PRs
                     </span>
                   </div>

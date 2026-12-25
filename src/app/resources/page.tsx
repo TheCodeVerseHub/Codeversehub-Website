@@ -154,21 +154,21 @@ const badgeStyles: Record<
   { icon: LucideIcon; className: string }
 > = {
   Official: { icon: BadgeCheck, className: "border-white/30 text-white" },
-  Community: { icon: Users, className: "border-white/10 text-white/60" },
+  Community: { icon: Users, className: "border-white/10 text-text-secondary" },
   Interactive: {
     icon: MousePointerClick,
     className: "border-[#3b82f6]/40 text-[#3b82f6]",
   },
-  "Video Course": { icon: PlayCircle, className: "border-white/10 text-white/60" },
+  "Video Course": { icon: PlayCircle, className: "border-white/10 text-text-secondary" },
   Documentation: {
     icon: FileText,
-    className: "border-white/15 text-white/70",
+    className: "border-white/15 text-text-secondary",
   },
-  Book: { icon: BookOpen, className: "border-white/10 text-white/60" },
-  Practice: { icon: Code2, className: "border-white/10 text-white/60" },
+  Book: { icon: BookOpen, className: "border-white/10 text-text-secondary" },
+  Practice: { icon: Code2, className: "border-white/10 text-text-secondary" },
   "Cheat Sheet": {
     icon: ScrollText,
-    className: "border-white/15 text-white/70",
+    className: "border-white/15 text-text-secondary",
   },
 };
 
@@ -188,7 +188,7 @@ function BadgePill({ badge }: { badge: Badge }) {
 
 function MetaPill({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border border-white/[0.06] bg-white/[0.04] text-white/45">
+    <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border border-white/[0.06] bg-white/[0.04] text-text-secondary">
       {children}
     </span>
   );
@@ -214,16 +214,16 @@ function ResourceCard({ resource, contextLabel }: ResourceCardProps) {
           {resource.title}
         </h4>
         <ExternalLink
-          className="w-3.5 h-3.5 text-white/20 group-hover:text-[#fefefe] shrink-0 mt-0.5 transition-colors duration-150"
+          className="w-3.5 h-3.5 text-text-muted group-hover:text-[#fefefe] shrink-0 mt-0.5 transition-colors duration-150"
           aria-hidden="true"
         />
       </div>
-      <p className="text-white/40 text-xs leading-relaxed mb-3">
+      <p className="text-text-secondary text-xs leading-relaxed mb-3">
         {resource.description}
       </p>
       <div className="mt-auto pt-1 flex flex-wrap items-center gap-1.5">
         {contextLabel && (
-          <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border border-white/[0.08] bg-white/[0.03] text-white/50">
+          <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider border border-white/[0.08] bg-white/[0.03] text-text-secondary">
             {contextLabel}
           </span>
         )}
@@ -351,7 +351,7 @@ export default function ResourcesPage() {
       <div className="max-w-6xl mx-auto px-4 md:px-6 pt-28 md:pt-32 pb-16">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-white/40 hover:text-white mb-8 transition-colors duration-150 text-sm"
+          className="inline-flex items-center gap-2 text-text-secondary hover:text-white mb-8 transition-colors duration-150 text-sm"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Home
@@ -369,7 +369,7 @@ export default function ResourcesPage() {
               yoyo={true}
             />
           </h1>
-          <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+          <p className="text-text-muted text-base md:text-lg leading-relaxed">
             Curated by the CodeVerse Hub community — pick a topic and dive in,
             or search the whole library below.
           </p>
@@ -385,7 +385,7 @@ export default function ResourcesPage() {
             Search resources
           </label>
           <Search
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30 pointer-events-none"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -394,14 +394,14 @@ export default function ResourcesPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search 500+ resources across every topic…"
-            className="w-full pl-10 pr-10 py-3 bg-[rgba(255,255,255,0.03)] border border-[#1a1a1a] text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/40 focus:bg-white/[0.05] transition-colors duration-150"
+            className="w-full pl-10 pr-10 py-3 bg-[rgba(255,255,255,0.03)] border border-[#1a1a1a] text-sm text-white placeholder:text-text-muted focus:outline-none focus:border-white/40 focus:bg-white/[0.05] transition-colors duration-150"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-white/40 hover:text-white hover:bg-white/[0.06] transition-colors duration-150"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-text-secondary hover:text-white hover:bg-white/[0.06] transition-colors duration-150"
             >
               <X className="w-4 h-4" />
             </button>
@@ -422,7 +422,7 @@ export default function ResourcesPage() {
                     className={`flex items-center gap-3 px-4 py-3 text-left whitespace-nowrap transition-all duration-150 ${
                       isActive
                         ? "bg-white/[0.08] text-white border border-white/[0.12]"
-                        : "text-white/50 hover:text-white hover:bg-white/[0.03] border border-transparent"
+                        : "text-text-secondary hover:text-white hover:bg-white/[0.03] border border-transparent"
                     }`}
                   >
                     <span className="w-8 h-8 flex items-center justify-center border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] text-[#3b82f6]">
@@ -442,7 +442,7 @@ export default function ResourcesPage() {
               /* ── Search results ─────────────────────────────── */
               <div>
                 <div className="mb-6">
-                  <p className="text-white/60 text-sm" role="status">
+                  <p className="text-text-secondary text-sm" role="status">
                     {searchResults.length === 0
                       ? "No results"
                       : `${Math.min(searchResults.length, MAX_SEARCH_RESULTS)}${
@@ -452,7 +452,7 @@ export default function ResourcesPage() {
                         } result${searchResults.length === 1 ? "" : "s"} for “${query.trim()}”`}
                   </p>
                   {searchResults.length > MAX_SEARCH_RESULTS && (
-                    <p className="text-white/30 text-xs mt-1">
+                    <p className="text-text-muted text-xs mt-1">
                       Showing the first {MAX_SEARCH_RESULTS} — refine your
                       search to narrow it down.
                     </p>
@@ -461,10 +461,10 @@ export default function ResourcesPage() {
 
                 {searchResults.length === 0 ? (
                   <div className="p-10 border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] text-center">
-                    <p className="text-white/40 text-sm mb-2">
+                    <p className="text-text-secondary text-sm mb-2">
                       No resources match “{query.trim()}”.
                     </p>
-                    <p className="text-white/30 text-xs">
+                    <p className="text-text-muted text-xs">
                       Try a different term, a language name, or a topic like
                       “docker” or “algorithms”.
                     </p>
@@ -475,12 +475,12 @@ export default function ResourcesPage() {
                       const Icon = categoryIcons[catId] ?? Code2;
                       return (
                         <section key={catId}>
-                          <h3 className="text-lg font-semibold text-white/80 mb-4 flex items-center gap-2">
+                          <h3 className="text-lg font-semibold text-text-secondary mb-4 flex items-center gap-2">
                             <span className="w-8 h-8 flex items-center justify-center border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] text-[#3b82f6]">
                               <Icon className="w-4 h-4" aria-hidden="true" />
                             </span>
                             {items[0].categoryLabel}
-                            <span className="text-white/30 text-xs font-normal">
+                            <span className="text-text-muted text-xs font-normal">
                               {items.length}
                             </span>
                           </h3>
@@ -503,10 +503,10 @@ export default function ResourcesPage() {
               /* ── Category still loading or failed to load ───── */
               failedId === activeId ? (
                 <div className="p-10 border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] text-center">
-                  <p className="text-white/60 text-sm mb-2">
+                  <p className="text-text-secondary text-sm mb-2">
                     This topic could not be loaded.
                   </p>
-                  <p className="text-white/30 text-xs mb-5">
+                  <p className="text-text-muted text-xs mb-5">
                     Check your connection and try again.
                   </p>
                   <button
@@ -519,7 +519,7 @@ export default function ResourcesPage() {
                 </div>
               ) : (
                 <div className="p-10 border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] text-center">
-                  <p className="text-white/40 text-sm">Loading resources…</p>
+                  <p className="text-text-secondary text-sm">Loading resources…</p>
                 </div>
               )
             ) : (
@@ -534,16 +534,16 @@ export default function ResourcesPage() {
                       {active.label}
                     </h2>
                   </div>
-                  <p className="text-white/50 text-sm">{active.description}</p>
+                  <p className="text-text-secondary text-sm">{active.description}</p>
                 </div>
 
                 <div className="space-y-10">
                   {active.subcategories.map((section) => (
                     <div key={section.id}>
-                      <h3 className="text-lg font-semibold text-white/80 mb-4 flex items-center gap-2">
+                      <h3 className="text-lg font-semibold text-text-secondary mb-4 flex items-center gap-2">
                         <div className="w-0.5 h-5 bg-[#fefefe]" />
                         {logos[section.id] ?? (
-                          <span className="w-5 h-5 bg-white/[0.08] flex items-center justify-center text-[10px] font-bold text-white/40">
+                          <span className="w-5 h-5 bg-white/[0.08] flex items-center justify-center text-[10px] font-bold text-text-secondary">
                             {section.label.charAt(0)}
                           </span>
                         )}
@@ -563,7 +563,7 @@ export default function ResourcesPage() {
         </div>
 
         <div className="mt-16 pt-8 border-t border-white/[0.06] text-center">
-          <p className="text-white/30 text-sm">
+          <p className="text-text-muted text-sm">
             This list is curated by the CodeVerse Hub community. Want to suggest
             a resource?{" "}
             <Link

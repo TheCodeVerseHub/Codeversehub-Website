@@ -16,7 +16,7 @@ import {
 function platformStyles(platform: TestimonialEntry["platform"]) {
   return platform === "Top.gg"
     ? "border-white/15 bg-white/5 text-white"
-    : "border-[#1a1a1a] bg-[rgba(255,255,255,0.03)] text-[#afafaf]";
+    : "border-[#1a1a1a] bg-[rgba(255,255,255,0.03)] text-text-secondary";
 }
 
 const REVIEW_LIMIT = 220;
@@ -50,7 +50,7 @@ function TestimonialCard({ t }: { t: TestimonialEntry }) {
           <figcaption className="text-[0.9375rem] font-semibold text-white leading-tight truncate">
             {t.username}
           </figcaption>
-          <p className="mt-1.5 flex flex-wrap items-center gap-2 text-[0.6875rem] font-mono text-white/40">
+          <p className="mt-1.5 flex flex-wrap items-center gap-2 text-[0.6875rem] font-mono text-text-secondary">
             <span
               className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[0.625rem] tracking-wider uppercase ${platformStyles(
                 t.platform,
@@ -63,7 +63,7 @@ function TestimonialCard({ t }: { t: TestimonialEntry }) {
         </div>
       </div>
 
-      <blockquote className="relative text-[0.9375rem] md:text-base text-white/80 leading-relaxed flex-1">
+      <blockquote className="relative text-[0.9375rem] md:text-base text-text-secondary leading-relaxed flex-1">
         {shown}
       </blockquote>
       {isLong && (
@@ -78,14 +78,14 @@ function TestimonialCard({ t }: { t: TestimonialEntry }) {
       )}
 
       <footer className="relative mt-6 pt-5 border-t border-[#1a1a1a] flex items-center justify-between gap-3">
-        <span className="text-[0.625rem] font-mono uppercase tracking-wider text-white/30">
+        <span className="text-[0.625rem] font-mono uppercase tracking-wider text-text-muted">
           Public review
         </span>
         <a
           href={t.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-[0.6875rem] font-mono uppercase tracking-wider text-[#666666] hover:text-white transition-colors duration-150"
+          className="inline-flex items-center gap-1.5 text-[0.6875rem] font-mono uppercase tracking-wider text-text-muted hover:text-white transition-colors duration-150"
         >
           View source
           <ExternalLink className="w-3 h-3" />
@@ -116,7 +116,7 @@ export default function Testimonials() {
               yoyo={true}
             />
           </h2>
-          <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+          <p className="text-text-muted text-base md:text-lg leading-relaxed">
             Real words from members who build, review, and learn with us.
           </p>
         </div>
@@ -132,7 +132,7 @@ export default function Testimonials() {
           /* Honest placeholder your words could be here. */
           <div className="max-w-2xl border border-dashed border-[#1a1a1a] p-10 md:p-14 text-center">
             <Quote className="w-6 h-6 text-white/20 mx-auto mb-5" />
-            <p className="text-white/50 text-base md:text-lg leading-relaxed">
+            <p className="text-text-secondary text-base md:text-lg leading-relaxed">
               Testimonials are coming soon. Join the community, ship something,
               and tell us how it went your words could end up here.
             </p>
@@ -148,13 +148,13 @@ export default function Testimonials() {
           </div>
         )}
 
-        <p className="text-center text-[0.8125rem] text-[#666666] mt-10">
+        <p className="text-center text-[0.8125rem] text-text-muted mt-10">
           Reviews are sourced from our public{" "}
           <a
             href={testimonialSourceLinks.topgg}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white hover:text-[#afafaf] transition-colors duration-150"
+            className="text-white hover:text-text-secondary transition-colors duration-150"
           >
             Top.gg
           </a>{" "}
@@ -163,7 +163,7 @@ export default function Testimonials() {
             href={testimonialSourceLinks.disboard}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white hover:text-[#afafaf] transition-colors duration-150"
+            className="text-white hover:text-text-secondary transition-colors duration-150"
           >
             DISBOARD
           </a>{" "}

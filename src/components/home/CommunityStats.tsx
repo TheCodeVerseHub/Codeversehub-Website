@@ -123,7 +123,7 @@ export default function CommunityStats() {
               yoyo={true}
             />
           </h2>
-          <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+          <p className="text-text-muted text-base md:text-lg leading-relaxed">
             {live
               ? "Live numbers pulled straight from our GitHub organization and Discord server."
               : "Community numbers and GitHub stats that load automatically."}
@@ -160,10 +160,10 @@ export default function CommunityStats() {
                     stat.key === "members" ? "text-[#3b82f6]" : "text-white"
                   }`}
                 />
-                <span className="block mt-3 text-[0.6875rem] text-[#666666] uppercase tracking-[0.12em] font-medium font-mono">
+                <span className="block mt-3 text-[0.6875rem] text-text-muted uppercase tracking-[0.12em] font-medium font-mono">
                   {stat.label}
                 </span>
-                <span className="block mt-1 text-[0.625rem] text-white/25 font-mono">
+                <span className="block mt-1 text-[0.625rem] text-text-muted font-mono">
                   {note}
                 </span>
               </SpotlightCard>

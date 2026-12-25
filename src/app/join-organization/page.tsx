@@ -72,7 +72,7 @@ export default function JoinOrganizationPage() {
                     <br />
                     <span className="text-[#3b82f6]">GitHub Organization</span>
                   </h1>
-                  <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+                  <p className="text-text-muted text-base md:text-lg leading-relaxed">
                     Want to contribute to our open-source projects, collaborate
                     with other developers, and become part of the organization?
                     Fill out the application below. We review every submission
@@ -93,7 +93,7 @@ export default function JoinOrganizationPage() {
                         <h2 className="text-sm font-semibold text-white mb-2">
                           {item.title}
                         </h2>
-                        <p className="text-[0.8125rem] text-[#666666] leading-relaxed">
+                        <p className="text-[0.8125rem] text-text-muted leading-relaxed">
                           {item.description}
                         </p>
                       </div>

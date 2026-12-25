@@ -22,7 +22,7 @@ export default function CaseStudiesIndex() {
       <main className="flex-1 max-w-6xl mx-auto px-4 md:px-6 pt-28 md:pt-32 pb-16 w-full">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors duration-150 text-sm mb-8"
+          className="inline-flex items-center gap-2 text-text-secondary hover:text-white transition-colors duration-150 text-sm mb-8"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Home
@@ -32,7 +32,7 @@ export default function CaseStudiesIndex() {
           <h1 className="heading-xl text-4xl md:text-5xl text-white mb-4 tracking-tight">
             How we build
           </h1>
-          <p className="text-white/50 text-base md:text-lg leading-relaxed">
+          <p className="text-text-secondary text-base md:text-lg leading-relaxed">
             Deep-dive write-ups on the engineering behind our flagship projects.
             Every case study walks through the problem, the architecture, the
             trade-offs, and the lessons learned the way we actually ship
@@ -64,7 +64,7 @@ export default function CaseStudiesIndex() {
         </div>
 
         <div className="border-t border-[#1a1a1a] mt-14 pt-8 flex flex-col sm:flex-row items-start sm:items-center gap-3">
-          <p className="text-sm text-white/40">
+          <p className="text-sm text-text-secondary">
             Every project in our organization is open for contributions.
           </p>
           <Link

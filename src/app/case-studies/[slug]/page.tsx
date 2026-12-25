@@ -76,7 +76,7 @@ function Section({
           {number}
         </span>
         <span className="w-8 h-px bg-[#3b82f6]/40" />
-        <div className="flex items-center gap-2 text-[#afafaf]">
+        <div className="flex items-center gap-2 text-text-secondary">
           <span aria-hidden="true">{icon}</span>
           <h2
             id={`section-${number}`}
@@ -99,11 +99,11 @@ function ArchitectureBlock({ lines }: { lines: string[] }) {
         <span aria-hidden="true" className="w-2 h-2 rounded-full bg-white/15" />
         <span aria-hidden="true" className="w-2 h-2 rounded-full bg-white/15" />
         <span aria-hidden="true" className="w-2 h-2 rounded-full bg-white/15" />
-        <span className="ml-2 font-mono text-[0.625rem] text-white/30 tracking-wider">
+        <span className="ml-2 font-mono text-[0.625rem] text-text-muted tracking-wider">
           architecture.txt
         </span>
       </div>
-      <pre className="font-mono text-[0.625rem] md:text-[0.6875rem] leading-relaxed text-white/60 px-4 py-5 overflow-x-auto whitespace-pre">
+      <pre className="font-mono text-[0.625rem] md:text-[0.6875rem] leading-relaxed text-text-secondary px-4 py-5 overflow-x-auto whitespace-pre">
         {lines.join("\n")}
       </pre>
     </div>
@@ -126,10 +126,10 @@ function ChallengePair({
             <AlertTriangle className="w-3 h-3 text-red-400/80" />
           </span>
           <div>
-            <p className="text-[0.625rem] font-mono text-white/30 tracking-wider uppercase mb-1">
+            <p className="text-[0.625rem] font-mono text-text-muted tracking-wider uppercase mb-1">
               Challenge
             </p>
-            <p className="text-sm text-white/80 leading-relaxed">{challenge}</p>
+            <p className="text-sm text-text-secondary leading-relaxed">{challenge}</p>
           </div>
         </div>
       </div>
@@ -139,10 +139,10 @@ function ChallengePair({
             <Lightbulb className="w-3 h-3 text-[#3b82f6]" />
           </span>
           <div>
-            <p className="text-[0.625rem] font-mono text-white/30 tracking-wider uppercase mb-1">
+            <p className="text-[0.625rem] font-mono text-text-muted tracking-wider uppercase mb-1">
               Solution
             </p>
-            <p className="text-sm text-white/80 leading-relaxed">{solution}</p>
+            <p className="text-sm text-text-secondary leading-relaxed">{solution}</p>
           </div>
         </div>
       </div>
@@ -175,20 +175,20 @@ export default async function CaseStudyPage({ params }: PageProps) {
           >
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-white/40 hover:text-white transition-colors duration-150"
+              className="inline-flex items-center gap-1.5 text-text-secondary hover:text-white transition-colors duration-150"
             >
               <ArrowLeft className="w-3 h-3" />
               Home
             </Link>
-            <span className="text-white/20">/</span>
+            <span className="text-text-muted">/</span>
             <Link
               href="/case-studies"
-              className="text-white/40 hover:text-white transition-colors duration-150"
+              className="text-text-secondary hover:text-white transition-colors duration-150"
             >
               Case Studies
             </Link>
-            <span className="text-white/20">/</span>
-            <span className="text-white/70 truncate">{study.title}</span>
+            <span className="text-text-muted">/</span>
+            <span className="text-text-secondary truncate">{study.title}</span>
           </nav>
 
           <span className="cvh-label mb-5">{study.category} · Case Study</span>
@@ -197,7 +197,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             {study.title}
           </h1>
 
-          <p className="text-white/50 text-base md:text-lg leading-relaxed max-w-2xl">
+          <p className="text-text-secondary text-base md:text-lg leading-relaxed max-w-2xl">
             {study.tagline}
           </p>
 
@@ -205,7 +205,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             {study.techStack.slice(0, 5).map((tech) => (
               <span
                 key={tech.name}
-                className="text-[0.6875rem] font-mono text-white/40 border border-white/[0.08] bg-[rgba(255,255,255,0.03)] px-2.5 py-1"
+                className="text-[0.6875rem] font-mono text-text-secondary border border-white/[0.08] bg-[rgba(255,255,255,0.03)] px-2.5 py-1"
               >
                 {tech.name}
               </span>
@@ -256,7 +256,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             {study.problem.map((p, i) => (
               <p
                 key={i}
-                className="text-[0.9375rem] text-white/50 leading-relaxed"
+                className="text-[0.9375rem] text-text-secondary leading-relaxed"
               >
                 {p}
               </p>
@@ -276,7 +276,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <h3 className="font-heading text-sm font-semibold text-white mb-2">
                   {goal.title}
                 </h3>
-                <p className="text-[0.8125rem] text-white/40 leading-relaxed">
+                <p className="text-[0.8125rem] text-text-secondary leading-relaxed">
                   {goal.description}
                 </p>
               </div>
@@ -291,7 +291,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           icon={<Boxes className="w-4 h-4" />}
         >
           <ArchitectureBlock lines={study.architecture} />
-          <p className="text-[0.9375rem] text-white/50 leading-relaxed mb-6">
+          <p className="text-[0.9375rem] text-text-secondary leading-relaxed mb-6">
             {study.systemDesign}
           </p>
           <div className="space-y-3">
@@ -300,7 +300,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <h3 className="font-mono text-[0.8125rem] font-semibold text-[#3b82f6] mb-1.5">
                   {stage.title}
                 </h3>
-                <p className="text-[0.8125rem] text-white/40 leading-relaxed">
+                <p className="text-[0.8125rem] text-text-secondary leading-relaxed">
                   {stage.description}
                 </p>
               </div>
@@ -320,7 +320,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <h3 className="text-sm font-semibold text-white mb-2 group-hover:text-[#fefefe] transition-colors duration-150">
                   {feature.title}
                 </h3>
-                <p className="text-[0.8125rem] text-white/40 leading-relaxed">
+                <p className="text-[0.8125rem] text-text-secondary leading-relaxed">
                   {feature.description}
                 </p>
               </div>
@@ -347,7 +347,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   <h3 className="font-mono text-[0.8125rem] font-semibold text-white mb-1">
                     {tech.name}
                   </h3>
-                  <p className="text-[0.75rem] text-white/40 leading-relaxed">
+                  <p className="text-[0.75rem] text-text-secondary leading-relaxed">
                     {tech.description}
                   </p>
                 </div>
@@ -371,18 +371,18 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <div className="font-mono text-2xl md:text-3xl text-white leading-none">
                   {metric.value}
                 </div>
-                <div className="text-[0.625rem] text-white/30 mt-3 tracking-wider uppercase">
+                <div className="text-[0.625rem] text-text-muted mt-3 tracking-wider uppercase">
                   {metric.label}
                 </div>
                 {metric.sub && (
-                  <div className="text-[0.625rem] text-white/20 mt-1">
+                  <div className="text-[0.625rem] text-text-muted mt-1">
                     {metric.sub}
                   </div>
                 )}
               </div>
             ))}
           </div>
-          <p className="text-[0.9375rem] text-white/50 leading-relaxed">
+          <p className="text-[0.9375rem] text-text-secondary leading-relaxed">
             {study.results}
           </p>
         </Section>
@@ -414,7 +414,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <h3 className="text-sm font-semibold text-white mb-2">
                   {highlight.title}
                 </h3>
-                <p className="text-[0.8125rem] text-white/40 leading-relaxed">
+                <p className="text-[0.8125rem] text-text-secondary leading-relaxed">
                   {highlight.description}
                 </p>
               </div>
@@ -434,7 +434,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <span className="font-mono text-[0.6875rem] text-[#3b82f6] mt-1 shrink-0">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <p className="text-[0.9375rem] text-white/50 leading-relaxed">
+                <p className="text-[0.9375rem] text-text-secondary leading-relaxed">
                   {lesson}
                 </p>
               </div>
@@ -462,7 +462,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           </a>
           <Link
             href={`/case-studies/${next.slug}`}
-            className="ml-auto inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors duration-150 group"
+            className="ml-auto inline-flex items-center gap-2 text-sm text-text-secondary hover:text-white transition-colors duration-150 group"
           >
             Next case study
             <span className="font-semibold text-white">{next.title}</span>

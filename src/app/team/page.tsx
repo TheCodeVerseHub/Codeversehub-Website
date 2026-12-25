@@ -70,7 +70,7 @@ export default async function TeamPage() {
 
         <header className="mb-12 text-center max-w-2xl mx-auto">
           <h1 className="heading-xl text-3xl md:text-5xl text-white mb-4 tracking-tight">Team & Contributors</h1>
-          <p className="text-white/50 text-base md:text-lg leading-relaxed">
+          <p className="text-text-secondary text-base md:text-lg leading-relaxed">
             Our projects are built by a distributed team of maintainers and community contributors.
             Everyone is welcome to join.
           </p>
@@ -99,7 +99,7 @@ export default async function TeamPage() {
                   <p className="text-white font-semibold group-hover:text-[#fefefe] transition-colors duration-150 truncate">
                     {m.login}
                   </p>
-                  <p className="text-white/40 text-sm">{m.role}</p>
+                  <p className="text-text-secondary text-sm">{m.role}</p>
                 </div>
                 <ExternalLink className="w-4 h-4 text-white/20 group-hover:text-[#fefefe] ml-auto shrink-0 transition-colors duration-150" />
               </a>
@@ -143,7 +143,7 @@ export default async function TeamPage() {
                     <p className="text-white text-sm font-medium group-hover:text-[#fefefe] transition-colors duration-150 truncate">
                       {c.login}
                     </p>
-                    <p className="text-white/30 text-xs">{c.contributions} contributions</p>
+                    <p className="text-text-muted text-xs">{c.contributions} contributions</p>
                   </div>
                   <ExternalLink className="w-3 h-3 text-white/15 group-hover:text-[#fefefe] shrink-0 transition-colors duration-150" />
                 </a>
@@ -151,7 +151,7 @@ export default async function TeamPage() {
             </div>
           ) : (
             <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-8 text-center">
-              <p className="text-white/40">Contributor data will load from GitHub automatically.</p>
+              <p className="text-text-secondary">Contributor data will load from GitHub automatically.</p>
             </div>
           )}
 

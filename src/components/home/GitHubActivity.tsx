@@ -199,11 +199,11 @@ function FeedPanel({ feed }: { feed: Feed }) {
     <div className="border border-[#1a1a1a] bg-[#090909] flex flex-col min-h-[12rem]">
       <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#1a1a1a] bg-[rgba(255,255,255,0.02)]">
         <Icon className="w-3.5 h-3.5 text-[#3b82f6]" />
-        <span className="text-[0.6875rem] font-mono text-white/70 tracking-wider uppercase">
+        <span className="text-[0.6875rem] font-mono text-text-secondary tracking-wider uppercase">
           {feed.label}
         </span>
         {typeof feed.count === "number" && (
-          <span className="ml-auto text-[0.625rem] font-mono text-white/30">
+          <span className="ml-auto text-[0.625rem] font-mono text-text-muted">
             {feed.count}
           </span>
         )}
@@ -219,10 +219,10 @@ function FeedPanel({ feed }: { feed: Feed }) {
                   : { target: "_blank", rel: "noopener noreferrer" })}
                 className="block px-4 py-3 group/item hover:bg-[rgba(255,255,255,0.02)] transition-colors duration-150"
               >
-                <p className="text-[0.8125rem] text-white/80 font-medium truncate group-hover/item:text-white transition-colors duration-150">
+                <p className="text-[0.8125rem] text-text-secondary font-medium truncate group-hover/item:text-white transition-colors duration-150">
                   {item.title}
                 </p>
-                <p className="text-[0.6875rem] text-white/30 font-mono mt-0.5 truncate">
+                <p className="text-[0.6875rem] text-text-muted font-mono mt-0.5 truncate">
                   {item.meta}
                 </p>
                 {item.sub && (
@@ -236,7 +236,7 @@ function FeedPanel({ feed }: { feed: Feed }) {
         </ul>
       ) : (
         <div className="flex-1 flex items-center justify-center px-4 py-6 text-center">
-          <p className="text-[0.75rem] text-white/25 leading-relaxed">
+          <p className="text-[0.75rem] text-text-muted leading-relaxed">
             {feed.empty}
           </p>
         </div>
@@ -282,7 +282,7 @@ export default function GitHubActivity() {
               yoyo={true}
             />
           </h2>
-          <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+          <p className="text-text-muted text-base md:text-lg leading-relaxed">
             Real activity from our organization, fresh PRs, issues, repos and
             releases, straight from the GitHub API.
           </p>
@@ -296,7 +296,7 @@ export default function GitHubActivity() {
               <span className="w-2 h-2 rounded-full bg-white/15" />
               <span className="w-2 h-2 rounded-full bg-white/15" />
             </span>
-            <span className="font-mono text-[0.6875rem] text-white/40 tracking-wider">
+            <span className="font-mono text-[0.6875rem] text-text-secondary tracking-wider">
               {snapshot?.fetchedAt
                 ? `synced ${timeAgo(snapshot.fetchedAt)}`
                 : "syncing…"}
@@ -315,7 +315,7 @@ export default function GitHubActivity() {
 
         {failed ? (
           <div className="border border-[#1a1a1a] bg-[#090909] p-10 text-center">
-            <p className="text-white/40 text-sm">
+            <p className="text-text-secondary text-sm">
               GitHub activity is unavailable right now, it will load
               automatically once the API is reachable.
             </p>

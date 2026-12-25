@@ -15,11 +15,11 @@ export default function NotFound() {
         </span>
 
         <div className="-mt-12">
-          <p className="text-white/70 text-lg mb-2 font-medium">
+          <p className="text-text-secondary text-lg mb-2 font-medium">
             Page not found
           </p>
 
-          <p className="text-white/35 text-sm mb-10 max-w-md">
+          <p className="text-text-muted text-sm mb-10 max-w-md">
             The page you are looking for does not exist, has been moved, or is
             no longer available.
           </p>
@@ -37,7 +37,7 @@ export default function NotFound() {
         </div>
       </div>
 
-      <p className="text-white/15 text-xs mt-16 font-mono">
+      <p className="text-text-muted text-xs mt-16 font-mono">
         HTTP 404 The requested resource was not found on this server.
       </p>
     </div>

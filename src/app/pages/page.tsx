@@ -23,7 +23,7 @@ export default function PagesIndex() {
           <h1 className="heading-xl text-3xl md:text-5xl text-white mb-4 tracking-tight">
             Pages
           </h1>
-          <p className="text-white/50 text-base md:text-lg leading-relaxed">
+          <p className="text-text-secondary text-base md:text-lg leading-relaxed">
             Every server guide and reference page in one place. Pick a topic to
             open it.
           </p>
@@ -37,10 +37,10 @@ export default function PagesIndex() {
                 className="group flex items-start gap-3 py-4 px-2 -mx-2 transition-colors duration-150 hover:bg-white/[0.03]"
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block text-base md:text-lg text-white/85 group-hover:text-white transition-colors duration-150">
+                  <span className="block text-base md:text-lg text-text-secondary group-hover:text-white transition-colors duration-150">
                     {title}
                   </span>
-                  <span className="block mt-0.5 text-sm text-white/35 leading-relaxed">
+                  <span className="block mt-0.5 text-sm text-text-muted leading-relaxed">
                     {description}
                   </span>
                 </span>

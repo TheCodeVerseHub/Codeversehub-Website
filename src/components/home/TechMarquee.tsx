@@ -50,7 +50,7 @@ function MarqueeTrack({
         className="w-2 h-2 rounded-full shrink-0 transition-shadow duration-300 group-hover:shadow-[0_0_8px_currentColor]"
         style={{ backgroundColor: tech.color, color: tech.color }}
       />
-      <span className="text-[#666666] text-[0.75rem] font-medium whitespace-nowrap group-hover:text-white transition-colors duration-200">
+      <span className="text-text-muted text-[0.75rem] font-medium whitespace-nowrap group-hover:text-white transition-colors duration-200">
         {tech.name}
       </span>
     </div>
@@ -89,7 +89,7 @@ export default function TechMarquee() {
         <h2 className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 text-white">
           Pick your <span className="text-[#3b82f6]">stack</span>
         </h2>
-        <p className="text-[#a1a1aa] text-base md:text-lg leading-relaxed">
+        <p className="text-text-secondary text-base md:text-lg leading-relaxed">
           Python, Rust, Go, TypeScript. Whatever you build in, you will find
           your people.
         </p>

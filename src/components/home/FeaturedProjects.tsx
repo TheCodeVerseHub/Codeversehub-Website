@@ -144,7 +144,7 @@ const difficultyColor: Record<Difficulty, string> = {
   Beginner: "text-green-400/90 border-green-400/20 bg-green-400/[0.06]",
   Intermediate: "text-amber-400/90 border-amber-400/20 bg-amber-400/[0.06]",
   Advanced: "text-red-400/90 border-red-400/20 bg-red-400/[0.06]",
-  "All levels": "text-[#afafaf] border-white/10 bg-white/[0.04]",
+  "All levels": "text-text-secondary border-white/10 bg-white/[0.04]",
 };
 
 function RepoCard({ repo }: { repo: Repo }) {
@@ -167,14 +167,14 @@ function RepoCard({ repo }: { repo: Repo }) {
             className="w-2.5 h-2.5 rounded-full shrink-0 mt-0.5"
             style={{ backgroundColor: langColor(repo.language) }}
           />
-          <h3 className="font-mono text-[0.8125rem] text-white font-semibold truncate group-hover/title:text-[#afafaf] transition-colors duration-150">
+          <h3 className="font-mono text-[0.8125rem] text-white font-semibold truncate group-hover/title:text-text-secondary transition-colors duration-150">
             ~/{repo.name}
           </h3>
         </a>
         <span
           className={`shrink-0 inline-flex items-center gap-1.5 text-[0.625rem] font-mono px-2 py-0.5 border ${
             isArchived
-              ? "text-white/30 border-white/10"
+              ? "text-text-muted border-white/10"
               : "text-green-400/90 border-green-400/20 bg-green-400/[0.06]"
           }`}
         >
@@ -183,12 +183,12 @@ function RepoCard({ repo }: { repo: Repo }) {
         </span>
       </div>
 
-      <p className="text-[0.8125rem] text-[#666666] leading-relaxed line-clamp-2 mb-4 flex-1">
+      <p className="text-[0.8125rem] text-text-muted leading-relaxed line-clamp-2 mb-4 flex-1">
         {repo.description || "No description available"}
       </p>
 
       {/* Meta row */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.75rem] text-[#666666] pb-3 border-b border-[#1a1a1a]">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.75rem] text-text-muted pb-3 border-b border-[#1a1a1a]">
         {repo.language && (
           <span className="flex items-center gap-1.5">
             <span
@@ -231,12 +231,12 @@ function RepoCard({ repo }: { repo: Repo }) {
                 />
               ))}
             </div>
-            <span className="text-xs text-white/30">
+            <span className="text-xs text-text-muted">
               {maintainers.map((c) => c.login).join(", ")}
             </span>
           </>
         ) : (
-          <span className="text-xs text-white/25">Maintainers loading…</span>
+          <span className="text-xs text-text-muted">Maintainers loading…</span>
         )}
       </div>
 
@@ -246,7 +246,7 @@ function RepoCard({ repo }: { repo: Repo }) {
           href={repo.html_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-[0.75rem] font-medium text-white hover:text-[#afafaf] transition-colors duration-150"
+          className="inline-flex items-center gap-1.5 text-[0.75rem] font-medium text-white hover:text-text-secondary transition-colors duration-150"
         >
           <Github className="w-3.5 h-3.5" />
           GitHub
@@ -255,7 +255,7 @@ function RepoCard({ repo }: { repo: Repo }) {
           href={LINKS.DISCORD}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-[0.75rem] text-[#666666] hover:text-[#3b82f6] transition-colors duration-150"
+          className="inline-flex items-center gap-1.5 text-[0.75rem] text-text-muted hover:text-[#3b82f6] transition-colors duration-150"
         >
           <MessageCircle className="w-3.5 h-3.5" />
           Discuss on Discord
@@ -263,7 +263,7 @@ function RepoCard({ repo }: { repo: Repo }) {
         {study && (
           <Link
             href={`/case-studies/${study.slug}`}
-            className="inline-flex items-center gap-1.5 text-[0.75rem] text-[#666666] hover:text-white transition-colors duration-150"
+            className="inline-flex items-center gap-1.5 text-[0.75rem] text-text-muted hover:text-white transition-colors duration-150"
           >
             <FileText className="w-3.5 h-3.5" />
             Case Study
@@ -314,7 +314,7 @@ export default function FeaturedProjects() {
               yoyo={true}
             />
           </h2>
-          <p className="text-base md:text-lg text-[#666666] leading-relaxed">
+          <p className="text-base md:text-lg text-text-muted leading-relaxed">
             Our projects span across multiple domains of software development.
             Each repository is open for contribution, with active maintainers
             ready to review your code and guide your first pull request.
@@ -332,7 +332,7 @@ export default function FeaturedProjects() {
                 <h3 className="font-heading text-sm font-semibold text-white mb-2">
                   {cat.title}
                 </h3>
-                <p className="text-[0.75rem] text-[#666666] leading-relaxed">
+                <p className="text-[0.75rem] text-text-muted leading-relaxed">
                   {cat.description}
                 </p>
               </div>

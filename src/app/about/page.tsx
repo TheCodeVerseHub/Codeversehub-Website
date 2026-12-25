@@ -81,7 +81,7 @@ export default async function AboutPage() {
       <main className="flex-1 max-w-5xl mx-auto px-4 md:px-6 pt-28 md:pt-32 pb-16 w-full">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-white/40 hover:text-white transition-colors duration-150 text-sm mb-10"
+          className="inline-flex items-center gap-2 text-text-secondary hover:text-white transition-colors duration-150 text-sm mb-10"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Home
         </Link>
@@ -92,7 +92,7 @@ export default async function AboutPage() {
             We build open-source software.{" "}
             <span className="text-[#3b82f6]">Together.</span>
           </h1>
-          <p className="text-white/50 text-base md:text-lg leading-relaxed">
+          <p className="text-text-secondary text-base md:text-lg leading-relaxed">
             The CodeVerse Hub is an open-source developer community, not just a
             programming chat room. We&apos;re people who believe the best way to
             learn is to build real software, review real code, and ship real
@@ -105,7 +105,7 @@ export default async function AboutPage() {
           <h2 className="font-heading text-2xl font-bold text-white mb-6">
             Why TCVH exists
           </h2>
-          <div className="space-y-5 text-white/50 leading-relaxed">
+          <div className="space-y-5 text-text-secondary leading-relaxed">
             <p>
               Most programming communities stop at answering questions. Someone
               asks, someone answers, everyone moves on, and nobody actually
@@ -143,7 +143,7 @@ export default async function AboutPage() {
                     <Icon className="w-5 h-5 text-[#3b82f6]" />
                   </div>
                   <h3 className="text-white font-semibold mb-1.5">{p.title}</h3>
-                  <p className="text-white/40 text-sm leading-relaxed">
+                  <p className="text-text-secondary text-sm leading-relaxed">
                     {p.description}
                   </p>
                 </div>
@@ -157,7 +157,7 @@ export default async function AboutPage() {
           <h2 className="font-heading text-2xl font-bold text-white mb-4">
             The path from member to maintainer
           </h2>
-          <p className="text-white/40 text-sm md:text-base leading-relaxed mb-8 max-w-2xl">
+          <p className="text-text-secondary text-sm md:text-base leading-relaxed mb-8 max-w-2xl">
             Everyone starts the same way: you join, you ask questions, and
             somewhere along the way you open your first pull request. From
             there, the journey is yours to make.
@@ -165,7 +165,7 @@ export default async function AboutPage() {
           <div className="flex flex-wrap items-center gap-2">
             {journey.map((step, i) => (
               <div key={step} className="flex items-center gap-2">
-                <span className="cvh-card px-3.5 py-2 text-[0.8125rem] text-white/70">
+                <span className="cvh-card px-3.5 py-2 text-[0.8125rem] text-text-secondary">
                   {step}
                 </span>
                 {i < journey.length - 1 && (
@@ -174,7 +174,7 @@ export default async function AboutPage() {
               </div>
             ))}
           </div>
-          <p className="text-white/40 text-sm leading-relaxed mt-8 max-w-2xl">
+          <p className="text-text-secondary text-sm leading-relaxed mt-8 max-w-2xl">
             The community nominates and votes on maintainers. Candidates build
             experience by submitting pull requests, reviewing code, and helping
             other contributors.
@@ -197,13 +197,13 @@ export default async function AboutPage() {
                 <p className="text-2xl md:text-3xl font-bold text-white">
                   {s.value}
                 </p>
-                <p className="text-xs text-white/40 mt-1.5 font-mono">
+                <p className="text-xs text-text-secondary mt-1.5 font-mono">
                   {s.label}
                 </p>
               </div>
             ))}
           </div>
-          <p className="text-white/30 text-[0.6875rem] font-mono mt-3">
+          <p className="text-text-muted text-[0.6875rem] font-mono mt-3">
             {stats
               ? "Repository, star and fork counts stream live from GitHub."
               : "Estimates shown while live GitHub data loads."}
@@ -218,7 +218,7 @@ export default async function AboutPage() {
           <h2 className="text-xl font-bold text-white mb-3">
             The long-term vision
           </h2>
-          <p className="text-white/50 leading-relaxed">
+          <p className="text-text-secondary leading-relaxed">
             We want open-source contribution to become the default path for
             developer growth, a world where your first PR is a rite of passage,
             and where maintainers are made, not born. We&apos;ll get there one

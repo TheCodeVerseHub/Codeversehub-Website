@@ -78,7 +78,7 @@ export default function CommunityPillars() {
             <br />
             <span className="text-[#3b82f6]">for developers</span>
           </h2>
-          <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+          <p className="text-text-muted text-base md:text-lg leading-relaxed">
             The CodeVerse Hub is an open-source developer community where people
             of all skill levels collaborate on real-world projects, contribute
             to GitHub repositories, and grow together through hands-on
@@ -95,7 +95,7 @@ export default function CommunityPillars() {
                 key={feature.number}
                 className="card p-6 group relative flex flex-col"
               >
-                <span className="font-mono text-[0.625rem] text-[#666666] tracking-wider mb-3 block">
+                <span className="font-mono text-[0.625rem] text-text-muted tracking-wider mb-3 block">
                   {feature.number}
                 </span>
 
@@ -106,7 +106,7 @@ export default function CommunityPillars() {
                 <h3 className="font-heading text-sm font-semibold text-white mb-2 group-hover:text-[#fefefe] transition-colors duration-200">
                   {feature.title}
                 </h3>
-                <p className="text-[0.75rem] text-[#666666] leading-relaxed">
+                <p className="text-[0.75rem] text-text-muted leading-relaxed">
                   {feature.description}
                 </p>
 

@@ -161,7 +161,7 @@ export default async function ContentPage({ params }: PageProps) {
 
                     <nav
                         aria-label="Breadcrumb"
-                        className="hidden sm:flex items-center gap-2 text-xs md:text-sm text-white/40"
+                        className="hidden sm:flex items-center gap-2 text-xs md:text-sm text-text-secondary"
                     >
                         <Link
                             href="/pages"
@@ -169,8 +169,8 @@ export default async function ContentPage({ params }: PageProps) {
                         >
                             Pages
                         </Link>
-                        <span className="text-white/30">/</span>
-                        <span className="text-white/70 truncate">
+                        <span className="text-text-muted">/</span>
+                        <span className="text-text-secondary truncate">
                             {page.title}
                         </span>
                     </nav>
@@ -194,12 +194,12 @@ export default async function ContentPage({ params }: PageProps) {
                                         {page.title}
                                     </h1>
                                     {page.description && (
-                                        <p className="text-white/50 text-lg mt-3 leading-relaxed">
+                                        <p className="text-text-secondary text-lg mt-3 leading-relaxed">
                                             {page.description}
                                         </p>
                                     )}
                                     {page.lastUpdated && (
-                                        <div className="flex items-center gap-2 mt-4 text-white/30 text-sm">
+                                        <div className="flex items-center gap-2 mt-4 text-text-muted text-sm">
                                             <Calendar className="w-3.5 h-3.5" />
                                             <span>Last updated {page.lastUpdated}</span>
                                         </div>

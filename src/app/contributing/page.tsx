@@ -99,7 +99,7 @@ export default function ContributingPage() {
           <h1 className="heading-xl text-3xl md:text-5xl text-white mb-4 tracking-tight">
             Contribution Guide
           </h1>
-          <p className="text-white/50 text-base md:text-lg leading-relaxed">
+          <p className="text-text-secondary text-base md:text-lg leading-relaxed">
             We welcome contributions from developers of all experience levels.
             Here is how you can get started contributing to The CodeVerse Hub
             open-source projects.
@@ -125,7 +125,7 @@ export default function ContributingPage() {
                   <h3 className="text-white font-semibold mb-1.5">
                     {step.title}
                   </h3>
-                  <p className="text-white/40 text-sm leading-relaxed">
+                  <p className="text-text-secondary text-sm leading-relaxed">
                     {step.description}
                   </p>
                 </div>
@@ -143,7 +143,7 @@ export default function ContributingPage() {
             {tips.map((tip) => (
               <div key={tip.title} className="cvh-card p-6">
                 <h3 className="text-white font-semibold mb-1.5">{tip.title}</h3>
-                <p className="text-white/40 text-sm leading-relaxed">
+                <p className="text-text-secondary text-sm leading-relaxed">
                   {tip.description}
                 </p>
               </div>
@@ -156,7 +156,7 @@ export default function ContributingPage() {
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 tracking-tight">
             Ready to Contribute?
           </h2>
-          <p className="text-white/50 max-w-xl mx-auto mb-6">
+          <p className="text-text-secondary max-w-xl mx-auto mb-6">
             Browse our open issues, find something that interests you, and
             submit your first pull request.
           </p>

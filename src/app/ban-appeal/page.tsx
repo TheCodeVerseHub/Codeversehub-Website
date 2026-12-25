@@ -144,7 +144,7 @@ export default function BanAppealPage() {
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
             Ban <span className="text-[#3b82f6]">Appeal</span>
           </h1>
-          <p className="mt-4 text-white/50 max-w-2xl mx-auto">
+          <p className="mt-4 text-text-secondary max-w-2xl mx-auto">
             Fill out the form below. After you submit, it will be sent to our
             moderation team for review.
           </p>
@@ -163,7 +163,7 @@ export default function BanAppealPage() {
                     {state.appealId}
                   </p>
                 ) : null}
-                <p className="text-white/50">
+                <p className="text-text-secondary">
                   Thanks. Your appeal was sent to the team.
                 </p>
                 <button
@@ -188,7 +188,7 @@ export default function BanAppealPage() {
                 <div>
                   <label
                     htmlFor="discordUsername"
-                    className="block text-white/60 text-sm mb-1.5 font-medium"
+                    className="block text-text-secondary text-sm mb-1.5 font-medium"
                   >
                     Discord username
                   </label>
@@ -205,7 +205,7 @@ export default function BanAppealPage() {
                 <div>
                   <label
                     htmlFor="discordUserId"
-                    className="block text-white/60 text-sm mb-1.5 font-medium"
+                    className="block text-text-secondary text-sm mb-1.5 font-medium"
                   >
                     Discord user ID
                   </label>
@@ -218,14 +218,14 @@ export default function BanAppealPage() {
                     placeholder="e.g. 123456789012345678"
                     className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white text-sm placeholder-white/25 focus:border-[#fefefe]/50 focus:ring-1 focus:ring-[#fefefe]/30 outline-none transition-colors duration-150"
                   />
-                  <p className="text-xs text-white/30 mt-1">
+                  <p className="text-xs text-text-muted mt-1">
                     Used to identify you. Must be your Discord
                     user ID (not your username).
                   </p>
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-white/60 text-sm mb-1.5 font-medium">
+                  <label htmlFor="email" className="block text-text-secondary text-sm mb-1.5 font-medium">
                     Email (optional)
                   </label>
                   <input
@@ -235,7 +235,7 @@ export default function BanAppealPage() {
                     placeholder="you@example.com"
                     className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/[0.08] text-white text-sm placeholder-white/25 focus:border-[#fefefe]/50 focus:ring-1 focus:ring-[#fefefe]/30 outline-none transition-colors duration-150"
                   />
-                  <p className="text-xs text-white/30 mt-1">
+                  <p className="text-xs text-text-muted mt-1">
                     May be used to share appeal status updates.
                   </p>
                 </div>
@@ -243,7 +243,7 @@ export default function BanAppealPage() {
                 <div>
                   <label
                     htmlFor="banReason"
-                    className="block text-white/60 text-sm mb-1.5 font-medium"
+                    className="block text-text-secondary text-sm mb-1.5 font-medium"
                   >
                     Why do you think you were banned? (optional)
                   </label>
@@ -259,7 +259,7 @@ export default function BanAppealPage() {
                 <div>
                   <label
                     htmlFor="appeal"
-                    className="block text-white/60 text-sm mb-1.5 font-medium"
+                    className="block text-text-secondary text-sm mb-1.5 font-medium"
                   >
                     Your appeal
                   </label>
@@ -277,7 +277,7 @@ export default function BanAppealPage() {
                 <div>
                   <label
                     htmlFor="evidenceLink"
-                    className="block text-white/60 text-sm mb-1.5 font-medium"
+                    className="block text-text-secondary text-sm mb-1.5 font-medium"
                   >
                     Evidence link (optional)
                   </label>
@@ -313,7 +313,7 @@ export default function BanAppealPage() {
                   {state.status === "submitting" ? "Submitting..." : "Submit appeal"}
                 </button>
 
-                <p className="text-xs text-white/30 leading-relaxed">
+                <p className="text-xs text-text-muted leading-relaxed">
                   This form is sent to the moderation team via Discord.
                   Don&apos;t include passwords or sensitive info.
                 </p>

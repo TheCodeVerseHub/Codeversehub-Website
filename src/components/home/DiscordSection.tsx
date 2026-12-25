@@ -109,7 +109,7 @@ export default function DiscordSection() {
             <br />
             <span className="text-[#3b82f6]">the Discord</span>
           </h2>
-          <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+          <p className="text-text-muted text-base md:text-lg leading-relaxed">
             Use the language channels for debugging help, share a repository for
             code review, or join a voice channel to pair program.
           </p>
@@ -130,7 +130,7 @@ export default function DiscordSection() {
                 <h3 className="font-heading text-sm font-semibold text-white mb-2">
                   {area.title}
                 </h3>
-                <p className="text-[0.8125rem] text-[#666666] leading-relaxed flex-1">
+                <p className="text-[0.8125rem] text-text-muted leading-relaxed flex-1">
                   {area.description}
                 </p>
                 <p className="mt-4 pt-3 border-t border-[#1a1a1a] text-[0.6875rem] font-mono text-[#3b82f6]/70 leading-relaxed">
@@ -143,20 +143,20 @@ export default function DiscordSection() {
 
         {/* Audience strip (absorbed from the old "Who Is This For" section) */}
         <div className="max-w-5xl mx-auto mt-10">
-          <p className="text-center text-[0.6875rem] font-mono text-white/30 tracking-widest uppercase mb-5">
+          <p className="text-center text-[0.6875rem] font-mono text-text-muted tracking-widest uppercase mb-5">
             Who it&apos;s for
           </p>
           <div className="flex flex-wrap justify-center gap-2">
             {audiences.map((audience) => (
               <span
                 key={audience}
-                className="text-[0.75rem] text-[#afafaf] border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] px-3 py-1.5 hover:border-[#2a2a2a] hover:text-white transition-colors duration-150 cursor-default"
+                className="text-[0.75rem] text-text-secondary border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] px-3 py-1.5 hover:border-[#2a2a2a] hover:text-white transition-colors duration-150 cursor-default"
               >
                 {audience}
               </span>
             ))}
           </div>
-          <p className="text-center text-[0.8125rem] text-[#666666] mt-5">
+          <p className="text-center text-[0.8125rem] text-text-muted mt-5">
             No application process, no minimum skill requirement. If you write
             code or want to learn, there is a place for you here.
           </p>

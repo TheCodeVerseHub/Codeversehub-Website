@@ -36,7 +36,7 @@ export default function ShowcasePage() {
           <div className="section-container">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-white/40 hover:text-white mb-8 transition-colors duration-150 text-sm"
+              className="inline-flex items-center gap-2 text-text-secondary hover:text-white mb-8 transition-colors duration-150 text-sm"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Home
@@ -54,7 +54,7 @@ export default function ShowcasePage() {
                   yoyo={true}
                 />
               </h1>
-              <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+              <p className="text-text-muted text-base md:text-lg leading-relaxed">
                 Real projects from people in the community. Screenshots, source
                 and demo links, all in one wall.
               </p>
@@ -79,20 +79,20 @@ export default function ShowcasePage() {
                     <h2 className="font-heading text-sm font-semibold text-white mb-1.5">
                       {item.title}
                     </h2>
-                    <p className="text-[0.8125rem] text-[#666666] leading-relaxed mb-4 flex-1">
+                    <p className="text-[0.8125rem] text-text-muted leading-relaxed mb-4 flex-1">
                       {item.description}
                     </p>
                     <div className="flex flex-wrap gap-1.5 mb-4">
                       {item.tech.map((tech) => (
                         <span
                           key={tech}
-                          className="text-[0.625rem] font-mono text-white/40 border border-[#1a1a1a] px-2 py-0.5"
+                          className="text-[0.625rem] font-mono text-text-secondary border border-[#1a1a1a] px-2 py-0.5"
                         >
                           {tech}
                         </span>
                       ))}
                     </div>
-                    <p className="text-[0.75rem] text-[#afafaf] mb-4">
+                    <p className="text-[0.75rem] text-text-secondary mb-4">
                       by <span className="text-white">{item.author}</span>
                     </p>
                     <div className="flex items-center gap-3 border-t border-[#1a1a1a] pt-3">
@@ -101,7 +101,7 @@ export default function ShowcasePage() {
                           href={item.github}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-[0.75rem] text-white/50 hover:text-white transition-colors duration-150"
+                          className="inline-flex items-center gap-1.5 text-[0.75rem] text-text-secondary hover:text-white transition-colors duration-150"
                         >
                           <Github className="w-3.5 h-3.5" /> Source
                         </a>
@@ -111,7 +111,7 @@ export default function ShowcasePage() {
                           href={item.demo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-[0.75rem] text-white/50 hover:text-white transition-colors duration-150"
+                          className="inline-flex items-center gap-1.5 text-[0.75rem] text-text-secondary hover:text-white transition-colors duration-150"
                         >
                           <Rocket className="w-3.5 h-3.5" /> Demo
                         </a>
@@ -123,7 +123,7 @@ export default function ShowcasePage() {
             ) : (
               <div className="max-w-2xl mx-auto border border-dashed border-[#1a1a1a] p-10 md:p-14 text-center">
                 <ImageIcon className="w-6 h-6 text-white/20 mx-auto mb-5" />
-                <p className="text-white/50 text-base md:text-lg leading-relaxed">
+                <p className="text-text-secondary text-base md:text-lg leading-relaxed">
                   The wall is empty for now. Built something with the community?
                   Send it in and it can be the first one here.
                 </p>
@@ -148,7 +148,7 @@ export default function ShowcasePage() {
               </div>
             )}
 
-            <p className="text-center text-[0.8125rem] text-[#666666] mt-10 max-w-xl mx-auto">
+            <p className="text-center text-[0.8125rem] text-text-muted mt-10 max-w-xl mx-auto">
               To get featured, send a project name, one or two lines about it, a
               screenshot link and any repo or demo links.
             </p>

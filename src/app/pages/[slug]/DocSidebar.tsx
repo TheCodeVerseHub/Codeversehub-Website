@@ -72,13 +72,13 @@ export default function DocSidebar({ toc, pages }: DocSidebarProps) {
                 <div className="doc-sidebar-inner">
                     <div className="flex items-center gap-2 mb-4 pb-3 border-b border-white/[0.06]">
                         <List className="w-4 h-4 text-[#fefefe]" />
-                        <span className="text-xs font-semibold text-white/50 uppercase tracking-wider">
+                        <span className="text-xs font-semibold text-text-secondary uppercase tracking-wider">
                             Docs navigation
                         </span>
                     </div>
                     <nav className="space-y-6 text-sm">
                         <div>
-                            <p className="text-[11px] font-semibold text-white/30 uppercase tracking-widest mb-2">
+                            <p className="text-[11px] font-semibold text-text-muted uppercase tracking-widest mb-2">
                                 All pages
                             </p>
                             <ul className="space-y-1">
@@ -86,7 +86,7 @@ export default function DocSidebar({ toc, pages }: DocSidebarProps) {
                                     <li key={page.href}>
                                         <Link
                                             href={page.href}
-                                            className="block w-full text-left text-white/60 hover:text-white hover:bg-white/[0.03] rounded-md px-2 py-1.5 transition-colors duration-150"
+                                            className="block w-full text-left text-text-secondary hover:text-white hover:bg-white/[0.03] rounded-md px-2 py-1.5 transition-colors duration-150"
                                             onClick={() => setIsOpen(false)}
                                         >
                                             {page.label}
@@ -98,7 +98,7 @@ export default function DocSidebar({ toc, pages }: DocSidebarProps) {
 
                         {toc.length > 0 && (
                             <div>
-                                <p className="text-[11px] font-semibold text-white/30 uppercase tracking-widest mb-2">
+                                <p className="text-[11px] font-semibold text-text-muted uppercase tracking-widest mb-2">
                                     On this page
                                 </p>
                                 <ul className="space-y-1">

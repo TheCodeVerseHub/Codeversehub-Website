@@ -48,7 +48,7 @@ export default function PartnershipPage() {
                   yoyo={true}
                 />
               </h1>
-              <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+              <p className="text-text-muted text-base md:text-lg leading-relaxed">
                 Work with The CodeVerse Hub to reach developers, co-build open
                 source, or support community events. Send us a short message
                 about your organization and how you want to partner with us.
@@ -71,7 +71,7 @@ export default function PartnershipPage() {
                   Ask on Discord
                 </a>
               </div>
-              <p className="mt-4 text-[0.8125rem] text-[#666666] font-mono">
+              <p className="mt-4 text-[0.8125rem] text-text-muted font-mono">
                 contact@thecodeversehub.tech
               </p>
             </div>
@@ -93,7 +93,7 @@ export default function PartnershipPage() {
                   yoyo={true}
                 />
               </h2>
-              <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+              <p className="text-text-muted text-base md:text-lg leading-relaxed">
                 Organizations and projects that build alongside our community.
               </p>
             </div>
@@ -123,7 +123,7 @@ export default function PartnershipPage() {
                           <ExternalLink className="w-3 h-3 text-[#666666]" />
                         )}
                       </h3>
-                      <p className="text-[0.8125rem] text-[#666666] leading-relaxed flex-1">
+                      <p className="text-[0.8125rem] text-text-muted leading-relaxed flex-1">
                         {partner.description}
                       </p>
                     </>
@@ -149,7 +149,7 @@ export default function PartnershipPage() {
             ) : (
               <div className="max-w-2xl mx-auto border border-dashed border-[#1a1a1a] p-10 md:p-14 text-center">
                 <Handshake className="w-6 h-6 text-white/20 mx-auto mb-5" />
-                <p className="text-white/50 text-base md:text-lg leading-relaxed">
+                <p className="text-text-secondary text-base md:text-lg leading-relaxed">
                   Partners are coming soon. Be the first organization to build
                   with The CodeVerse Hub.
                 </p>

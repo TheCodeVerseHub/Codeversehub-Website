@@ -33,7 +33,7 @@ export default function TestimonialForm() {
         <h3 className="font-heading text-base font-semibold text-white mb-1.5">
           Thanks for sharing your review
         </h3>
-        <p className="text-[#666666] text-sm">
+        <p className="text-text-muted text-sm">
           A maintainer will review it before it appears on the site.
         </p>
       </div>
@@ -54,7 +54,7 @@ export default function TestimonialForm() {
         <div>
           <label
             htmlFor="testimonial-name"
-            className="block text-[#afafaf] text-xs font-medium mb-1.5"
+            className="block text-text-secondary text-xs font-medium mb-1.5"
           >
             Discord username <span className="text-red-400">*</span>
           </label>
@@ -76,7 +76,7 @@ export default function TestimonialForm() {
         <div>
           <label
             htmlFor="testimonial-platform"
-            className="block text-[#afafaf] text-xs font-medium mb-1.5"
+            className="block text-text-secondary text-xs font-medium mb-1.5"
           >
             Where did you share it?
           </label>
@@ -96,7 +96,7 @@ export default function TestimonialForm() {
       <div>
         <label
           htmlFor="testimonial-review"
-          className="block text-[#afafaf] text-xs font-medium mb-1.5"
+          className="block text-text-secondary text-xs font-medium mb-1.5"
         >
           Your review <span className="text-red-400">*</span>
         </label>
@@ -132,7 +132,7 @@ export default function TestimonialForm() {
           </>
         )}
       </button>
-      <p className="text-[0.6875rem] text-white/30 leading-relaxed">
+      <p className="text-[0.6875rem] text-text-muted leading-relaxed">
         Reviews are checked by a maintainer before they are published.
       </p>
     </form>

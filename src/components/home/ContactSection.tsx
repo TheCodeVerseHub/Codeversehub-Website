@@ -122,7 +122,7 @@ export default function ContactSection() {
             <h2 className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 mt-5 text-white">
               Get in touch
             </h2>
-            <p className="text-[#666666] text-base md:text-lg leading-relaxed">
+            <p className="text-text-muted text-base md:text-lg leading-relaxed">
               Questions, collaborations, or just want to say hi.
             </p>
           </div>
@@ -153,7 +153,7 @@ export default function ContactSection() {
                     <h3 className="font-heading text-lg font-semibold text-white mb-1">
                       Message sent
                     </h3>
-                    <p className="text-[#666666] text-sm max-w-xs">
+                    <p className="text-text-muted text-sm max-w-xs">
                       Thanks for reaching out. We&apos;ll get back to you soon.
                     </p>
                     <button
@@ -170,7 +170,7 @@ export default function ContactSection() {
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="block text-[#afafaf] text-xs font-medium mb-1.5"
+                        className="block text-text-secondary text-xs font-medium mb-1.5"
                       >
                         Full Name <span className="text-red-400">*</span>
                       </label>
@@ -207,7 +207,7 @@ export default function ContactSection() {
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="block text-[#afafaf] text-xs font-medium mb-1.5"
+                        className="block text-text-secondary text-xs font-medium mb-1.5"
                       >
                         Email Address <span className="text-red-400">*</span>
                       </label>
@@ -244,7 +244,7 @@ export default function ContactSection() {
                     <div>
                       <label
                         htmlFor="contact-subject"
-                        className="block text-[#afafaf] text-xs font-medium mb-1.5"
+                        className="block text-text-secondary text-xs font-medium mb-1.5"
                       >
                         Subject <span className="text-red-400">*</span>
                       </label>
@@ -280,7 +280,7 @@ export default function ContactSection() {
                     <div>
                       <label
                         htmlFor="contact-message"
-                        className="block text-[#afafaf] text-xs font-medium mb-1.5"
+                        className="block text-text-secondary text-xs font-medium mb-1.5"
                       >
                         Message <span className="text-red-400">*</span>
                       </label>

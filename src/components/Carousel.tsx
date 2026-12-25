@@ -101,7 +101,7 @@ export default function Carousel<T>({
         <button type="button" aria-label="Previous" onClick={() => go(-1)}>
           <ChevronLeft className="w-4 h-4" />
         </button>
-        <span className="font-mono text-[0.6875rem] text-white/40 tracking-wider">
+        <span className="font-mono text-[0.6875rem] text-text-secondary tracking-wider">
           {String(index + 1).padStart(2, "0")} / {String(pages).padStart(2, "0")}
         </span>
         <button type="button" aria-label="Next" onClick={() => go(1)}>
