@@ -58,7 +58,7 @@ When you open a PR, maintainers and community members review it inline on GitHub
 
 ### What happens after my PR is merged?
 
-Your code ships to real users, your name appears in the repository's contributor graph, and the merge counts toward your track record in the community. Merged PRs are the currency of becoming a maintainer.
+Your code ships to real users, your name appears in the repository's contributor graph, and the merge counts toward your track record in the community.
 
 ---
 
@@ -66,7 +66,7 @@ Your code ships to real users, your name appears in the repository's contributor
 
 ### How do I become a maintainer?
 
-Consistently submit quality PRs, participate in code reviews, help other contributors, and demonstrate a real understanding of the project. When you are ready, the community nominates and votes on new maintainers. Influence here is earned through the work you ship.
+Consistently submit quality PRs, participate in code reviews, help other contributors, and demonstrate a real understanding of the project. When you are ready, the community nominates and votes on new maintainers.
 
 ### Who owns the projects?
 

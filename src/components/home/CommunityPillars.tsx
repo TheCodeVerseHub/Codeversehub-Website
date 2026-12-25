@@ -17,14 +17,14 @@ const features = [
     number: "01",
     title: "Code Reviews",
     description:
-      "Submit your code and get honest, actionable feedback from developers who actually know the stack. No rubber stamps. No ego.",
+      "Share a code snippet or pull request for feedback from developers familiar with the stack.",
     icon: Code2,
   },
   {
     number: "02",
     title: "Open Source",
     description:
-      "We maintain Discord bots, developer tools, and a Linux distribution. Real projects you can contribute to and put on your resume.",
+      "We maintain Discord bots, developer tools, and a Linux distribution. Browse their GitHub issues to find something to work on.",
     icon: GitPullRequest,
   },
   {
@@ -45,7 +45,7 @@ const features = [
     number: "05",
     title: "Curated Resources",
     description:
-      "Hand-picked documentation, tutorials, and roadmaps that helped someone get better at their stack. No blog spam, no fluff.",
+      "Browse documentation, tutorials, and learning roadmaps recommended by members.",
     icon: BookOpen,
   },
   {

@@ -45,7 +45,7 @@ That's it. No application, no fees, no minimum skill requirement.`,
       },
       {
         q: "How much time do I need to commit each week?",
-        a: `There is no fixed schedule and no minimum. Some members drop in for an hour, others join every event. Progress is measured by the work you ship, not by hours spent online.`,
+        a: `There is no fixed schedule and no minimum. Some members drop in for an hour, others join every event.`,
       },
       {
         q: "Can I join from any timezone?",
@@ -84,7 +84,7 @@ Full details live in the contributing guide.`,
       },
       {
         q: "What happens after my PR is merged?",
-        a: `Your code ships to real users, your name appears in the repository's contributor graph, and the merge counts toward your track record in the community. Merged PRs are the currency of becoming a maintainer.`,
+        a: `Your code ships to real users, your name appears in the repository's contributor graph, and the merge counts toward your track record in the community.`,
       },
       {
         q: "What technologies does the community work with?",
@@ -102,7 +102,7 @@ Full details live in the contributing guide.`,
     questions: [
       {
         q: "How do I become a maintainer?",
-        a: `Consistently submit quality PRs, participate in code reviews, help other contributors, and demonstrate a real understanding of the project. When you are ready, the community nominates and votes on new maintainers. Influence here is earned through the work you ship.`,
+        a: `Consistently submit quality PRs, participate in code reviews, help other contributors, and demonstrate a real understanding of the project. When you are ready, the community nominates and votes on new maintainers.`,
       },
       {
         q: "Who owns the projects?",

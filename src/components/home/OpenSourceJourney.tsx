@@ -65,7 +65,7 @@ const journey = [
     icon: Shield,
     title: "Become a Maintainer",
     description:
-      "Consistent, quality work gets noticed. Active contributors are nominated and voted in by the community to steward projects.",
+      "The community nominates and votes on active contributors to maintain projects.",
   },
 ];
 
@@ -86,7 +86,7 @@ const principles = [
     icon: GitPullRequest,
     title: "Meritocracy",
     description:
-      "Influence is earned through quality contributions. Active contributors become maintainers. Maintainers steward the projects that matter most.",
+      "Maintainer candidates build experience by submitting pull requests, reviewing code, and helping other contributors.",
   },
 ];
 

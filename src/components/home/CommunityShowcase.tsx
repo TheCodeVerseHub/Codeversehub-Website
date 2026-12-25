@@ -32,7 +32,7 @@ export default function CommunityShowcase() {
             />
           </h2>
           <p className="text-[#666666] text-base md:text-lg leading-relaxed">
-            What the community ships. Real projects, real people, real builds.
+            Browse projects shared by CodeVerse Hub members.
           </p>
         </div>
 

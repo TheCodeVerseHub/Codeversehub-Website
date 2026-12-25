@@ -176,9 +176,9 @@ export default async function AboutPage() {
             ))}
           </div>
           <p className="text-white/40 text-sm leading-relaxed mt-8 max-w-2xl">
-            Consistent, quality contributions get noticed. Active contributors
-            get nominated and voted in as maintainers, influence here is earned
-            through the work you ship, not who you know.
+            The community nominates and votes on maintainers. Candidates build
+            experience by submitting pull requests, reviewing code, and helping
+            other contributors.
           </p>
         </section>
 

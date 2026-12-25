@@ -21,56 +21,56 @@ const areas = [
     title: "Learning & Help",
     description:
       "Language help channels where you post the error, the code, and what you tried and get real answers from developers across every time zone, at any hour.",
-    why: "The fastest way past a bug is someone who has hit it before.",
+    why: "Include the error message and what you tried.",
   },
   {
     icon: Code2,
     title: "Programming Channels",
     description:
       "Deep-dive channels on Linux, web development, AI/ML, systems programming, databases, and DevOps. Ask questions, share knowledge, debate architecture.",
-    why: "Talk shop with people who actually build things.",
+    why: "Pick your language roles to see the matching channels.",
   },
   {
     icon: Rocket,
     title: "Project Showcase",
     description:
       "A dedicated space to share what you are building, get feedback, find collaborators, and maybe even a co-maintainer who cares about the same problem.",
-    why: "Your work deserves an audience that understands it.",
+    why: "Share a repo link and say what feedback you need.",
   },
   {
     icon: GitPullRequest,
     title: "Code Reviews",
     description:
       "Submit code and get detailed, actionable feedback from maintainers who know the stack. Line-by-line, constructive, and focused on making you better.",
-    why: "Reviews that teach are the fastest way to level up.",
+    why: "Point reviewers to the files you want them to read.",
   },
   {
     icon: GitFork,
     title: "Open Source",
     description:
       "Good-first-issue labels, contribution guides, and maintainers ready to walk you through your first PR. Every merged pull request is real production code.",
-    why: "Skip tutorial hell and ship something real.",
+    why: "Start with a GitHub issue labeled “good first issue.”",
   },
   {
     icon: Mic,
     title: "Voice Events",
     description:
       "Voice channels for pair programming, discussions, and community events like Code Review Fridays and open-source sprints. Show up, talk, build together.",
-    why: "Some things are easier to solve out loud.",
+    why: "Bring a code snippet or a bug to work through together.",
   },
   {
     icon: Calendar,
     title: "Community Activities",
     description:
       "Regular community activities that go beyond text chat, including coding challenges, live coding sessions, movie nights, and voice hangouts.",
-    why: "Shared events turn the Discord into a real community hub.",
+    why: "Check Discord for event announcements.",
   },
   {
     icon: BookOpen,
     title: "Resources",
     description:
       "Hand-picked documentation, tutorials, and roadmaps that helped members get better at their stack. Curated by the community, no blog spam.",
-    why: "Skip the 50-tab rabbit hole.",
+    why: "Ask for resources for your language or framework.",
   },
 ];
 
@@ -111,9 +111,8 @@ export default function DiscordSection() {
             <span className="text-[#3b82f6]">the Discord</span>
           </h2>
           <p className="text-[#666666] text-base md:text-lg leading-relaxed">
-            It is not a chat room with a code channel bolted on. Every space in
-            the server exists to move you from asking questions to shipping
-            software.
+            Use the language channels for debugging help, share a repository for
+            code review, or join a voice channel to pair program.
           </p>
         </div>
 
