@@ -58,7 +58,7 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
     <Image
       src={src}
       alt={alt}
-      className="w-5 h-5"
+      className="w-5 h-5 object-contain"
       width={20}
       height={20}
       unoptimized
