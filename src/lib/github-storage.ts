@@ -52,6 +52,14 @@ export function getCached<T>(key: string): T | null {
   return entry.data as T;
 }
 
+export function getFreshCached<T>(key: string, maxAgeMs: number): T | null {
+  const cache = readCache();
+  const entry = cache[key];
+  if (!entry) return null;
+  if (Date.now() - entry.cachedAt > maxAgeMs) return null;
+  return entry.data as T;
+}
+
 export function setCache(key: string, data: unknown) {
   const cache = readCache();
   cache[key] = { data, cachedAt: Date.now() };

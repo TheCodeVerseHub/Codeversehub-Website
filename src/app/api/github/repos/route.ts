@@ -1,11 +1,20 @@
 import { NextResponse } from "next/server";
 import { getRepos, getContributors } from "@/lib/github";
-import { getCached, setCache } from "@/lib/github-storage";
+import { getCached, getFreshCached, setCache } from "@/lib/github-storage";
+import { FALLBACK_REPOS } from "@/lib/github-fallback";
 import { logger } from "@/lib/appeal-logger";
 
 export const revalidate = 600;
+const CACHE_TTL_MS = 600_000;
 
 export async function GET() {
+  const fresh = getFreshCached<unknown[]>("repos", CACHE_TTL_MS);
+  if (fresh) {
+    return NextResponse.json(fresh, {
+      headers: { "Cache-Control": "public, max-age=600, s-maxage=600" },
+    });
+  }
+
   try {
     const repos = await getRepos();
     const enriched = await Promise.all(
@@ -21,7 +30,8 @@ export async function GET() {
     return NextResponse.json(enriched, {
       headers: { "Cache-Control": "public, max-age=600, s-maxage=600" },
     });
-  } catch {
+  } catch (err) {
+    logger.error("Failed to fetch repositories from GitHub", { error: String(err) });
     const cached = getCached<unknown[]>("repos");
     if (cached) {
       logger.info("Serving stale repos data from cache");
@@ -29,6 +39,12 @@ export async function GET() {
         headers: { "Cache-Control": "public, max-age=60, s-maxage=60" },
       });
     }
-    return NextResponse.json({ error: "Failed to fetch repositories" }, { status: 500 });
+    logger.warn("Serving bundled fallback repositories");
+    return NextResponse.json(FALLBACK_REPOS, {
+      headers: {
+        "Cache-Control": "public, max-age=60, s-maxage=60",
+        "X-Data-Source": "fallback",
+      },
+    });
   }
 }

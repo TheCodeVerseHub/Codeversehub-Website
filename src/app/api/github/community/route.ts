@@ -6,14 +6,23 @@ import {
   getOpenIssues,
   getLatestRelease,
 } from "@/lib/github";
-import { getCached, setCache } from "@/lib/github-storage";
+import { getCached, getFreshCached, setCache } from "@/lib/github-storage";
+import { buildFallbackCommunitySnapshot } from "@/lib/github-fallback";
 import { logger } from "@/lib/appeal-logger";
 
 export const revalidate = 600;
 
 const RELEASE_REPOS = 4;
+const CACHE_TTL_MS = 600_000;
 
 export async function GET() {
+  const fresh = getFreshCached<Record<string, unknown>>("community", CACHE_TTL_MS);
+  if (fresh) {
+    return NextResponse.json(fresh, {
+      headers: { "Cache-Control": "public, max-age=600, s-maxage=600" },
+    });
+  }
+
   try {
     const repos = await getRepos();
     const active = repos.filter((r) => !r.archived);
@@ -132,7 +141,8 @@ export async function GET() {
     return NextResponse.json(data, {
       headers: { "Cache-Control": "public, max-age=600, s-maxage=600" },
     });
-  } catch {
+  } catch (err) {
+    logger.error("Failed to fetch community data from GitHub", { error: String(err) });
     const cached = getCached<Record<string, unknown>>("community");
     if (cached) {
       logger.info("Serving stale community snapshot from cache");
@@ -140,6 +150,12 @@ export async function GET() {
         headers: { "Cache-Control": "public, max-age=60, s-maxage=60" },
       });
     }
-    return NextResponse.json({ error: "Failed to fetch community data" }, { status: 500 });
+    logger.warn("Serving bundled fallback community snapshot");
+    return NextResponse.json(buildFallbackCommunitySnapshot(), {
+      headers: {
+        "Cache-Control": "public, max-age=60, s-maxage=60",
+        "X-Data-Source": "fallback",
+      },
+    });
   }
 }

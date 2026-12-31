@@ -44,7 +44,18 @@ const headers: Record<string, string> = {
 
 async function githubFetch<T>(path: string): Promise<T> {
   const res = await fetch(`${GITHUB_API}${path}`, { headers, next: { revalidate: 600 } });
-  if (!res.ok) throw new Error(`GitHub API error: ${res.status} ${res.statusText}`);
+  if (!res.ok) {
+    const rateLimited =
+      res.headers.get("x-ratelimit-remaining") === "0" || res.status === 429;
+    if (rateLimited) {
+      const reset = res.headers.get("x-ratelimit-reset");
+      const resetAt = reset ? new Date(Number(reset) * 1000).toISOString() : "unknown";
+      throw new Error(
+        `GitHub API rate limit exceeded${token ? "" : " (set GITHUB_TOKEN to raise the limit)"}; resets at ${resetAt}`,
+      );
+    }
+    throw new Error(`GitHub API error: ${res.status} ${res.statusText}`);
+  }
   return res.json();
 }
 
