@@ -142,7 +142,7 @@ export default function LoadingScreen() {
         <div className="cvh-loader-word-wrap">
           {isFinal ? (
             <span className="cvh-loader-word is-final" lang="en">
-              Welcome.
+              Hello, Developer!
             </span>
           ) : (
             <span
