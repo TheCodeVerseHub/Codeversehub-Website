@@ -1,0 +1,58 @@
+name: Issue triage and project sync
+
+# Project status mapping:
+#   new issue -> Triage
+#   good first issue / help wanted -> Ready
+#   Status : Open -> Open
+#   assigned / Status : In Progress -> In Progress
+#   Status : Needs review / open linked PR -> In review
+#   closed issue / merged linked PR -> Done
+#   Status : Blocked -> keep current project status
+# New issues get inferred type and priority labels when they have none.
+
+on:
+  issues:
+    types: [opened, reopened, labeled, unlabeled, assigned, unassigned, closed]
+  # pull_request_target is used so fork PRs can access the project automation secret.
+  # This workflow checks out the base branch only and never runs PR code.
+  pull_request_target:
+    types: [opened, reopened, ready_for_review, converted_to_draft, closed]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Existing issue number to re-sync to the project"
+        required: true
+        type: number
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: issue-triage-${{ github.event.issue.number || github.event.pull_request.number || inputs.issue_number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out automation scripts from the default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+
+      - name: Triage issue and sync project status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Add a PROJECT_TOKEN secret with access to the Projects v2 board:
+          # classic PAT: repo + project scopes
+          # fine-grained PAT: Issues read/write + Projects read/write (org project if applicable)
+          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          # Optional repository variables; auto-discovery is used when unset.
+          PROJECT_OWNER: ${{ vars.PROJECT_OWNER }}
+          PROJECT_NUMBER: ${{ vars.PROJECT_NUMBER }}
+          PROJECT_TITLE: ${{ vars.PROJECT_TITLE }}
+        run: node .github/scripts/issue-triage.mjs
