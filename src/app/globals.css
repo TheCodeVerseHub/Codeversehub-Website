@@ -509,6 +509,7 @@ html[data-theme="light"] .cvh-loader {
 .cvh-loader-meta b {
     color: var(--ldr-text);
     font-weight: 500;
+    text-transform: none;
 }
 
 .cvh-loader-meta i {
