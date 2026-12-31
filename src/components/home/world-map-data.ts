@@ -54,3 +54,26 @@ export const WORLD_MAP_MASK: readonly string[] = [
     "0000000000000000000000000000001100000000000000000000000000000000000000000000000000000000000000000000",
     "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
 ];
+
+export interface MapMarker {
+    /** City name, revealed on marker hover/focus. */
+    name: string;
+    /** Horizontal position on the map, in percent. */
+    x: number;
+    /** Vertical position on the map, in percent. */
+    y: number;
+}
+
+/** Positions of the core team locations. Names are only shown on hover/focus. */
+export const MAP_MARKERS: readonly MapMarker[] = [
+    { name: "Tel Aviv", x: 59.66, y: 36.06 },
+    { name: "Prague", x: 54.01, y: 23.56 },
+    { name: "Mumbai", x: 70.24, y: 45.08 },
+    { name: "Delhi", x: 71.45, y: 38.46 },
+    { name: "Chennai", x: 72.30, y: 49.25 },
+    { name: "Denver", x: 20.84, y: 30.74 },
+    { name: "Bruges", x: 50.90, y: 22.76 },
+    { name: "Istanbul", x: 58.05, y: 29.86 },
+    { name: "Addis Ababa", x: 60.76, y: 52.06 },
+    { name: "Singapore", x: 78.84, y: 57.39 },
+];

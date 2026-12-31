@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getOrgProfile, getRepos } from "@/lib/github";
 import { getCached, getFreshCached, setCache } from "@/lib/github-storage";
+import { FALLBACK_REPOS } from "@/lib/github-fallback";
 import { logger } from "@/lib/appeal-logger";
 
 export const revalidate = 600;
@@ -40,9 +41,31 @@ export async function GET() {
         headers: { "Cache-Control": "public, max-age=60, s-maxage=60" },
       });
     }
+    const totalStars = FALLBACK_REPOS.reduce((sum, r) => sum + r.stargazers_count, 0);
+    const totalForks = FALLBACK_REPOS.reduce((sum, r) => sum + r.forks_count, 0);
+    const languages = FALLBACK_REPOS.reduce<Record<string, number>>((acc, r) => {
+      if (r.language) acc[r.language] = (acc[r.language] || 0) + 1;
+      return acc;
+    }, {});
+    logger.warn("Serving bundled fallback org data");
     return NextResponse.json(
-      { error: "Failed to fetch org data" },
-      { status: 503 },
+      {
+        login: "TheCodeVerseHub",
+        public_repos: FALLBACK_REPOS.length,
+        followers: 0,
+        avatar_url: "/logo.png",
+        description: "An open-source developer community building real software together.",
+        totalStars,
+        totalForks,
+        languages,
+        repoCount: FALLBACK_REPOS.length,
+      },
+      {
+        headers: {
+          "Cache-Control": "public, max-age=60, s-maxage=60",
+          "X-Data-Source": "fallback",
+        },
+      },
     );
   }
 }

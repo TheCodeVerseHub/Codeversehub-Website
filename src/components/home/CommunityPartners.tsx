@@ -6,8 +6,6 @@ import { Handshake } from "lucide-react";
 import { partners } from "@/lib/partners";
 
 export default function CommunityPartners() {
-  if (partners.length === 0) return null;
-
   return (
     <section className="section-spacing" id="partners" aria-labelledby="partners-heading">
       <div className="section-divider mb-0" />
@@ -32,18 +30,41 @@ export default function CommunityPartners() {
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
-          {partners.map((partner) => (
-            <article key={partner.id} className="card p-6 group flex flex-col">
-              <h3 className="font-heading text-sm font-semibold text-white mb-1.5">
-                {partner.name}
-              </h3>
-              <p className="text-[0.8125rem] text-text-muted leading-relaxed flex-1">
-                {partner.description}
-              </p>
-            </article>
-          ))}
-        </div>
+        {partners.length > 0 ? (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
+            {partners.map((partner) => (
+              <article key={partner.id} className="card p-6 group flex flex-col">
+                <h3 className="font-heading text-sm font-semibold text-white mb-1.5">
+                  {partner.name}
+                </h3>
+                <p className="text-[0.8125rem] text-text-muted leading-relaxed flex-1">
+                  {partner.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        ) : (
+          /* Honest placeholder no invented partners. */
+          <div className="grid gap-4 sm:grid-cols-3 max-w-5xl mx-auto">
+            {[0, 1, 2].map((i) => (
+              <div
+                key={i}
+                className="border border-dashed border-[#1a1a1a] p-8 flex flex-col items-center justify-center text-center min-h-[14rem]"
+              >
+                <div className="w-10 h-10 flex items-center justify-center mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.03)]">
+                  <Handshake className="w-5 h-5 text-white/20" />
+                </div>
+                <p className="text-sm text-text-secondary font-medium">
+                  Your logo here
+                </p>
+                <p className="text-[0.75rem] text-text-muted mt-1.5 leading-relaxed">
+                  Partners are coming soon. Want to work with the community?
+                  Reach out on Discord.
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="text-center mt-10">
           <Link

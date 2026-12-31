@@ -37,23 +37,15 @@ function TestimonialCard({ t }: { t: TestimonialEntry }) {
       />
 
       <div className="relative flex items-center gap-4 mb-6">
-        {t.avatarSource ? (
-          <Image
-            src={t.avatarSource}
-            alt={`${t.username} profile picture`}
-            width={52}
-            height={52}
-            unoptimized
-            className="w-[52px] h-[52px] rounded-full border border-[#1a1a1a] bg-[#0a0a0a] shrink-0"
-          />
-        ) : (
-          <span
-            aria-hidden="true"
-            className="w-[52px] h-[52px] rounded-full border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] text-text-secondary font-semibold flex items-center justify-center shrink-0"
-          >
-            {t.username.trim().charAt(0).toUpperCase()}
-          </span>
-        )}
+        <Image
+          src={t.avatarSource}
+          alt={`${t.username} profile picture`}
+          width={52}
+          height={52}
+          unoptimized
+          className="w-[52px] h-[52px] rounded-full border border-[#1a1a1a] bg-[#0a0a0a] shrink-0"
+          title={t.avatarNote}
+        />
         <div className="min-w-0 flex-1">
           <figcaption className="text-[0.9375rem] font-semibold text-white leading-tight truncate">
             {t.username}
@@ -142,7 +134,7 @@ export default function Testimonials() {
             <Quote className="w-6 h-6 text-white/20 mx-auto mb-5" />
             <p className="text-text-secondary text-base md:text-lg leading-relaxed">
               Testimonials are coming soon. Join the community, ship something,
-              and tell us how it went — your words could end up here.
+              and tell us how it went your words could end up here.
             </p>
             <a
               href={LINKS.DISCORD}

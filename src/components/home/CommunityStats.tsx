@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import ShinyText from "@/components/ShinyText";
 import SpotlightCard from "@/components/reactbits/SpotlightCard";
 import CountUp from "@/components/reactbits/CountUp";
+import { COMMUNITY } from "@/lib/constants";
 import {
   fetchCommunitySnapshot,
   type CommunitySnapshot,
@@ -12,95 +13,97 @@ import {
 interface StatCard {
   key: string;
   label: string;
+  /** Value shown before/without live data. */
+  fallback: string;
+  /** Computed from the live snapshot when available. */
+  live?: (s: CommunitySnapshot) => string;
   /** Human note displayed under the value. */
-  note: string;
-  /** Computed from live GitHub/Discord data. */
-  live?: (s: CommunitySnapshot | null, online: number | null) => string;
+  note?: string;
+  liveNote?: string;
 }
 
 const statCards: StatCard[] = [
   {
-    key: "online",
-    label: "Online on Discord",
-    note: "right now on Discord",
-    live: (_s, online) =>
-      online === null ? "—" : online.toLocaleString(),
+    key: "members",
+    label: "Discord Members",
+    fallback: COMMUNITY.MEMBER_COUNT,
+    note: "community members",
+    liveNote: "community members",
   },
   {
     key: "repositories",
     label: "Repositories",
+    fallback: COMMUNITY.REPO_COUNT,
+    live: (s) => s.stats?.repoCount?.toString() ?? COMMUNITY.REPO_COUNT,
     note: "public on GitHub",
-    live: (s) => s?.stats?.repoCount?.toLocaleString() ?? "—",
+    liveNote: "live from GitHub",
   },
   {
     key: "stars",
     label: "GitHub Stars",
+    fallback: COMMUNITY.STAR_COUNT,
+    live: (s) => s.stats?.totalStars?.toLocaleString() ?? COMMUNITY.STAR_COUNT,
     note: "across all repos",
-    live: (s) => s?.stats?.totalStars?.toLocaleString() ?? "—",
+    liveNote: "live from GitHub",
   },
   {
     key: "forks",
     label: "GitHub Forks",
+    fallback: COMMUNITY.FORK_COUNT,
+    live: (s) => s.stats?.totalForks?.toLocaleString() ?? COMMUNITY.FORK_COUNT,
     note: "across all repos",
-    live: (s) => s?.stats?.totalForks?.toLocaleString() ?? "—",
+    liveNote: "live from GitHub",
   },
   {
     key: "contributors",
     label: "Contributors",
+    fallback: COMMUNITY.CONTRIBUTOR_COUNT,
+    live: (s) =>
+      s.stats ? `${s.stats.contributorsCount}+` : COMMUNITY.CONTRIBUTOR_COUNT,
     note: "across the org",
-    live: (s) => s?.stats?.contributorsCount?.toLocaleString() ?? "—",
+    liveNote: "live from GitHub",
   },
   {
     key: "merged-prs",
     label: "Merged PRs",
+    fallback: COMMUNITY.MERGED_PR_COUNT,
+    live: (s) => s.stats?.mergedPrsCount?.toLocaleString() ?? COMMUNITY.MERGED_PR_COUNT,
     note: "merged on GitHub",
-    live: (s) => s?.stats?.mergedPrsCount?.toLocaleString() ?? "—",
+    liveNote: "live from GitHub",
   },
   {
-    key: "open-issues",
-    label: "Open Issues",
-    note: "currently open on GitHub",
-    live: (s) => s?.stats?.issueCount?.toLocaleString() ?? "—",
+    key: "countries",
+    label: "Countries",
+    fallback: COMMUNITY.COUNTRY_COUNT,
+    note: "community estimate",
+    liveNote: "community estimate",
   },
   {
-    key: "languages",
-    label: "Languages",
-    note: "used across repositories",
-    live: (s) =>
-      s?.stats?.languages
-        ? Object.keys(s.stats.languages).length.toLocaleString()
-        : "—",
+    key: "reviews",
+    label: "Code Reviews",
+    fallback: "24/7",
+    note: "peer reviews",
+    liveNote: "peer reviews",
   },
 ];
 
 export default function CommunityStats() {
   const [snapshot, setSnapshot] = useState<CommunitySnapshot | null>(null);
-  const [online, setOnline] = useState<number | null>(null);
-  const [loaded, setLoaded] = useState(false);
+  const [live, setLive] = useState(false);
 
   useEffect(() => {
     let mounted = true;
-
-    Promise.all([
-      fetchCommunitySnapshot(),
-      fetch("/api/discord/widget")
-        .then((res) => (res.ok ? res.json() : null))
-        .catch(() => null),
-    ]).then(([community, widget]) => {
+    fetchCommunitySnapshot().then((s) => {
       if (!mounted) return;
-      if (community?.stats) setSnapshot(community);
-      if (widget && typeof widget.online === "number") {
-        setOnline(widget.online);
+      if (s?.stats) {
+        setSnapshot(s);
+        setLive(true);
       }
-      setLoaded(true);
     });
-
     return () => {
       mounted = false;
     };
   }, []);
-
-  const live = Boolean(snapshot?.stats) || online !== null;
 
   return (
     <section className="section-spacing" id="stats" aria-labelledby="stats-heading">
@@ -123,21 +126,25 @@ export default function CommunityStats() {
           <p className="text-text-muted text-base md:text-lg leading-relaxed">
             {live
               ? "Live numbers pulled straight from our GitHub organization and Discord server."
-              : loaded
-                ? "Live stats are temporarily unavailable. Please check back soon."
-                : "Loading live stats from GitHub and Discord…"}
+              : "Community numbers and GitHub stats that load automatically."}
           </p>
-          {live && snapshot?.fetchedAt && (
+          {live && (
             <p className="mt-3 text-[0.7rem] font-mono text-[#34d399] tracking-wider tabular-nums">
               Updated{" "}
-              {new Date(snapshot.fetchedAt).toLocaleTimeString()}
+              {snapshot?.fetchedAt
+                ? new Date(snapshot.fetchedAt).toLocaleTimeString()
+                : "from GitHub"}
             </p>
           )}
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
           {statCards.map((stat) => {
-            const value = live && stat.live ? stat.live(snapshot, online) : "—";
+            const value =
+              live && stat.live && snapshot
+                ? stat.live(snapshot)
+                : stat.fallback;
+            const note = live && stat.liveNote ? stat.liveNote : stat.note;
             return (
               <SpotlightCard
                 key={stat.key}
@@ -146,14 +153,14 @@ export default function CommunityStats() {
                 <CountUp
                   value={value}
                   className={`font-heading text-4xl sm:text-5xl md:text-6xl font-bold tracking-tighter leading-none ${
-                    stat.key === "online" ? "text-[#10b981]" : "text-[#f4f4f5]"
+                    stat.key === "members" ? "text-[#10b981]" : "text-[#f4f4f5]"
                   }`}
                 />
                 <span className="block mt-3 text-[0.6875rem] text-text-muted uppercase tracking-[0.12em] font-medium font-mono">
                   {stat.label}
                 </span>
                 <span className="block mt-1 text-[0.625rem] text-text-muted font-mono">
-                  {stat.note}
+                  {note}
                 </span>
               </SpotlightCard>
             );
