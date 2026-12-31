@@ -138,8 +138,8 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     metrics: [
-      { value: "14", label: "GitHub Stars", sub: "and climbing" },
-      { value: "15", label: "Forks", sub: "community forks" },
+      { value: "—", label: "GitHub Stars", sub: "live from GitHub" },
+      { value: "—", label: "Forks", sub: "live from GitHub" },
       {
         value: "3",
         label: "Ticket Categories",
@@ -335,11 +335,11 @@ export const caseStudies: CaseStudy[] = [
         sub: "fresh data, static speed",
       },
       {
-        value: "8",
+        value: "—",
         label: "GitHub Stars",
-        sub: "the site itself is open source",
+        sub: "live from GitHub",
       },
-      { value: "3", label: "Forks", sub: "community contributors" },
+      { value: "—", label: "Forks", sub: "live from GitHub" },
     ],
     results:
       "The website became the org's front door and its most-contributed repository. Live GitHub data replaced hand-maintained project lists, contributors appear on the team page automatically, and the markdown docs engine let staff update guides without a code review. RSS and structured data turned the site into a distribution channel for the community.",
@@ -517,8 +517,8 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     metrics: [
-      { value: "10", label: "GitHub Stars", sub: "community support" },
-      { value: "13", label: "Forks", sub: "heavily forked by learners" },
+      { value: "—", label: "GitHub Stars", sub: "live from GitHub" },
+      { value: "—", label: "Forks", sub: "live from GitHub" },
       {
         value: "x86_64",
         label: "Architecture",
@@ -706,9 +706,9 @@ export const caseStudies: CaseStudy[] = [
     ],
     metrics: [
       {
-        value: "17",
+        value: "—",
         label: "GitHub Stars",
-        sub: "the org's most-starred repo",
+        sub: "live from GitHub",
       },
       {
         value: "5",
@@ -906,7 +906,7 @@ export const caseStudies: CaseStudy[] = [
         label: "XP at Level 50",
         sub: "XP = 5·L² + 50·L + 100",
       },
-      { value: "7", label: "Forks", sub: "community re-deployments" },
+      { value: "—", label: "Forks", sub: "live from GitHub" },
     ],
     results:
       "Miku proved that a community can ship a leveling bot with production-grade persistence instead of settling for a third-party widget. The XP formula is documented and tunable, the leaderboards drive healthy competition, and the GitHub commands turned the bot into a developer tool as much as a gamification layer.",
@@ -1086,7 +1086,7 @@ export const caseStudies: CaseStudy[] = [
         sub: "compositor · window · config · ipc · launcher",
       },
       { value: "2", label: "Backends", sub: "Winit (nested) · DRM (real)" },
-      { value: "3", label: "GitHub Stars", sub: "experimental but growing" },
+      { value: "—", label: "GitHub Stars", sub: "live from GitHub" },
       { value: "WIP", label: "Status", sub: "experimental, from scratch" },
     ],
     results:

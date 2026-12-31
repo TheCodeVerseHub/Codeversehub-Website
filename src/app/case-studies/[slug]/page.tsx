@@ -20,8 +20,9 @@ import type { ReactNode } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getCaseStudies, getCaseStudy } from "@/lib/case-studies";
+import { getRepo } from "@/lib/github";
 
-export const dynamic = "force-static";
+export const revalidate = 600;
 
 export function generateStaticParams() {
   return getCaseStudies().map((cs) => ({ slug: cs.slug }));
@@ -156,6 +157,23 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const study = getCaseStudy(slug);
 
   if (!study) notFound();
+
+  let liveRepo = null;
+  try {
+    liveRepo = await getRepo(study.repo);
+  } catch {
+    liveRepo = null;
+  }
+  const liveMetrics = study.metrics.map((metric) => {
+    if (!liveRepo) return metric;
+    if (metric.label === "GitHub Stars") {
+      return { ...metric, value: liveRepo.stargazers_count.toLocaleString() };
+    }
+    if (metric.label === "Forks") {
+      return { ...metric, value: liveRepo.forks_count.toLocaleString() };
+    }
+    return metric;
+  });
 
   const all = getCaseStudies();
   const index = all.findIndex((cs) => cs.slug === study.slug);
@@ -363,7 +381,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           icon={<BarChart3 className="w-4 h-4" />}
         >
           <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/[0.04] border border-white/[0.04] mb-6">
-            {study.metrics.map((metric) => (
+            {liveMetrics.map((metric) => (
               <div
                 key={metric.label}
                 className="bg-[#0a0a0a] px-4 py-6 text-center"

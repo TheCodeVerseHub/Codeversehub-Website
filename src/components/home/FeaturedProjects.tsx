@@ -55,60 +55,12 @@ function langColor(lang: string | null): string {
   return languageColors[lang] || "#fefefe";
 }
 
-const FallbackRepos: Repo[] = [
-  {
-    id: 1,
-    name: "CodeVerseLinuxDistro",
-    description: "A Linux distribution maintained by the community.",
-    html_url: "https://github.com/TheCodeVerseHub/CodeVerseLinuxDistro",
-    language: "CSS",
-    stargazers_count: 10,
-    forks_count: 13,
-  },
-  {
-    id: 2,
-    name: "Eigen-Bot",
-    description: "A utility Discord bot built by CVH members.",
-    html_url: "https://github.com/TheCodeVerseHub/Eigen-Bot",
-    language: "Python",
-    stargazers_count: 13,
-    forks_count: 14,
-  },
-  {
-    id: 3,
-    name: "Codeversehub-Website",
-    description: "The official CodeVerse Hub website.",
-    html_url: "https://github.com/TheCodeVerseHub/Codeversehub-Website",
-    language: "TypeScript",
-    stargazers_count: 8,
-    forks_count: 3,
-  },
-  {
-    id: 4,
-    name: "Miku",
-    description: "A Discord bot with leveling, reaction roles, and utilities.",
-    html_url: "https://github.com/TheCodeVerseHub/Miku",
-    language: "Python",
-    stargazers_count: 3,
-    forks_count: 7,
-  },
-  {
-    id: 5,
-    name: "EclipseLinux",
-    description: "A Void-based Linux distribution.",
-    html_url: "https://github.com/TheCodeVerseHub/EclipseLinux",
-    language: "Lua",
-    stargazers_count: 17,
-    forks_count: 1,
-  },
-];
-
 const projectCategories = [
   {
     icon: Bot,
     title: "Discord Bots",
     description:
-      "Production-grade bots handling moderation, leveling, reaction roles, and utilities for thousands of users. Built with Python and modern async patterns.",
+      "Production-grade bots handling moderation, leveling, reaction roles, and utilities for real community servers. Built with Python and modern async patterns.",
   },
   {
     icon: Globe,
@@ -236,7 +188,7 @@ function RepoCard({ repo }: { repo: Repo }) {
             </span>
           </>
         ) : (
-          <span className="text-xs text-text-muted">Maintainers loading…</span>
+          <span className="text-xs text-text-muted">No contributors listed</span>
         )}
       </div>
 
@@ -275,24 +227,31 @@ function RepoCard({ repo }: { repo: Repo }) {
 }
 
 export default function FeaturedProjects() {
-  const [repos, setRepos] = useState<Repo[]>(FallbackRepos);
+  const [repos, setRepos] = useState<Repo[] | null>(null);
 
   useEffect(() => {
+    let active = true;
     fetch("/api/github/repos")
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (data && Array.isArray(data)) {
-          setRepos(
-            data
-              .filter((r: Repo) => !r.name.includes(".") && !r.archived)
-              .sort(
-                (a: Repo, b: Repo) => b.stargazers_count - a.stargazers_count,
-              )
-              .slice(0, 6),
-          );
-        }
+        if (!active) return;
+        setRepos(
+          Array.isArray(data)
+            ? data
+                .filter((r: Repo) => !r.name.includes(".") && !r.archived)
+                .sort(
+                  (a: Repo, b: Repo) => b.stargazers_count - a.stargazers_count,
+                )
+                .slice(0, 6)
+            : [],
+        );
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active) setRepos([]);
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (
@@ -342,12 +301,32 @@ export default function FeaturedProjects() {
 
         {/* Repo cards */}
         <div className="mb-12">
-          <Carousel
-            items={repos.slice(0, 6)}
-            keyOf={(repo) => repo.id}
-            ariaLabel="Featured projects"
-            renderItem={(repo) => <RepoCard repo={repo} />}
-          />
+          {repos === null ? (
+            <p className="text-center text-sm text-text-muted">
+              Loading repositories from GitHub…
+            </p>
+          ) : repos.length > 0 ? (
+            <Carousel
+              items={repos}
+              keyOf={(repo) => repo.id}
+              ariaLabel="Featured projects"
+              renderItem={(repo) => <RepoCard repo={repo} />}
+            />
+          ) : (
+            <p className="text-center text-sm text-text-muted">
+              Repository data is temporarily unavailable. Browse them directly
+              on{" "}
+              <a
+                href={LINKS.GITHUB_ORG}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:text-text-secondary"
+              >
+                GitHub
+              </a>
+              .
+            </p>
+          )}
         </div>
 
         <div className="text-center">

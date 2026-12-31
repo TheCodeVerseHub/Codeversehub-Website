@@ -2,22 +2,6 @@
  * Shared constants for The CodeVerse Hub.
  * Centralized to avoid duplication across the codebase.
  */
-export const COMMUNITY = {
-  /** Community members across Discord and other spaces */
-  MEMBER_COUNT: "2,400+",
-  /** Number of GitHub repositories */
-  REPO_COUNT: "15+",
-  /** Total GitHub stars across all repos */
-  STAR_COUNT: "87+",
-  /** Total GitHub forks across all repos */
-  FORK_COUNT: "50+",
-  /** Unique GitHub contributors */
-  CONTRIBUTOR_COUNT: "34+",
-  /** Merged pull requests across the org */
-  MERGED_PR_COUNT: "124",
-  /** Number of countries with community members */
-  COUNTRY_COUNT: "70+",
-} as const;
 
 /** Formspree contact form endpoint */
 export const FORMSPREE_ENDPOINT = `https://formspree.io/f/${process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID || "mdkvwgln"}`;

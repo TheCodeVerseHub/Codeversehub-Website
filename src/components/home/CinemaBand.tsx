@@ -1,9 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useInView } from "motion/react";
-import { Check, GitBranch, GitMerge, GitPullRequest, MessageSquareCode } from "lucide-react";
+import { GitBranch, GitMerge, GitPullRequest, MessageSquareCode } from "lucide-react";
 import { soundEngine } from "@/lib/sound-engine";
+import type { WorkbenchSample } from "@/lib/github";
+import {
+  fetchCommunitySnapshot,
+  type CommunitySnapshot,
+} from "@/lib/community";
 
 interface CinemaBandProps {
   chapter: string;
@@ -14,24 +19,22 @@ interface CinemaBandProps {
   id?: string;
 }
 
-const HEAT_CELLS = Array.from({ length: 7 * 24 }, (_, i) => {
-  const wave = Math.sin(i * 0.45) + Math.cos(i * 0.23) + Math.sin(i * 0.13) * 0.4;
-  if (wave > 1.25) return 3;
-  if (wave > 0.42) return 2;
-  if (wave > -0.3) return 1;
-  return 0;
-});
-
-const WORKFLOW_COMMITS = [
-  { hash: "a4f2c19", label: "fork", msg: "Fork repo & create feature branch", branch: "origin/main", merged: false },
-  { hash: "7d8e102", label: "commit", msg: "feat: deterministic SquashFS epoch", branch: "feat/repro-iso", merged: false },
-  { hash: "c93e77a", label: "review", msg: "Address maintainer review feedback", branch: "PR #142", merged: false },
-  { hash: "f12b6a0", label: "merged", msg: "Merge pull request #142 into main", branch: "main", merged: true },
-];
+function timeAgo(date: string): string {
+  const seconds = Math.floor((Date.now() - new Date(date).getTime()) / 1000);
+  if (seconds < 60) return "just now";
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  if (days < 30) return `${days}d ago`;
+  const months = Math.floor(days / 30);
+  return `${months}mo ago`;
+}
 
 /**
  * Engineering chapter band (Blueprint #2 Linear Precision Dark).
- * Renders crisp, connected engineering artifacts with subtle scroll choreography.
+ * Renders live GitHub artifacts with subtle scroll choreography.
  */
 export default function CinemaBand({
   chapter,
@@ -44,6 +47,11 @@ export default function CinemaBand({
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { amount: 0.3, once: false });
   const prevInView = useRef(false);
+
+  const [samples, setSamples] = useState<WorkbenchSample[] | null>(null);
+  const [workbenchFailed, setWorkbenchFailed] = useState(false);
+  const [community, setCommunity] = useState<CommunitySnapshot | null>(null);
+  const [communityFailed, setCommunityFailed] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -59,6 +67,45 @@ export default function CinemaBand({
     }
     prevInView.current = inView;
   }, [inView, swellFreq]);
+
+  useEffect(() => {
+    let active = true;
+
+    if (variant === "heatmap") {
+      fetchCommunitySnapshot().then((data) => {
+        if (!active) return;
+        if (data) setCommunity(data);
+        else setCommunityFailed(true);
+      });
+    } else {
+      fetch("/api/github/workbench")
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!active) return;
+          if (Array.isArray(data) && data.length > 0) setSamples(data);
+          else setWorkbenchFailed(true);
+        })
+        .catch(() => {
+          if (active) setWorkbenchFailed(true);
+        });
+    }
+
+    return () => {
+      active = false;
+    };
+  }, [variant]);
+
+  const sample =
+    variant === "review"
+      ? (samples?.[1] ?? samples?.[0] ?? null)
+      : (samples?.[0] ?? null);
+  const additions = sample
+    ? sample.lines.filter((line) => line.type === "add").length
+    : 0;
+  const deletions = sample
+    ? sample.lines.filter((line) => line.type === "del").length
+    : 0;
+  const reviewLines = sample ? sample.lines.slice(0, 8) : [];
 
   return (
     <section
@@ -77,121 +124,170 @@ export default function CinemaBand({
         <div className="cvh-eng-band-visual" aria-hidden="true">
           {variant === "branches" && (
             <div className="cvh-wf-card">
-              <div className="cvh-wf-header">
-                <span className="cvh-wf-branch">
-                  <GitBranch className="w-3.5 h-3.5" />
-                  <span>main</span>
-                  <span className="cvh-wf-arrow">←</span>
-                  <span className="cvh-wf-branch-feat">feat/repro-iso</span>
-                </span>
-                <span className="cvh-wf-status">
-                  <GitMerge className="w-3 h-3" />
-                  <span>PR #142 merged</span>
-                </span>
-              </div>
-
-              <div className="cvh-wf-timeline">
-                {/* Complete base rail — nodes are always anchored, never floating */}
-                <svg
-                  className="cvh-wf-graph"
-                  viewBox="0 0 420 56"
-                  fill="none"
-                  preserveAspectRatio="xMidYMid meet"
-                >
-                  {/* Base main line */}
-                  <path
-                    d="M36 38 H384"
-                    className="cvh-wf-rail-base"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                  {/* Base feature branch loop */}
-                  <path
-                    d="M36 38 C76 38 92 16 144 16 H276 C328 16 344 38 384 38"
-                    className="cvh-wf-rail-base"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                  {/* Scroll-illuminated active emerald merge path */}
-                  <motion.path
-                    d="M36 38 C76 38 92 16 144 16 H276 C328 16 344 38 384 38"
-                    stroke="#10b981"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    style={{ pathLength: highlightProgress }}
-                  />
-                  {/* Always-connected anchored commit nodes */}
-                  <circle cx="36" cy="38" r="5" className="cvh-wf-node" strokeWidth="1.75" />
-                  <circle cx="152" cy="16" r="5" className="cvh-wf-node cvh-wf-node-feat" strokeWidth="1.75" />
-                  <circle cx="268" cy="16" r="5" className="cvh-wf-node cvh-wf-node-feat" strokeWidth="1.75" />
-                  <circle cx="384" cy="38" r="6" className="cvh-wf-node-merged" />
-                </svg>
-
-                <div className="cvh-wf-steps">
-                  {WORKFLOW_COMMITS.map((step) => (
-                    <div key={step.hash} className="cvh-wf-step">
-                      <span className={`cvh-wf-step-tag${step.merged ? " is-merged" : ""}`}>
-                        {step.label}
+              {sample ? (
+                <>
+                  <div className="cvh-wf-header">
+                    <span className="cvh-wf-branch">
+                      <GitBranch className="w-3.5 h-3.5" />
+                      <span>main</span>
+                      <span className="cvh-wf-arrow">←</span>
+                      <span className="cvh-wf-branch-feat">
+                        {sample.branch}
                       </span>
-                      <span className="cvh-wf-step-hash">{step.hash}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="cvh-wf-list">
-                {WORKFLOW_COMMITS.slice(1).map((step) => (
-                  <div key={step.hash} className="cvh-wf-row">
-                    {step.merged ? (
-                      <GitMerge className="w-3.5 h-3.5 cvh-wf-ico-merged shrink-0" />
-                    ) : (
-                      <GitPullRequest className="w-3.5 h-3.5 cvh-wf-ico-open shrink-0" />
-                    )}
-                    <span className="cvh-wf-row-msg truncate">{step.msg}</span>
-                    <span className="cvh-wf-row-hash shrink-0">{step.hash}</span>
+                    </span>
+                    <span className="cvh-wf-status">
+                      <GitMerge className="w-3 h-3" />
+                      <span>PR {sample.prNumber} merged</span>
+                    </span>
                   </div>
-                ))}
-              </div>
+
+                  <div className="cvh-wf-timeline">
+                    <svg
+                      className="cvh-wf-graph"
+                      viewBox="0 0 420 56"
+                      fill="none"
+                      preserveAspectRatio="xMidYMid meet"
+                    >
+                      <path
+                        d="M36 38 H384"
+                        className="cvh-wf-rail-base"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M36 38 C76 38 92 16 144 16 H276 C328 16 344 38 384 38"
+                        className="cvh-wf-rail-base"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                      />
+                      <motion.path
+                        d="M36 38 C76 38 92 16 144 16 H276 C328 16 344 38 384 38"
+                        stroke="#10b981"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        style={{ pathLength: highlightProgress }}
+                      />
+                      <circle cx="36" cy="38" r="5" className="cvh-wf-node" strokeWidth="1.75" />
+                      <circle cx="152" cy="16" r="5" className="cvh-wf-node cvh-wf-node-feat" strokeWidth="1.75" />
+                      <circle cx="268" cy="16" r="5" className="cvh-wf-node cvh-wf-node-feat" strokeWidth="1.75" />
+                      <circle cx="384" cy="38" r="6" className="cvh-wf-node-merged" />
+                    </svg>
+
+                    <div className="cvh-wf-steps">
+                      {[
+                        { label: "repo", value: sample.repo, merged: false },
+                        { label: "branch", value: sample.branch, merged: false },
+                        { label: "file", value: sample.file, merged: false },
+                        { label: "merged", value: sample.author, merged: true },
+                      ].map((step) => (
+                        <div key={step.label} className="cvh-wf-step">
+                          <span className={`cvh-wf-step-tag${step.merged ? " is-merged" : ""}`}>
+                            {step.label}
+                          </span>
+                          <span className="cvh-wf-step-hash">{step.value}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="cvh-wf-list">
+                    <div className="cvh-wf-row">
+                      <GitPullRequest className="w-3.5 h-3.5 cvh-wf-ico-open shrink-0" />
+                      <span className="cvh-wf-row-msg truncate">
+                        {sample.prTitle}
+                      </span>
+                      <span className="cvh-wf-row-hash shrink-0">
+                        {sample.repo}
+                      </span>
+                    </div>
+                    <div className="cvh-wf-row">
+                      <GitMerge className="w-3.5 h-3.5 cvh-wf-ico-merged shrink-0" />
+                      <span className="cvh-wf-row-msg truncate">
+                        {sample.file}
+                      </span>
+                      <span className="cvh-wf-row-hash shrink-0">
+                        {sample.prNumber}
+                      </span>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="cvh-wf-header">
+                  <span className="cvh-wf-branch">
+                    <GitBranch className="w-3.5 h-3.5" />
+                    <span>
+                      {workbenchFailed
+                        ? "Live pull requests are unavailable right now"
+                        : "Loading live pull requests…"}
+                    </span>
+                  </span>
+                </div>
+              )}
             </div>
           )}
 
           {variant === "review" && (
             <div className="cvh-wf-card">
-              <div className="cvh-wf-header">
-                <span className="cvh-wf-branch">
-                  <MessageSquareCode className="w-3.5 h-3.5" />
-                  <span className="cvh-wf-branch-feat">kernel/sched.rs</span>
-                </span>
-                <span className="cvh-eng-review-stat">+42 −11</span>
-              </div>
+              {sample ? (
+                <>
+                  <div className="cvh-wf-header">
+                    <span className="cvh-wf-branch">
+                      <MessageSquareCode className="w-3.5 h-3.5" />
+                      <span className="cvh-wf-branch-feat">{sample.file}</span>
+                    </span>
+                    <span className="cvh-eng-review-stat">
+                      +{additions} −{deletions}
+                    </span>
+                  </div>
 
-              <div className="cvh-rev-code">
-                <div className="cvh-rev-line">
-                  <span className="cvh-rev-ln">118</span>
-                  <code>fn pick_next(queue: &amp;RunQueue) -&gt; Option&lt;TaskId&gt; {"{"}</code>
-                </div>
-                <div className="cvh-rev-line is-del">
-                  <span className="cvh-rev-ln">119</span>
-                  <code>−  queue.ready.clone().into_iter().next()</code>
-                </div>
-                <div className="cvh-rev-line is-add">
-                  <span className="cvh-rev-ln">119</span>
-                  <code>+  queue.ready.front().copied()</code>
-                </div>
-              </div>
+                  <div className="cvh-rev-code">
+                    {reviewLines.map((line, index) => (
+                      <div
+                        key={`${sample.id}-${index}`}
+                        className={`cvh-rev-line${
+                          line.type === "add"
+                            ? " is-add"
+                            : line.type === "del"
+                              ? " is-del"
+                              : ""
+                        }`}
+                      >
+                        <span className="cvh-rev-ln">
+                          {line.newNum ?? line.oldNum ?? ""}
+                        </span>
+                        <code>
+                          {line.type === "add" ? "+ " : line.type === "del" ? "− " : "  "}
+                          {line.code}
+                        </code>
+                      </div>
+                    ))}
+                  </div>
 
-              <div className="cvh-rev-thread">
-                <div className="cvh-rev-comment">
-                  <span className="cvh-rev-author">@maintainer</span>
-                  <span className="cvh-rev-text">
-                    Avoid cloning the ready queue on the scheduler hot path.
+                  <div className="cvh-rev-thread">
+                    <div className="cvh-rev-comment">
+                      <span className="cvh-rev-author">{sample.author}</span>
+                      <span className="cvh-rev-text">{sample.prTitle}</span>
+                    </div>
+                    <div className="cvh-rev-resolved">
+                      <GitMerge className="w-3.5 h-3.5 shrink-0" />
+                      <span>
+                        Merged {sample.prNumber} in {sample.repo}
+                      </span>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="cvh-wf-header">
+                  <span className="cvh-wf-branch">
+                    <MessageSquareCode className="w-3.5 h-3.5" />
+                    <span>
+                      {workbenchFailed
+                        ? "Live review data is unavailable right now"
+                        : "Loading live review data…"}
+                    </span>
                   </span>
                 </div>
-                <div className="cvh-rev-resolved">
-                  <Check className="w-3.5 h-3.5 shrink-0" />
-                  <span>Resolved in 7f3a91c · Approved for merge</span>
-                </div>
-              </div>
+              )}
             </div>
           )}
 
@@ -199,35 +295,35 @@ export default function CinemaBand({
             <div className="cvh-wf-card">
               <div className="cvh-wf-header">
                 <span className="cvh-wf-branch">
-                  <span className="cvh-wf-branch-feat">org/contributions</span>
+                  <span className="cvh-wf-branch-feat">org/recent-activity</span>
                 </span>
-                <span className="cvh-wf-muted">Weekly open-source activity</span>
+                <span className="cvh-wf-muted">Recently updated repositories</span>
               </div>
 
-              <div className="cvh-heat-wrap">
-                <div className="cvh-heat-days">
-                  <span>Mon</span>
-                  <span>Wed</span>
-                  <span>Fri</span>
-                </div>
-                <div className="cvh-eng-heatmap">
-                  {HEAT_CELLS.map((level, i) => (
-                    <span
-                      key={i}
-                      className={`cvh-heat-cell cvh-heat-${level}`}
-                    />
+              {community?.recentlyUpdated?.length ? (
+                <div className="cvh-wf-list">
+                  {community.recentlyUpdated.slice(0, 4).map((repo) => (
+                    <div key={repo.name} className="cvh-wf-row">
+                      <GitBranch className="w-3.5 h-3.5 cvh-wf-ico-open shrink-0" />
+                      <span className="cvh-wf-row-msg truncate">{repo.name}</span>
+                      <span className="cvh-wf-row-hash shrink-0">
+                        {repo.language ? `${repo.language} · ` : ""}
+                        {timeAgo(repo.pushed_at)}
+                      </span>
+                    </div>
                   ))}
                 </div>
-              </div>
-
-              <div className="cvh-heat-legend">
-                <span>Less</span>
-                <span className="cvh-heat-cell" />
-                <span className="cvh-heat-cell cvh-heat-1" />
-                <span className="cvh-heat-cell cvh-heat-2" />
-                <span className="cvh-heat-cell cvh-heat-3" />
-                <span>More</span>
-              </div>
+              ) : (
+                <div className="cvh-wf-header">
+                  <span className="cvh-wf-branch">
+                    <span>
+                      {communityFailed
+                        ? "Live repository activity is unavailable right now"
+                        : "Loading live repository activity…"}
+                    </span>
+                  </span>
+                </div>
+              )}
             </div>
           )}
         </div>

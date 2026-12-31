@@ -12,7 +12,7 @@ import {
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getRepos } from "@/lib/github";
-import { COMMUNITY, LINKS } from "@/lib/constants";
+import { LINKS } from "@/lib/constants";
 import type { Metadata } from "next";
 
 export const revalidate = 600;
@@ -61,15 +61,22 @@ const journey = [
 ];
 
 export default async function AboutPage() {
-  let stats: { repos: string; stars: string; forks: string } | null = null;
+  let stats: {
+    repos: string;
+    stars: string;
+    forks: string;
+    openIssues: string;
+  } | null = null;
   try {
     const repos = await getRepos();
     const stars = repos.reduce((s, r) => s + r.stargazers_count, 0);
     const forks = repos.reduce((s, r) => s + r.forks_count, 0);
+    const openIssues = repos.reduce((s, r) => s + r.open_issues_count, 0);
     stats = {
-      repos: repos.length.toString(),
+      repos: repos.length.toLocaleString(),
       stars: stars.toLocaleString(),
       forks: forks.toLocaleString(),
+      openIssues: openIssues.toLocaleString(),
     };
   } catch {
     stats = null;
@@ -114,8 +121,8 @@ export default async function AboutPage() {
               repository you can fork.
             </p>
             <p>
-              So we maintain real open-source projects: Discord bots serving
-              thousands of users, a Linux distribution, a Wayland compositor
+              So we maintain real open-source projects: Discord bots used by real
+              communities, a Linux distribution, a Wayland compositor
               written from scratch, developer tools, and this website. When you
               contribute here, your code ships to real users, and your name goes
               on a real contribution graph.
@@ -188,10 +195,10 @@ export default async function AboutPage() {
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {[
-              { value: stats?.repos ?? COMMUNITY.REPO_COUNT, label: "Repositories" },
-              { value: stats?.stars ?? COMMUNITY.STAR_COUNT, label: "GitHub Stars" },
-              { value: stats?.forks ?? COMMUNITY.FORK_COUNT, label: "Forks" },
-              { value: COMMUNITY.MEMBER_COUNT, label: "Community Members" },
+              { value: stats?.repos ?? "—", label: "Repositories" },
+              { value: stats?.stars ?? "—", label: "GitHub Stars" },
+              { value: stats?.forks ?? "—", label: "Forks" },
+              { value: stats?.openIssues ?? "—", label: "Open Issues" },
             ].map((s) => (
               <div key={s.label} className="cvh-card px-5 py-6 text-center">
                 <p className="text-2xl md:text-3xl font-bold text-white">
@@ -205,8 +212,8 @@ export default async function AboutPage() {
           </div>
           <p className="text-text-muted text-[0.6875rem] font-mono mt-3">
             {stats
-              ? "Repository, star and fork counts stream live from GitHub."
-              : "Estimates shown while live GitHub data loads."}
+              ? "Repository, star, fork and issue counts stream live from GitHub."
+              : "Live GitHub data is temporarily unavailable."}
           </p>
         </section>
 

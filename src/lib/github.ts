@@ -72,6 +72,43 @@ export async function getContributors(name: string): Promise<GitHubContributor[]
   return githubFetch<GitHubContributor[]>(`/repos/${ORG}/${name}/contributors?per_page=10`);
 }
 
+export interface GitHubOrgContributor extends GitHubContributor {
+  repos: string[];
+}
+
+/** Real contributors aggregated across all of the org's non-fork repos. */
+export async function getOrgContributors(): Promise<GitHubOrgContributor[]> {
+  const repos = await getRepos();
+  const contributorMap = new Map<number, GitHubOrgContributor>();
+
+  await Promise.all(
+    repos.map(async (repo) => {
+      try {
+        const contributors = await getContributors(repo.name);
+        for (const contributor of contributors) {
+          if (contributor.login.endsWith("[bot]")) continue;
+          const existing = contributorMap.get(contributor.id);
+          if (existing) {
+            existing.contributions += contributor.contributions;
+            if (!existing.repos.includes(repo.name)) existing.repos.push(repo.name);
+          } else {
+            contributorMap.set(contributor.id, {
+              ...contributor,
+              repos: [repo.name],
+            });
+          }
+        }
+      } catch {
+        // Skip repos whose contributor list is unavailable.
+      }
+    }),
+  );
+
+  return Array.from(contributorMap.values()).sort(
+    (a, b) => b.contributions - a.contributions,
+  );
+}
+
 export async function getAllContributors(): Promise<Map<string, GitHubContributor[]>> {
   const repos = await getRepos();
   const map = new Map<string, GitHubContributor[]>();
@@ -182,6 +219,117 @@ export async function getLatestCommits(repo: string, perPage = 3): Promise<GitHu
   } catch {
     return [];
   }
+}
+
+export interface WorkbenchDiffLine {
+  oldNum?: number;
+  newNum?: number;
+  type: "ctx" | "del" | "add";
+  code: string;
+}
+
+export interface WorkbenchSample {
+  id: string;
+  repo: string;
+  file: string;
+  branch: string;
+  prTitle: string;
+  prNumber: string;
+  author: string;
+  url: string;
+  lines: WorkbenchDiffLine[];
+}
+
+interface GitHubPRFile {
+  filename: string;
+  patch?: string;
+}
+
+interface GitHubPRDetail {
+  head: { ref: string };
+}
+
+function parsePatch(patch: string): WorkbenchDiffLine[] {
+  const lines: WorkbenchDiffLine[] = [];
+  let oldLine = 0;
+  let newLine = 0;
+
+  for (const raw of patch.split("\n")) {
+    const hunk = raw.match(/^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/);
+    if (hunk) {
+      oldLine = Number(hunk[1]);
+      newLine = Number(hunk[2]);
+      continue;
+    }
+    if (raw.startsWith("\\")) continue;
+    if (raw.startsWith("+")) {
+      lines.push({ newNum: newLine, type: "add", code: raw.slice(1) });
+      newLine += 1;
+    } else if (raw.startsWith("-")) {
+      lines.push({ oldNum: oldLine, type: "del", code: raw.slice(1) });
+      oldLine += 1;
+    } else if (raw.startsWith(" ")) {
+      lines.push({
+        oldNum: oldLine,
+        newNum: newLine,
+        type: "ctx",
+        code: raw.slice(1),
+      });
+      oldLine += 1;
+      newLine += 1;
+    }
+    if (lines.length >= 18) break;
+  }
+
+  return lines;
+}
+
+/** Real recently merged human PRs with actual file patches for the hero workbench. */
+export async function getWorkbenchSamples(limit = 3): Promise<WorkbenchSample[]> {
+  const { items } = await getMergedPRs(20);
+  const humanPrs = items.filter((pr) => !pr.user.login.endsWith("[bot]"));
+  const samples: WorkbenchSample[] = [];
+
+  for (const pr of humanPrs) {
+    if (samples.length >= limit) break;
+    const repo = pr.repository_url.split("/").pop();
+    if (!repo) continue;
+
+    try {
+      const [detail, files] = await Promise.all([
+        githubFetch<GitHubPRDetail>(`/repos/${ORG}/${repo}/pulls/${pr.number}`),
+        githubFetch<GitHubPRFile[]>(
+          `/repos/${ORG}/${repo}/pulls/${pr.number}/files?per_page=20`,
+        ),
+      ]);
+      const file = files.find(
+        (candidate) =>
+          candidate.patch &&
+          !candidate.filename.endsWith("lock") &&
+          !candidate.filename.includes("lockfile") &&
+          !candidate.filename.endsWith(".json"),
+      );
+      if (!file?.patch) continue;
+      const lines = parsePatch(file.patch);
+      if (lines.length === 0) continue;
+
+      samples.push({
+        id: `${repo}-${pr.number}`,
+        repo,
+        file: file.filename,
+        branch: detail.head.ref,
+        prTitle: pr.title,
+        prNumber: `#${pr.number}`,
+        author: `@${pr.user.login}`,
+        url: pr.html_url,
+        lines,
+      });
+    } catch {
+      // Skip PRs whose details/files cannot be loaded.
+    }
+  }
+
+  return samples;
 }
 
 export function categorizeRepos(repos: GitHubRepo[]) {

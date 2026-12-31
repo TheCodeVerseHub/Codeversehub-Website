@@ -15,78 +15,7 @@ import DiscordPresence from "@/components/DiscordPresence";
 import SoundToggle from "@/components/SoundToggle";
 import { soundEngine } from "@/lib/sound-engine";
 import { LINKS } from "@/lib/constants";
-
-interface DiffLine {
-  oldNum?: number;
-  newNum?: number;
-  type: "ctx" | "del" | "add";
-  code: string;
-}
-
-interface DiffSample {
-  id: string;
-  repo: string;
-  file: string;
-  branch: string;
-  prTitle: string;
-  prNumber: string;
-  author: string;
-  lines: DiffLine[];
-}
-
-const diffSamples: DiffSample[] = [
-  {
-    id: "linux",
-    repo: "CodeVerseLinuxDistro",
-    file: "scripts/build-iso.sh",
-    branch: "feat/reproducible-iso",
-    prTitle: "Deterministic SquashFS timestamps for reproducible builds",
-    prNumber: "#142",
-    author: "merged into main",
-    lines: [
-      { oldNum: 41, newNum: 41, type: "ctx", code: "set -euo pipefail" },
-      { oldNum: 42, newNum: 42, type: "ctx", code: 'OUT_ISO="dist/codeverse-${VERSION}.iso"' },
-      { oldNum: 43, type: "del", code: "mksquashfs rootfs airootfs.sfs -comp zstd" },
-      { newNum: 43, type: "add", code: 'SOURCE_DATE_EPOCH="${BUILD_EPOCH:-$(git log -1 --format=%ct)}"' },
-      { newNum: 44, type: "add", code: "mksquashfs rootfs airootfs.sfs -comp zstd -all-time \"$SOURCE_DATE_EPOCH\"" },
-      { oldNum: 44, newNum: 45, type: "ctx", code: 'sha256sum "$OUT_ISO" > "${OUT_ISO}.sha256"' },
-    ],
-  },
-  {
-    id: "bot",
-    repo: "Eigen-Bot",
-    file: "cogs/code_review.py",
-    branch: "fix/thread-rate-limit",
-    prTitle: "Batch review comments and guard Discord thread rate limits",
-    prNumber: "#89",
-    author: "merged into main",
-    lines: [
-      { oldNum: 68, newNum: 68, type: "ctx", code: "async def post_review(thread: discord.Thread, notes: list[str]):" },
-      { oldNum: 69, type: "del", code: "    for note in notes:" },
-      { oldNum: 70, type: "del", code: "        await thread.send(note)" },
-      { newNum: 69, type: "add", code: "    for chunk in chunk_messages(notes, limit=1900):" },
-      { newNum: 70, type: "add", code: "        await send_with_backoff(thread, chunk)" },
-      { oldNum: 71, newNum: 71, type: "ctx", code: "    return len(notes)" },
-    ],
-  },
-  {
-    id: "web",
-    repo: "Codeversehub-Website",
-    file: "src/lib/github.ts",
-    branch: "perf/cache-org-stats",
-    prTitle: "Deduplicate GitHub org fetches with bounded revalidate cache",
-    prNumber: "#214",
-    author: "merged into main",
-    lines: [
-      { oldNum: 19, newNum: 19, type: "ctx", code: "export async function getOrgRepos(): Promise<Repo[]> {" },
-      { oldNum: 20, type: "del", code: "  const res = await fetch(`${API}/orgs/TheCodeVerseHub/repos`);" },
-      { newNum: 20, type: "add", code: "  const res = await fetch(`${API}/orgs/TheCodeVerseHub/repos`, {" },
-      { newNum: 21, type: "add", code: "    next: { revalidate: 600 }," },
-      { newNum: 22, type: "add", code: "  });" },
-      { oldNum: 21, newNum: 23, type: "ctx", code: "  return res.ok ? res.json() : [];" },
-    ],
-  },
-];
+import type { WorkbenchSample } from "@/lib/github";
 
 interface LiveRepo {
   id: number;
@@ -98,45 +27,6 @@ interface LiveRepo {
   forks_count: number;
   archived?: boolean;
 }
-
-const fallbackRepos: LiveRepo[] = [
-  {
-    id: 1,
-    name: "EclipseLinux",
-    description: "Void-based Linux distribution maintained in the open.",
-    html_url: "https://github.com/TheCodeVerseHub/EclipseLinux",
-    language: "Lua",
-    stargazers_count: 17,
-    forks_count: 1,
-  },
-  {
-    id: 2,
-    name: "Eigen-Bot",
-    description: "Production utility Discord bot built by CVH members.",
-    html_url: "https://github.com/TheCodeVerseHub/Eigen-Bot",
-    language: "Python",
-    stargazers_count: 13,
-    forks_count: 14,
-  },
-  {
-    id: 3,
-    name: "CodeVerseLinuxDistro",
-    description: "Community-built Linux distribution and tooling.",
-    html_url: "https://github.com/TheCodeVerseHub/CodeVerseLinuxDistro",
-    language: "Shell",
-    stargazers_count: 10,
-    forks_count: 13,
-  },
-  {
-    id: 4,
-    name: "Codeversehub-Website",
-    description: "The official open-source CodeVerse Hub platform.",
-    html_url: "https://github.com/TheCodeVerseHub/Codeversehub-Website",
-    language: "TypeScript",
-    stargazers_count: 8,
-    forks_count: 3,
-  },
-];
 
 const langDots: Record<string, string> = {
   TypeScript: "#e4e4e7",
@@ -163,7 +53,8 @@ export default function Hero() {
   const [activeDiff, setActiveDiff] = useState(0);
   const [wordIndex, setWordIndex] = useState(0);
   const [wordPhase, setWordPhase] = useState<"idle" | "out" | "in">("idle");
-  const [repos, setRepos] = useState<LiveRepo[]>(fallbackRepos);
+  const [repos, setRepos] = useState<LiveRepo[]>([]);
+  const [samples, setSamples] = useState<WorkbenchSample[] | null>(null);
   const flipTimerRef = useRef<number | undefined>(undefined);
 
   // Subtle scroll-linked parallax & settle on the workbench frame
@@ -184,17 +75,25 @@ export default function Hero() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/github/repos")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!active || !Array.isArray(data)) return;
-        const top = data
-          .filter((r: LiveRepo) => !r.name.includes(".") && !r.archived)
-          .sort((a: LiveRepo, b: LiveRepo) => b.stargazers_count - a.stargazers_count)
-          .slice(0, 4);
-        if (top.length > 0) setRepos(top);
-      })
-      .catch(() => {});
+    Promise.all([
+      fetch("/api/github/repos")
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null),
+      fetch("/api/github/workbench")
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null),
+    ]).then(([repoData, workbenchData]) => {
+      if (!active) return;
+      if (Array.isArray(repoData)) {
+        setRepos(
+          repoData
+            .filter((r: LiveRepo) => !r.name.includes(".") && !r.archived)
+            .sort((a: LiveRepo, b: LiveRepo) => b.stargazers_count - a.stargazers_count)
+            .slice(0, 4),
+        );
+      }
+      setSamples(Array.isArray(workbenchData) ? workbenchData : []);
+    });
     return () => {
       active = false;
     };
@@ -222,7 +121,7 @@ export default function Hero() {
     };
   }, [advanceWord]);
 
-  const currentDiff = diffSamples[activeDiff];
+  const activeSample = samples?.[activeDiff] ?? samples?.[0] ?? null;
 
   return (
     <section
@@ -297,120 +196,140 @@ export default function Hero() {
         <DiscordPresence className="cvh-hero-presence reveal-hero" />
       </motion.div>
 
-      {/* Linear Precision Dark signature code-diff & merged-PR workbench */}
+      {/* Live recently merged PR workbench */}
       <motion.div
         className="cvh-workbench reveal-hero"
         style={{ y: frameY, scale: frameScale }}
       >
-        <div className="cvh-workbench-header">
-          <div className="cvh-workbench-tabs" role="tablist" aria-label="Sample pull requests">
-            {diffSamples.map((sample, idx) => (
-              <button
-                key={sample.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === activeDiff}
-                className={`cvh-wb-tab${idx === activeDiff ? " is-active" : ""}`}
-                onClick={() => {
-                  setActiveDiff(idx);
-                  soundEngine.playTick(1.0 + idx * 0.08);
-                }}
-                onMouseEnter={() => soundEngine.playHover()}
-              >
-                <span className="truncate">{sample.repo}</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="cvh-wb-meta">
-            <GitBranch className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span className="truncate">{currentDiff.branch}</span>
-          </div>
-        </div>
-
-        <div className="cvh-wb-filebar">
-          <span className="cvh-wb-filepath">{currentDiff.file}</span>
-          <span className="cvh-wb-merged">
-            <GitMerge className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Merged {currentDiff.prNumber}</span>
-          </span>
-        </div>
-
-        <div className="cvh-wb-code" role="region" aria-label={`Code diff for ${currentDiff.file}`}>
-          {currentDiff.lines.map((line, i) => (
-            <div
-              key={`${currentDiff.id}-${i}`}
-              className={`cvh-diff-line cvh-diff-${line.type}`}
-            >
-              <span className="cvh-diff-num">{line.oldNum ?? ""}</span>
-              <span className="cvh-diff-num">{line.newNum ?? ""}</span>
-              <span className="cvh-diff-sigil" aria-hidden="true">
-                {line.type === "add" ? "+" : line.type === "del" ? "−" : " "}
-              </span>
-              <code className="cvh-diff-code">{line.code}</code>
+        {samples === null ? (
+          <div className="cvh-workbench-header">
+            <div className="cvh-workbench-tabs">
+              <span className="cvh-wb-tab is-active">Loading merged pull requests…</span>
             </div>
-          ))}
-        </div>
-
-        <div className="cvh-wb-footer">
-          <div className="cvh-wb-prline">
-            <GitMerge className="w-3.5 h-3.5 text-[#10b981] shrink-0" aria-hidden="true" />
-            <span className="truncate">{currentDiff.prTitle}</span>
-            <span className="cvh-wb-sep" aria-hidden="true">·</span>
-            <span className="cvh-wb-muted shrink-0">{currentDiff.author}</span>
           </div>
-          <a
-            href={`${LINKS.GITHUB_ORG}/${currentDiff.repo}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cvh-wb-link shrink-0"
-            onClick={() => soundEngine.playClick()}
-          >
-            View repo
-            <ArrowRight className="w-3 h-3" aria-hidden="true" />
-          </a>
-        </div>
+        ) : activeSample ? (
+          <>
+            <div className="cvh-workbench-header">
+              <div className="cvh-workbench-tabs" role="tablist" aria-label="Recently merged pull requests">
+                {samples.map((sample, idx) => (
+                  <button
+                    key={sample.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === activeDiff}
+                    className={`cvh-wb-tab${idx === activeDiff ? " is-active" : ""}`}
+                    onClick={() => {
+                      setActiveDiff(idx);
+                      soundEngine.playTick(1.0 + idx * 0.08);
+                    }}
+                    onMouseEnter={() => soundEngine.playHover()}
+                  >
+                    <span className="truncate">{sample.repo}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div className="cvh-wb-meta">
+                <GitBranch className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span className="truncate">{activeSample.branch}</span>
+              </div>
+            </div>
+
+            <div className="cvh-wb-filebar">
+              <span className="cvh-wb-filepath">{activeSample.file}</span>
+              <span className="cvh-wb-merged">
+                <GitMerge className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Merged {activeSample.prNumber}</span>
+              </span>
+            </div>
+
+            <div className="cvh-wb-code" role="region" aria-label={`Code diff for ${activeSample.file}`}>
+              {activeSample.lines.map((line, i) => (
+                <div
+                  key={`${activeSample.id}-${i}`}
+                  className={`cvh-diff-line cvh-diff-${line.type}`}
+                >
+                  <span className="cvh-diff-num">{line.oldNum ?? ""}</span>
+                  <span className="cvh-diff-num">{line.newNum ?? ""}</span>
+                  <span className="cvh-diff-sigil" aria-hidden="true">
+                    {line.type === "add" ? "+" : line.type === "del" ? "−" : " "}
+                  </span>
+                  <code className="cvh-diff-code">{line.code}</code>
+                </div>
+              ))}
+            </div>
+
+            <div className="cvh-wb-footer">
+              <div className="cvh-wb-prline">
+                <GitMerge className="w-3.5 h-3.5 text-[#10b981] shrink-0" aria-hidden="true" />
+                <span className="truncate">{activeSample.prTitle}</span>
+                <span className="cvh-wb-sep" aria-hidden="true">·</span>
+                <span className="cvh-wb-muted shrink-0">{activeSample.author}</span>
+              </div>
+              <a
+                href={activeSample.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cvh-wb-link shrink-0"
+                onClick={() => soundEngine.playClick()}
+              >
+                View PR
+                <ArrowRight className="w-3 h-3" aria-hidden="true" />
+              </a>
+            </div>
+          </>
+        ) : (
+          <div className="cvh-workbench-header">
+            <div className="cvh-workbench-tabs">
+              <span className="cvh-wb-tab is-active">
+                Live merged pull requests are unavailable right now.
+              </span>
+            </div>
+          </div>
+        )}
       </motion.div>
 
-      {/* Live 4-repo strip anchored cleanly under the workbench (Blueprint #2) */}
-      <div className="cvh-hero-repos reveal-hero">
-        {repos.map((repo) => (
-          <a
-            key={repo.id}
-            href={repo.html_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cvh-repo-tile"
-            onClick={() => soundEngine.playClick()}
-            onMouseEnter={() => soundEngine.playHover()}
-          >
-            <div className="cvh-repo-tile-top">
-              <span className="cvh-repo-name">{repo.name}</span>
-              <span className="cvh-repo-lang">
-                <i
-                  aria-hidden="true"
-                  style={{
-                    backgroundColor:
-                      (repo.language && langDots[repo.language]) || "#71717a",
-                  }}
-                />
-                {repo.language ?? "Source"}
-              </span>
-            </div>
-            <p className="cvh-repo-desc">{repo.description}</p>
-            <div className="cvh-repo-stats">
-              <span>
-                <Star className="w-3 h-3" aria-hidden="true" />
-                {repo.stargazers_count}
-              </span>
-              <span>
-                <GitFork className="w-3 h-3" aria-hidden="true" />
-                {repo.forks_count}
-              </span>
-            </div>
-          </a>
-        ))}
-      </div>
+      {/* Live 4-repo strip anchored cleanly under the workbench */}
+      {repos.length > 0 && (
+        <div className="cvh-hero-repos reveal-hero">
+          {repos.map((repo) => (
+            <a
+              key={repo.id}
+              href={repo.html_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cvh-repo-tile"
+              onClick={() => soundEngine.playClick()}
+              onMouseEnter={() => soundEngine.playHover()}
+            >
+              <div className="cvh-repo-tile-top">
+                <span className="cvh-repo-name">{repo.name}</span>
+                <span className="cvh-repo-lang">
+                  <i
+                    aria-hidden="true"
+                    style={{
+                      backgroundColor:
+                        (repo.language && langDots[repo.language]) || "#71717a",
+                    }}
+                  />
+                  {repo.language ?? "Source"}
+                </span>
+              </div>
+              <p className="cvh-repo-desc">{repo.description}</p>
+              <div className="cvh-repo-stats">
+                <span>
+                  <Star className="w-3 h-3" aria-hidden="true" />
+                  {repo.stargazers_count}
+                </span>
+                <span>
+                  <GitFork className="w-3 h-3" aria-hidden="true" />
+                  {repo.forks_count}
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
 
       {/* Quiet bottom rail */}
       <div className="cvh-hero-bottom reveal-hero">

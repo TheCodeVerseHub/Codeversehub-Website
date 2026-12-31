@@ -1,4 +1,4 @@
-import { getRepos, getContributors } from "@/lib/github";
+import { getOrgContributors } from "@/lib/github";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Github, ExternalLink } from "lucide-react";
@@ -14,15 +14,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/team" },
 };
 
-interface ContributorData {
-  login: string;
-  id: number;
-  avatar_url: string;
-  html_url: string;
-  contributions: number;
-  repos: string[];
-}
-
 const maintainers = [
   { login: "youngcoder45", role: "Founder & Lead Maintainer" },
   { login: "sinisterMage", role: "Core Maintainer" },
@@ -30,32 +21,15 @@ const maintainers = [
 ];
 
 export default async function TeamPage() {
-  let topContributors: ContributorData[] = [];
+  let topContributors: Awaited<ReturnType<typeof getOrgContributors>> = [];
 
   try {
-    const repos = await getRepos();
-    const contribMap = new Map<number, ContributorData>();
-
-    await Promise.all(
-      repos.map(async (repo) => {
-        try {
-          const contribs = await getContributors(repo.name);
-          for (const c of contribs) {
-            if (maintainers.some((maintainer) => maintainer.login.toLowerCase() === c.login.toLowerCase())) continue;
-            const existing = contribMap.get(c.id);
-            if (existing) {
-              existing.contributions += c.contributions;
-              existing.repos.push(repo.name);
-            } else {
-              contribMap.set(c.id, { ...c, repos: [repo.name] });
-            }
-          }
-        } catch {}
-      }),
+    const contributors = await getOrgContributors();
+    const maintainerLogins = new Set(
+      maintainers.map((maintainer) => maintainer.login.toLowerCase()),
     );
-
-    topContributors = Array.from(contribMap.values())
-      .sort((a, b) => b.contributions - a.contributions)
+    topContributors = contributors
+      .filter((c) => !maintainerLogins.has(c.login.toLowerCase()))
       .slice(0, 30);
   } catch {}
 
@@ -151,7 +125,7 @@ export default async function TeamPage() {
             </div>
           ) : (
             <div className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-8 text-center">
-              <p className="text-text-secondary">Contributor data will load from GitHub automatically.</p>
+              <p className="text-text-secondary">Contributor data is temporarily unavailable. View everyone on the GitHub organization instead.</p>
             </div>
           )}
 

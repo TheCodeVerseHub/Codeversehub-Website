@@ -3,13 +3,40 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import contributors from "@/data/contributors.json";
 
-const rankedContributors = [...contributors].sort((a, b) => b.contributions - a.contributions);
+interface OrgContributor {
+  id: number;
+  login: string;
+  avatar_url: string;
+  html_url: string;
+  contributions: number;
+  repos: string[];
+}
 
 export default function Contributors() {
+  const [contributors, setContributors] = useState<OrgContributor[] | null>(null);
   const [expanded, setExpanded] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/github/contributors")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active) return;
+        setContributors(Array.isArray(data) ? data : []);
+      })
+      .catch(() => {
+        if (active) setContributors([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const rankedContributors = contributors
+    ? [...contributors].sort((a, b) => b.contributions - a.contributions)
+    : [];
 
   useEffect(() => {
     const cards = gridRef.current?.querySelectorAll(".cvh-contributor");
@@ -38,7 +65,7 @@ export default function Contributors() {
     });
 
     return () => observer.disconnect();
-  }, [expanded]);
+  }, [expanded, contributors]);
 
   return (
     <section className="cvh-contributors section-spacing" id="contributors" aria-labelledby="contributors-heading">
@@ -54,30 +81,50 @@ export default function Contributors() {
           </p>
         </div>
 
-        <div id="home-contributors-grid" className={`cvh-contributors-grid${expanded ? " is-expanded" : ""}`} ref={gridRef}>
-          {rankedContributors.map((person) => (
+        {contributors === null ? (
+          <p className="text-center text-sm text-text-muted">
+            Loading contributors from GitHub…
+          </p>
+        ) : rankedContributors.length > 0 ? (
+          <div id="home-contributors-grid" className={`cvh-contributors-grid${expanded ? " is-expanded" : ""}`} ref={gridRef}>
+            {rankedContributors.map((person) => (
+              <a
+                key={person.id}
+                className="cvh-contributor"
+                href={person.html_url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  src={`${person.avatar_url}&s=128`}
+                  alt={person.login}
+                  width={64}
+                  height={64}
+                  loading="lazy"
+                  unoptimized
+                />
+                <b>{person.login}</b>
+                <span>
+                  {person.contributions} contribution{person.contributions === 1 ? "" : "s"}
+                </span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p className="text-center text-sm text-text-muted">
+            Contributor data is temporarily unavailable. View everyone on{" "}
             <a
-              key={person.login}
-              className="cvh-contributor"
-              href={person.html_url}
+              href="https://github.com/TheCodeVerseHub"
               target="_blank"
               rel="noopener noreferrer"
+              className="text-white hover:text-text-secondary"
             >
-              <Image
-                src={`${person.avatar_url}&s=128`}
-                alt={person.login}
-                width={64}
-                height={64}
-                loading="lazy"
-                unoptimized
-              />
-              <b>{person.login}</b>
-              <span>
-                {person.contributions} contribution{person.contributions === 1 ? "" : "s"}
-              </span>
+              GitHub
             </a>
-          ))}
-        </div>
+            .
+          </p>
+        )}
+
         <div className="mt-8 text-center">
           {rankedContributors.length > 12 && (
             <button

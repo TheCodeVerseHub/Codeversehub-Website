@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { getRepos, getContributors } from "@/lib/github";
 import { getCached, getFreshCached, setCache } from "@/lib/github-storage";
-import { FALLBACK_REPOS } from "@/lib/github-fallback";
 import { logger } from "@/lib/appeal-logger";
 
 export const revalidate = 600;
@@ -39,12 +38,9 @@ export async function GET() {
         headers: { "Cache-Control": "public, max-age=60, s-maxage=60" },
       });
     }
-    logger.warn("Serving bundled fallback repositories");
-    return NextResponse.json(FALLBACK_REPOS, {
-      headers: {
-        "Cache-Control": "public, max-age=60, s-maxage=60",
-        "X-Data-Source": "fallback",
-      },
-    });
+    return NextResponse.json(
+      { error: "Failed to fetch repositories" },
+      { status: 503 },
+    );
   }
 }

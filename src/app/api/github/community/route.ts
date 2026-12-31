@@ -7,7 +7,6 @@ import {
   getLatestRelease,
 } from "@/lib/github";
 import { getCached, getFreshCached, setCache } from "@/lib/github-storage";
-import { buildFallbackCommunitySnapshot } from "@/lib/github-fallback";
 import { logger } from "@/lib/appeal-logger";
 
 export const revalidate = 600;
@@ -150,12 +149,9 @@ export async function GET() {
         headers: { "Cache-Control": "public, max-age=60, s-maxage=60" },
       });
     }
-    logger.warn("Serving bundled fallback community snapshot");
-    return NextResponse.json(buildFallbackCommunitySnapshot(), {
-      headers: {
-        "Cache-Control": "public, max-age=60, s-maxage=60",
-        "X-Data-Source": "fallback",
-      },
-    });
+    return NextResponse.json(
+      { error: "Failed to fetch community data" },
+      { status: 503 },
+    );
   }
 }

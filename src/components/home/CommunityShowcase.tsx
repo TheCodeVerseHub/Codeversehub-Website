@@ -11,6 +11,8 @@ import { LINKS } from "@/lib/constants";
 import { showcaseProjects } from "@/lib/showcase";
 
 export default function CommunityShowcase() {
+  if (showcaseProjects.length === 0) return null;
+
   return (
     <section className="section-spacing" id="showcase" aria-labelledby="showcase-heading">
       <div className="section-divider mb-0" />
@@ -35,9 +37,8 @@ export default function CommunityShowcase() {
           </p>
         </div>
 
-        {showcaseProjects.length > 0 ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
-            {showcaseProjects.map((item) => (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
+          {showcaseProjects.map((item) => (
               <article key={item.id} className="card p-6 group flex flex-col">
                 <div className="aspect-[16/9] mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] flex items-center justify-center overflow-hidden">
                   {item.image ? (
@@ -105,28 +106,6 @@ export default function CommunityShowcase() {
               </article>
             ))}
           </div>
-        ) : (
-          /* Honest placeholder no invented projects. */
-          <div className="grid gap-4 sm:grid-cols-3 max-w-5xl mx-auto">
-            {[0, 1, 2].map((i) => (
-              <div
-                key={i}
-                className="border border-dashed border-[#1a1a1a] p-8 flex flex-col items-center justify-center text-center min-h-[14rem]"
-              >
-                <div className="w-10 h-10 flex items-center justify-center mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.03)]">
-                  <ImageIcon className="w-5 h-5 text-white/20" />
-                </div>
-                <p className="text-sm text-text-secondary font-medium">
-                  Your project here
-                </p>
-                <p className="text-[0.75rem] text-text-muted mt-1.5 leading-relaxed">
-                  Showcases are coming soon. Built something with CVH? Share it
-                  in the showcase channel.
-                </p>
-              </div>
-            ))}
-          </div>
-        )}
 
         <div className="text-center mt-10">
           <a
