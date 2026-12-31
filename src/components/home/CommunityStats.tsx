@@ -129,15 +129,11 @@ export default function CommunityStats() {
               : "Community numbers and GitHub stats that load automatically."}
           </p>
           {live && (
-            <p className="mt-3 inline-flex items-center gap-2 text-[0.6875rem] font-mono text-[#3b82f6] tracking-wider">
-              <span
-                className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]"
-                style={{ animation: "glow-pulse 2s ease-in-out infinite" }}
-              />
-              LIVE ·{" "}
+            <p className="mt-3 text-[0.7rem] font-mono text-[#93c5fd] tracking-wider tabular-nums">
+              Updated{" "}
               {snapshot?.fetchedAt
                 ? new Date(snapshot.fetchedAt).toLocaleTimeString()
-                : "github"}
+                : "from GitHub"}
             </p>
           )}
         </div>

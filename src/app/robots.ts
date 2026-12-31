@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { LINKS } from "@/lib/constants";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://thecodeversehub.tech";
+const siteUrl = LINKS.SITE_URL;
 
 export default function robots(): MetadataRoute.Robots {
   return {

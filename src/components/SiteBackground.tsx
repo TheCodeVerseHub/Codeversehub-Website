@@ -107,13 +107,13 @@ function StarField() {
 export default function SiteBackground() {
   return (
     <div className="fixed inset-0 pointer-events-none" style={{ zIndex: 0 }} aria-hidden="true">
-      {/* Blueprint grid */}
+      {/* Subtle ambient orbital atmosphere */}
+      <div className="cvh-ambient-glow" />
+      {/* Sparse masked coordinate grid */}
       <div className="absolute inset-0 bg-blueprint-grid" />
-      {/* Stars */}
+      {/* Subtle drifting starfield */}
       <StarField />
-      {/* Engineering grid */}
-      <div className="absolute inset-0 bg-engineering-grid" />
-      {/* Noise texture */}
+      {/* Fine film grain */}
       <div className="absolute inset-0 bg-hero-noise" />
     </div>
   );

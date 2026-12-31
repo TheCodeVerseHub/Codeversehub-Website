@@ -146,13 +146,13 @@ export default function DiscordSection() {
           <p className="text-center text-[0.6875rem] font-mono text-text-muted tracking-widest uppercase mb-5">
             Who it&apos;s for
           </p>
-          <div className="flex flex-wrap justify-center gap-2">
-            {audiences.map((audience) => (
-              <span
-                key={audience}
-                className="text-[0.75rem] text-text-secondary border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)] px-3 py-1.5 hover:border-[#2a2a2a] hover:text-white transition-colors duration-150 cursor-default"
-              >
-                {audience}
+          <div className="flex flex-wrap justify-center items-center gap-x-3 gap-y-2 text-[0.8125rem] text-text-secondary">
+            {audiences.map((audience, i) => (
+              <span key={audience} className="inline-flex items-center gap-3">
+                <span>{audience}</span>
+                {i < audiences.length - 1 && (
+                  <span aria-hidden="true" className="text-white/20">·</span>
+                )}
               </span>
             ))}
           </div>

@@ -167,7 +167,8 @@ function LinkList({ links }: { links: FooterLink[] }) {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[#1a1a1a] bg-[#050505]">
+    <footer className="relative bg-[#050505]/85 backdrop-blur-md">
+      <div className="section-divider" />
       <div className="section-container py-14 md:py-18">
         {/* Top section: Brand + Link categories */}
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-6">
@@ -198,7 +199,7 @@ export default function Footer() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center w-8 h-8 text-text-muted hover:text-[#3b82f6] hover:bg-[rgba(34,211,238,0.05)] transition-all duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-[4px] border border-transparent text-text-muted hover:text-[#93c5fd] hover:border-[#93c5fd]/30 hover:bg-[rgba(59,130,246,0.08)] transition-all duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
                   aria-label={link.name}
                   title={link.name}
                 >
@@ -222,7 +223,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#1a1a1a] pt-6 sm:flex-row sm:items-center">
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center">
           <p className="text-[0.75rem] text-text-muted">
             &copy; {new Date().getFullYear()} The CodeVerse Hub. All rights reserved.
           </p>

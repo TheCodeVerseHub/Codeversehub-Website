@@ -5,8 +5,8 @@
 .description { color: var(--text-secondary); max-width: 390px; font-size: 15px; line-height: 1.7; margin-top: 20px; }
 .searchArea { padding-bottom: 4px; min-width: 0; }
 .searchLabel { display: block; font-size: 13px; font-weight: 500; margin-bottom: 12px; }
-.searchBox { display: flex; align-items: center; gap: 12px; padding: 0 16px; min-height: 56px; border: 1px solid var(--border-hover); border-radius: 12px; background: var(--bg-elevated); color: var(--text-muted); transition: border-color .2s; }
-.searchBox:focus-within { border-color: #3b82f6; box-shadow: 0 0 0 3px #3b82f615; }
+.searchBox { display: flex; align-items: center; gap: 12px; padding: 0 16px; min-height: 52px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 4px; background: rgba(10, 12, 18, 0.62); backdrop-filter: blur(10px); color: var(--text-muted); transition: border-color .2s, box-shadow .2s; }
+.searchBox:focus-within { border-color: rgba(147, 197, 253, 0.5); box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.18); }
 .searchBox > svg { flex-shrink: 0; }
 .searchBox input { width: 100%; min-width: 0; padding-block: 16px; color: var(--text-primary); background: transparent; font-size: 16px; outline: none; }
 .searchBox input::placeholder { color: var(--text-muted); font-size: 13px; }
@@ -17,26 +17,26 @@
 .topics { min-width: 0; }
 .eyebrow { font: 10px "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--text-muted); padding: 0 12px; margin-bottom: 16px; }
 .topicList { display: flex; flex-direction: column; gap: 4px; }
-.topic { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 12px; min-height: 48px; border: 1px solid transparent; border-radius: 9px; font-size: 13px; line-height: 1.4; text-align: left; color: var(--text-secondary); cursor: pointer; transition: background .2s, color .2s; }
-.topic:hover { background: var(--bg-elevated); color: var(--text-primary); }
-.topic[aria-pressed="true"] { color: var(--text-primary); background: var(--bg-elevated); border-color: var(--border-hover); }
+.topic { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 13px 12px; min-height: 46px; border: 1px solid transparent; border-radius: 4px; font-size: 13px; line-height: 1.4; text-align: left; color: var(--text-secondary); cursor: pointer; transition: background .18s, border-color .18s, color .18s; }
+.topic:hover { background: rgba(255, 255, 255, 0.04); color: var(--text-primary); }
+.topic[aria-pressed="true"] { color: var(--text-primary); background: rgba(59, 130, 246, 0.08); border-color: rgba(147, 197, 253, 0.3); }
 .count { font: 10px "JetBrains Mono", monospace; color: var(--text-muted); }
 .topic[aria-pressed="true"] .count { color: #3b82f6; }
 .guideLink { display: flex; align-items: center; gap: 8px; padding: 20px 12px; margin-top: 14px; border-top: 1px solid var(--border-hover); font-size: 12px; color: var(--text-secondary); }
 .guideLink:hover { color: var(--text-primary); }
-.panel { min-width: 0; border: 1px solid var(--border-hover); border-radius: 16px; overflow: hidden; background: var(--bg-card); }
-.panelHeader { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 24px; border-bottom: 1px solid var(--border-hover); background: var(--bg-elevated); }
+.panel { min-width: 0; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 4px; overflow: hidden; background: rgba(10, 12, 18, 0.62); backdrop-filter: blur(10px); }
+.panelHeader { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.02); }
 .panelHeader h3 { font-size: 14px; font-weight: 600; }
 .panelHeader > span { color: var(--text-muted); font-size: 11px; white-space: nowrap; }
-.item + .item { border-top: 1px solid var(--border-hover); }
-.question { display: grid; grid-template-columns: 24px minmax(0, 1fr) 28px; align-items: start; gap: 14px; padding: 22px 24px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 500; line-height: 1.6; }
+.item + .item { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.question { display: grid; grid-template-columns: 24px minmax(0, 1fr) 28px; align-items: start; gap: 14px; padding: 20px 24px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 500; line-height: 1.6; }
 .question::-webkit-details-marker { display: none; }
-.question:hover { background: var(--bg-elevated); }
-.question:focus-visible { outline: 2px solid #3b82f6; outline-offset: -3px; border-radius: 6px; }
+.question:hover { background: rgba(255, 255, 255, 0.03); }
+.question:focus-visible { outline: 1px solid #93c5fd; outline-offset: -2px; border-radius: 2px; }
 .number { color: var(--text-muted); font: 10px/2.3 "JetBrains Mono", monospace; }
-.toggle { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--border-hover); border-radius: 50%; color: var(--text-secondary); }
+.toggle { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 4px; color: var(--text-secondary); transition: border-color .18s, color .18s, background .18s; }
 .toggle svg { transition: transform .2s; }
-.item[open] .toggle { color: #3b82f6; border-color: #3b82f64d; background: #3b82f60d; }
+.item[open] .toggle { color: #93c5fd; border-color: rgba(147, 197, 253, 0.42); background: rgba(59, 130, 246, 0.1); }
 .item[open] .toggle svg { transform: rotate(180deg); }
 .item[open] .number { color: #3b82f6; }
 .answer { padding: 0 66px 24px 62px; color: var(--text-secondary); font-size: 13px; line-height: 1.85; overflow-wrap: anywhere; }
@@ -48,8 +48,8 @@
 .support { display: flex; align-items: center; justify-content: space-between; gap: 28px; border-top: 1px solid var(--border-hover); margin-top: 40px; padding-top: 28px; }
 .support h3 { margin-top: 8px; font-family: "Space Grotesk", sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -.025em; }
 .support p { color: var(--text-secondary); font-size: 13px; line-height: 1.6; margin-top: 6px; }
-.support > a { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 48px; padding: 12px 20px; border-radius: 9px; border: 1px solid var(--border-hover); background: var(--bg-elevated); white-space: nowrap; font-size: 13px; transition: border-color .2s; }
-.support > a:hover { border-color: #3b82f6; }
+.support > a { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 46px; padding: 12px 20px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(10, 12, 18, 0.6); white-space: nowrap; font-size: 13px; transition: border-color .18s, background .18s; }
+.support > a:hover { border-color: rgba(147, 197, 253, 0.45); background: rgba(59, 130, 246, 0.08); }
 @media (max-width: 900px) {
     .intro { gap: 28px; }
     .layout { grid-template-columns: 220px minmax(0, 1fr); gap: 20px; }
@@ -69,4 +69,40 @@
 }
 @media (prefers-reduced-motion: reduce) {
     .section *, .section *::before, .section *::after { transition: none; }
+}
+
+:global(html[data-theme="light"]) .searchBox,
+:global(html[data-theme="light"]) .panel,
+:global(html[data-theme="light"]) .support > a {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(17, 17, 19, 0.1);
+}
+
+:global(html[data-theme="light"]) .panelHeader {
+    background: rgba(17, 17, 19, 0.025);
+    border-bottom-color: rgba(17, 17, 19, 0.08);
+}
+
+:global(html[data-theme="light"]) .item + .item {
+    border-top-color: rgba(17, 17, 19, 0.08);
+}
+
+:global(html[data-theme="light"]) .question:hover,
+:global(html[data-theme="light"]) .topic:hover {
+    background: rgba(17, 17, 19, 0.03);
+}
+
+:global(html[data-theme="light"]) .topic[aria-pressed="true"] {
+    background: rgba(37, 99, 235, 0.06);
+    border-color: rgba(37, 99, 235, 0.3);
+}
+
+:global(html[data-theme="light"]) .toggle {
+    border-color: rgba(17, 17, 19, 0.16);
+}
+
+:global(html[data-theme="light"]) .item[open] .toggle {
+    color: #2563eb;
+    border-color: rgba(37, 99, 235, 0.4);
+    background: rgba(37, 99, 235, 0.06);
 }

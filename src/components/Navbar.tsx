@@ -49,22 +49,12 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [time, setTime] = useState("--:--");
-  const [date, setDate] = useState("—");
   const moreRef = useRef<HTMLDivElement>(null);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
 
   useEffect(() => {
-    const updateClock = () => {
-      const d = new Date();
-      setTime(d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).toLowerCase());
-      setDate(d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }));
-    };
-    updateClock();
-    const clockTimer = window.setInterval(updateClock, 15000);
-
     const onScroll = () => setScrolled(window.scrollY > 30);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -89,7 +79,6 @@ export default function Navbar() {
     document.addEventListener("keydown", onKeyDown);
 
     return () => {
-      window.clearInterval(clockTimer);
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
@@ -161,13 +150,6 @@ export default function Navbar() {
         >
           <Search className="w-4 h-4" />
         </button>
-        <div className="cvh-nav-clock">
-          <span className="muted">Local time</span>
-          <b>{time}</b>
-          <span className="sep" />
-          <span>{date}</span>
-        </div>
-
         <a
           className="cvh-icon-btn"
           href={LINKS.GITHUB_ORG}

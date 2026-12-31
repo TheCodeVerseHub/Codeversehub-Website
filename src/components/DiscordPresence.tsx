@@ -7,7 +7,7 @@ interface WidgetData {
   online: number;
 }
 
-/** Small live pill showing how many members are online in Discord. */
+/** Minimal live readout showing how many members are online in Discord. */
 export default function DiscordPresence({ className = "" }: { className?: string }) {
   const [data, setData] = useState<WidgetData | null>(null);
 
@@ -34,12 +34,11 @@ export default function DiscordPresence({ className = "" }: { className?: string
       rel="noopener noreferrer"
       className={`cvh-presence ${className}`}
     >
-      <span className="cvh-presence-dot" aria-hidden="true" />
-      <span>
-        <b>{data.online.toLocaleString()}</b> online now
+      <span className="tabular-nums">
+        <b>{data.online.toLocaleString()}</b> online now on Discord
       </span>
-      <span className="cvh-presence-sep" aria-hidden="true" />
-      <span className="cvh-presence-link">Join the Discord →</span>
+      <span aria-hidden="true" className="cvh-presence-sep">·</span>
+      <span className="cvh-presence-link">Join server</span>
     </a>
   );
 }

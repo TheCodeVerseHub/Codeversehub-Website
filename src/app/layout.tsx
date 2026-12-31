@@ -6,6 +6,7 @@ import LoadingScreen from "@/components/LoadingScreen";
 import SiteBackground from "@/components/SiteBackground";
 import CommandPalette from "@/components/CommandPalette";
 import Analytics from "@/components/Analytics";
+import { LINKS } from "@/lib/constants";
 
 const geist = localGeist({
   src: "../../public/fonts/GeistVF.woff2",
@@ -95,8 +96,7 @@ const jetbrainsMono = localFont({
   variable: "--font-mono",
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://thecodeversehub.tech";
+const siteUrl = LINKS.SITE_URL;
 const siteName = "The CodeVerse Hub";
 const siteDescription =
   "A developer community that builds real open-source software, hosts community activities, and ships Discord bots, Linux distros, developer tools, and more.";

@@ -2,8 +2,9 @@ import fs from "fs";
 import path from "path";
 import type { MetadataRoute } from "next";
 import { getCaseStudies } from "@/lib/case-studies";
+import { LINKS } from "@/lib/constants";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://thecodeversehub.tech";
+const siteUrl = LINKS.SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
