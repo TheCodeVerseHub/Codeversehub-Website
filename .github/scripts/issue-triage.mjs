@@ -121,7 +121,7 @@ export function desiredStatus({ action, state, labels = [], assignees = [], link
 
 function warnNoProjectToken() {
   console.log(
-    "::warning::PROJECT_TOKEN secret is not set; skipping Projects v2 update. Add a classic PAT with repo + project scopes (or a fine-grained token with Issues read/write and Projects read/write).",
+    "::warning::No GitHub App token or PROJECT_TOKEN secret is available; skipping Projects v2 update. Add APP_CLIENT_ID and APP_PRIVATE_KEY secrets for a GitHub App with Issues read/write and Organization Projects read/write.",
   );
 }
 

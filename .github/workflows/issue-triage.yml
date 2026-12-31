@@ -36,6 +36,8 @@ concurrency:
 jobs:
   triage:
     runs-on: ubuntu-latest
+    env:
+      HAS_APP_CREDENTIALS: ${{ secrets.APP_CLIENT_ID != '' && secrets.APP_PRIVATE_KEY != '' }}
     steps:
       - name: Check out automation scripts from the default branch
         uses: actions/checkout@v4
@@ -44,13 +46,23 @@ jobs:
           sparse-checkout: .github/scripts
           persist-credentials: false
 
+      - name: Create GitHub App token
+        id: app-token
+        if: env.HAS_APP_CREDENTIALS == 'true'
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-issues: write
+          permission-pull-requests: read
+          permission-organization-projects: write
+
       - name: Triage issue and sync project status
         env:
           GH_TOKEN: ${{ github.token }}
-          # Add a PROJECT_TOKEN secret with access to the Projects v2 board:
-          # classic PAT: repo + project scopes
-          # fine-grained PAT: Issues read/write + Projects read/write (org project if applicable)
-          PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+          # GitHub App installation token (preferred), or fallback PROJECT_TOKEN PAT secret.
+          # App secrets: APP_CLIENT_ID (the App's Client ID) and APP_PRIVATE_KEY.
+          PROJECT_TOKEN: ${{ steps.app-token.outputs.token || secrets.PROJECT_TOKEN }}
           # Optional repository variables; auto-discovery is used when unset.
           PROJECT_OWNER: ${{ vars.PROJECT_OWNER }}
           PROJECT_NUMBER: ${{ vars.PROJECT_NUMBER }}
