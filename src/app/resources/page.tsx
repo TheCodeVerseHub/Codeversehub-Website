@@ -157,7 +157,7 @@ const badgeStyles: Record<
   Community: { icon: Users, className: "border-white/10 text-text-secondary" },
   Interactive: {
     icon: MousePointerClick,
-    className: "border-[#3b82f6]/40 text-[#3b82f6]",
+    className: "border-[#10b981]/35 text-[#34d399]",
   },
   "Video Course": { icon: PlayCircle, className: "border-white/10 text-text-secondary" },
   Documentation: {
@@ -425,7 +425,7 @@ export default function ResourcesPage() {
                         : "text-text-secondary hover:text-white hover:bg-white/[0.03] border border-transparent"
                     }`}
                   >
-                    <span className="w-8 h-8 flex items-center justify-center border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] text-[#3b82f6]">
+                    <span className="w-8 h-8 flex items-center justify-center border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] text-[#10b981]">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <span className="font-medium text-sm">
@@ -476,7 +476,7 @@ export default function ResourcesPage() {
                       return (
                         <section key={catId}>
                           <h3 className="text-lg font-semibold text-text-secondary mb-4 flex items-center gap-2">
-                            <span className="w-8 h-8 flex items-center justify-center border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] text-[#3b82f6]">
+                            <span className="w-8 h-8 flex items-center justify-center border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] text-[#10b981]">
                               <Icon className="w-4 h-4" aria-hidden="true" />
                             </span>
                             {items[0].categoryLabel}
@@ -527,7 +527,7 @@ export default function ResourcesPage() {
               <>
                 <div className="mb-8 p-6 border border-[#1a1a1a] bg-[rgba(255,255,255,0.02)]">
                   <div className="flex items-center gap-3 mb-2">
-                    <span className="w-10 h-10 flex items-center justify-center border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] text-[#3b82f6]">
+                    <span className="w-10 h-10 flex items-center justify-center border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] text-[#10b981]">
                       <ActiveIcon className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <h2 className="text-2xl font-bold text-white tracking-tight">

@@ -47,3 +47,4 @@ fix_all_issues.sh
 fix_sections.py
 graphify*/
 audit.md
+.aistudio/

@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import LoadingScreen from "@/components/LoadingScreen";
 import SiteBackground from "@/components/SiteBackground";
+import CinemaDirector from "@/components/CinemaDirector";
 import CommandPalette from "@/components/CommandPalette";
 import Analytics from "@/components/Analytics";
 import { LINKS } from "@/lib/constants";
@@ -167,7 +168,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#050505",
+  themeColor: "#0a0b0e",
 };
 
 export default function RootLayout({
@@ -222,6 +223,7 @@ export default function RootLayout({
         />
 
         <SiteBackground />
+        <CinemaDirector />
         <LoadingScreen />
         <CommandPalette />
         <Analytics />

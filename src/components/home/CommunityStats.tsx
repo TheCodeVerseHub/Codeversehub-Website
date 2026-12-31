@@ -129,7 +129,7 @@ export default function CommunityStats() {
               : "Community numbers and GitHub stats that load automatically."}
           </p>
           {live && (
-            <p className="mt-3 text-[0.7rem] font-mono text-[#93c5fd] tracking-wider tabular-nums">
+            <p className="mt-3 text-[0.7rem] font-mono text-[#34d399] tracking-wider tabular-nums">
               Updated{" "}
               {snapshot?.fetchedAt
                 ? new Date(snapshot.fetchedAt).toLocaleTimeString()
@@ -153,7 +153,7 @@ export default function CommunityStats() {
                 <CountUp
                   value={value}
                   className={`font-heading text-4xl sm:text-5xl md:text-6xl font-bold tracking-tighter leading-none ${
-                    stat.key === "members" ? "text-[#3b82f6]" : "text-white"
+                    stat.key === "members" ? "text-[#10b981]" : "text-[#f4f4f5]"
                   }`}
                 />
                 <span className="block mt-3 text-[0.6875rem] text-text-muted uppercase tracking-[0.12em] font-medium font-mono">

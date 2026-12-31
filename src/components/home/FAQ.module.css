@@ -6,7 +6,7 @@
 .searchArea { padding-bottom: 4px; min-width: 0; }
 .searchLabel { display: block; font-size: 13px; font-weight: 500; margin-bottom: 12px; }
 .searchBox { display: flex; align-items: center; gap: 12px; padding: 0 16px; min-height: 52px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 4px; background: rgba(10, 12, 18, 0.62); backdrop-filter: blur(10px); color: var(--text-muted); transition: border-color .2s, box-shadow .2s; }
-.searchBox:focus-within { border-color: rgba(147, 197, 253, 0.5); box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.18); }
+.searchBox:focus-within { border-color: rgba(16, 185, 129, 0.55); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.18); }
 .searchBox > svg { flex-shrink: 0; }
 .searchBox input { width: 100%; min-width: 0; padding-block: 16px; color: var(--text-primary); background: transparent; font-size: 16px; outline: none; }
 .searchBox input::placeholder { color: var(--text-muted); font-size: 13px; }
@@ -19,9 +19,9 @@
 .topicList { display: flex; flex-direction: column; gap: 4px; }
 .topic { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 13px 12px; min-height: 46px; border: 1px solid transparent; border-radius: 4px; font-size: 13px; line-height: 1.4; text-align: left; color: var(--text-secondary); cursor: pointer; transition: background .18s, border-color .18s, color .18s; }
 .topic:hover { background: rgba(255, 255, 255, 0.04); color: var(--text-primary); }
-.topic[aria-pressed="true"] { color: var(--text-primary); background: rgba(59, 130, 246, 0.08); border-color: rgba(147, 197, 253, 0.3); }
+.topic[aria-pressed="true"] { color: var(--text-primary); background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.34); }
 .count { font: 10px "JetBrains Mono", monospace; color: var(--text-muted); }
-.topic[aria-pressed="true"] .count { color: #3b82f6; }
+.topic[aria-pressed="true"] .count { color: #34d399; }
 .guideLink { display: flex; align-items: center; gap: 8px; padding: 20px 12px; margin-top: 14px; border-top: 1px solid var(--border-hover); font-size: 12px; color: var(--text-secondary); }
 .guideLink:hover { color: var(--text-primary); }
 .panel { min-width: 0; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 4px; overflow: hidden; background: rgba(10, 12, 18, 0.62); backdrop-filter: blur(10px); }
@@ -32,16 +32,16 @@
 .question { display: grid; grid-template-columns: 24px minmax(0, 1fr) 28px; align-items: start; gap: 14px; padding: 20px 24px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 500; line-height: 1.6; }
 .question::-webkit-details-marker { display: none; }
 .question:hover { background: rgba(255, 255, 255, 0.03); }
-.question:focus-visible { outline: 1px solid #93c5fd; outline-offset: -2px; border-radius: 2px; }
+.question:focus-visible { outline: 1px solid #34d399; outline-offset: -2px; border-radius: 2px; }
 .number { color: var(--text-muted); font: 10px/2.3 "JetBrains Mono", monospace; }
 .toggle { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 4px; color: var(--text-secondary); transition: border-color .18s, color .18s, background .18s; }
 .toggle svg { transition: transform .2s; }
-.item[open] .toggle { color: #93c5fd; border-color: rgba(147, 197, 253, 0.42); background: rgba(59, 130, 246, 0.1); }
+.item[open] .toggle { color: #34d399; border-color: rgba(16, 185, 129, 0.48); background: rgba(16, 185, 129, 0.1); }
 .item[open] .toggle svg { transform: rotate(180deg); }
-.item[open] .number { color: #3b82f6; }
+.item[open] .number { color: #10b981; }
 .answer { padding: 0 66px 24px 62px; color: var(--text-secondary); font-size: 13px; line-height: 1.85; overflow-wrap: anywhere; }
 .answer p { white-space: pre-line; }
-.resultTopic { display: block; color: #3b82f6; font-size: 10px; margin-bottom: 4px; }
+.resultTopic { display: block; color: #34d399; font-size: 10px; margin-bottom: 4px; }
 .empty { display: grid; justify-items: center; text-align: center; gap: 16px; padding: 48px 24px; color: var(--text-secondary); }
 .empty h4 { color: var(--text-primary); font-size: 18px; font-weight: 500; }
 .empty p { font-size: 13px; line-height: 1.7; }
@@ -49,7 +49,7 @@
 .support h3 { margin-top: 8px; font-family: "Space Grotesk", sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -.025em; }
 .support p { color: var(--text-secondary); font-size: 13px; line-height: 1.6; margin-top: 6px; }
 .support > a { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 46px; padding: 12px 20px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(10, 12, 18, 0.6); white-space: nowrap; font-size: 13px; transition: border-color .18s, background .18s; }
-.support > a:hover { border-color: rgba(147, 197, 253, 0.45); background: rgba(59, 130, 246, 0.08); }
+.support > a:hover { border-color: rgba(16, 185, 129, 0.48); background: rgba(16, 185, 129, 0.08); }
 @media (max-width: 900px) {
     .intro { gap: 28px; }
     .layout { grid-template-columns: 220px minmax(0, 1fr); gap: 20px; }
@@ -59,7 +59,7 @@
     .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .topicList { flex-direction: row; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
     .topic { flex-shrink: 0; scroll-snap-align: start; border-color: var(--border-hover); padding: 12px 14px; }
-    .topic[aria-pressed="true"] { border-color: #3b82f680; }
+    .topic[aria-pressed="true"] { border-color: rgba(16, 185, 129, 0.55); }
     .guideLink { display: none; }
     .eyebrow { padding: 0; margin-bottom: 12px; }
     .panelHeader { padding: 18px 16px; }
@@ -93,8 +93,8 @@
 }
 
 :global(html[data-theme="light"]) .topic[aria-pressed="true"] {
-    background: rgba(37, 99, 235, 0.06);
-    border-color: rgba(37, 99, 235, 0.3);
+    background: rgba(16, 185, 129, 0.08);
+    border-color: rgba(16, 185, 129, 0.35);
 }
 
 :global(html[data-theme="light"]) .toggle {
@@ -102,7 +102,7 @@
 }
 
 :global(html[data-theme="light"]) .item[open] .toggle {
-    color: #2563eb;
-    border-color: rgba(37, 99, 235, 0.4);
-    background: rgba(37, 99, 235, 0.06);
+    color: #047857;
+    border-color: rgba(16, 185, 129, 0.45);
+    background: rgba(16, 185, 129, 0.08);
 }

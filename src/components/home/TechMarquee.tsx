@@ -87,7 +87,7 @@ export default function TechMarquee() {
     <section className="section-spacing overflow-hidden">
       <div className="section-container mb-12 text-left">
         <h2 className="heading-lg text-3xl sm:text-4xl md:text-5xl mb-4 text-white">
-          Pick your <span className="text-[#3b82f6]">stack</span>
+          Pick your <span className="text-[#10b981]">stack</span>
         </h2>
         <p className="text-text-secondary text-base md:text-lg leading-relaxed">
           Python, Rust, Go, TypeScript. Whatever you build in, you will find

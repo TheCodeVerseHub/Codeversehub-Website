@@ -141,9 +141,9 @@ function repoDifficulty(repo: Repo): Difficulty {
 }
 
 const difficultyColor: Record<Difficulty, string> = {
-  Beginner: "text-green-400/90 border-green-400/20 bg-green-400/[0.06]",
-  Intermediate: "text-amber-400/90 border-amber-400/20 bg-amber-400/[0.06]",
-  Advanced: "text-red-400/90 border-red-400/20 bg-red-400/[0.06]",
+  Beginner: "text-[#34d399] border-[#10b981]/25 bg-[#10b981]/[0.06]",
+  Intermediate: "text-[#e4e4e7] border-white/15 bg-white/[0.04]",
+  Advanced: "text-[#a1a1aa] border-white/15 bg-white/[0.03]",
   "All levels": "text-text-secondary border-white/10 bg-white/[0.04]",
 };
 
@@ -255,7 +255,7 @@ function RepoCard({ repo }: { repo: Repo }) {
           href={LINKS.DISCORD}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-[0.75rem] text-text-muted hover:text-[#3b82f6] transition-colors duration-150"
+          className="inline-flex items-center gap-1.5 text-[0.75rem] text-text-muted hover:text-[#34d399] transition-colors duration-150"
         >
           <MessageCircle className="w-3.5 h-3.5" />
           Discuss on Discord
@@ -327,7 +327,7 @@ export default function FeaturedProjects() {
             return (
               <div key={cat.title} className="card p-6 group text-center">
                 <div className="w-10 h-10 flex items-center justify-center mx-auto mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] transition-all duration-300 group-hover:scale-110">
-                  <Icon className="w-5 h-5 text-[#3b82f6]" />
+                  <Icon className="w-5 h-5 text-[#10b981]" />
                 </div>
                 <h3 className="font-heading text-sm font-semibold text-white mb-2">
                   {cat.title}

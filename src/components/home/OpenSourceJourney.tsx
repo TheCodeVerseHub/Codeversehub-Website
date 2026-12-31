@@ -103,11 +103,11 @@ function FlowCard({
   return (
     <div className="cvh-flow-card card p-5 group">
       <div className="flex items-center gap-3 mb-3">
-        <span className="h-10 w-10 shrink-0 flex items-center justify-center border border-[#1a1a1a] bg-[#090909] font-mono text-[0.625rem] text-[#3b82f6]">
+        <span className="h-10 w-10 shrink-0 flex items-center justify-center border border-white/[0.1] bg-[#0e1015] font-mono text-[0.625rem] text-[#34d399]">
           {String(index + 1).padStart(2, "0")}
         </span>
-        <div className="w-8 h-8 flex items-center justify-center border border-[#1a1a1a] bg-[rgba(255,255,255,0.03)] transition-all duration-300 group-hover:scale-110">
-          <Icon className="w-4 h-4 text-[#3b82f6]" />
+        <div className="w-8 h-8 flex items-center justify-center border border-white/[0.1] bg-[rgba(255,255,255,0.03)] transition-all duration-300 group-hover:scale-110">
+          <Icon className="w-4 h-4 text-[#10b981]" />
         </div>
         <h3 className="font-heading text-sm font-semibold text-white">
           {step.title}
@@ -214,7 +214,7 @@ export default function OpenSourceJourney() {
                     className="card p-6 group text-center"
                   >
                     <div className="w-10 h-10 flex items-center justify-center mx-auto mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] transition-all duration-300 group-hover:scale-110">
-                      <Icon className="w-5 h-5 text-[#3b82f6]" />
+                      <Icon className="w-5 h-5 text-[#10b981]" />
                     </div>
                     <h3 className="font-heading text-sm font-semibold text-white mb-2">
                       {principle.title}

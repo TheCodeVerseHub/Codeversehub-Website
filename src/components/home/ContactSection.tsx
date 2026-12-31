@@ -75,7 +75,7 @@ function validateForm(data: {
 }
 
 const inputClasses =
-  "w-full px-3.5 py-2.5 rounded-[4px] bg-[rgba(255,255,255,0.03)] border border-white/10 text-white text-sm placeholder-[#666666] focus:border-[#93c5fd]/55 focus:ring-1 focus:ring-[#3b82f6]/25 outline-none transition-all duration-150";
+  "w-full px-3.5 py-2.5 rounded-[4px] bg-[rgba(255,255,255,0.03)] border border-white/10 text-white text-sm placeholder-[#666666] focus:border-[#10b981]/55 focus:ring-1 focus:ring-[#10b981]/25 outline-none transition-all duration-150";
 
 const inputErrorClasses =
   "w-full px-3.5 py-2.5 rounded-[4px] bg-[rgba(255,255,255,0.03)] border border-red-500/45 text-white text-sm placeholder-[#666666] focus:border-red-500/60 focus:ring-1 focus:ring-red-500/25 outline-none transition-all duration-150";
@@ -159,7 +159,7 @@ export default function ContactSection() {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="mt-5 text-sm text-[#3b82f6] hover:text-[#67e8f9] transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
+                      className="mt-5 text-sm text-[#10b981] hover:text-[#34d399] transition-colors duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
                     >
                       Send another message
                     </button>

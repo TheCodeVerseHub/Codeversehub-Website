@@ -142,7 +142,7 @@ export default function BanAppealPage() {
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 md:px-6 pt-28 md:pt-32 pb-16 md:pb-20">
         <header className="text-center mb-10">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
-            Ban <span className="text-[#3b82f6]">Appeal</span>
+            Ban <span className="text-[#10b981]">Appeal</span>
           </h1>
           <p className="mt-4 text-text-secondary max-w-2xl mx-auto">
             Fill out the form below. After you submit, it will be sent to our

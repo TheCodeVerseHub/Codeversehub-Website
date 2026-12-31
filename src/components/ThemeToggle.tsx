@@ -2,12 +2,20 @@
 
 import { Moon, Sun } from "lucide-react";
 import { setTheme, useTheme } from "@/lib/theme";
+import { soundEngine } from "@/lib/sound-engine";
 
 export default function ThemeToggle() {
   const theme = useTheme();
 
-  const toggle = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
+  const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const next = theme === "dark" ? "light" : "dark";
+    const rect = event.currentTarget.getBoundingClientRect();
+    const origin = {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    };
+    soundEngine.playThemeSwitch(next === "dark");
+    setTheme(next, origin);
   };
 
   return (

@@ -33,7 +33,7 @@ export function createOgImage() {
           justifyContent: "space-between",
           padding: "72px",
           background:
-            "radial-gradient(circle at 15% 20%, rgba(59,130,246,0.30), transparent 45%), radial-gradient(circle at 85% 85%, rgba(59,130,246,0.16), transparent 50%), #050505",
+            "radial-gradient(circle at 15% 20%, rgba(16,185,129,0.22), transparent 45%), radial-gradient(circle at 85% 85%, rgba(16,185,129,0.12), transparent 50%), #0a0b0e",
           color: "#fefefe",
           fontFamily: "sans-serif",
         }}
@@ -71,7 +71,7 @@ export function createOgImage() {
               fontWeight: 800,
               letterSpacing: "-0.04em",
               lineHeight: 1.02,
-              color: "#3b82f6",
+              color: "#10b981",
             }}
           >
             Together.

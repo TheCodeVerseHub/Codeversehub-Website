@@ -16,18 +16,18 @@ export const metadata: Metadata = {
 };
 
 const languageColors: Record<string, string> = {
-  Python: "#3572A5",
-  TypeScript: "#3178C6",
-  JavaScript: "#F7DF1E",
-  Rust: "#DEA584",
-  Go: "#00ADD8",
-  CSS: "#563D7C",
-  Lua: "#000080",
-  HTML: "#E34F26",
-  Shell: "#89E051",
-  C: "#555555",
-  "C++": "#f34b7d",
-  Java: "#b07219",
+  Python: "#10b981",
+  TypeScript: "#e4e4e7",
+  JavaScript: "#a1a1aa",
+  Rust: "#34d399",
+  Go: "#d4d4d8",
+  CSS: "#71717a",
+  Lua: "#059669",
+  HTML: "#52525b",
+  Shell: "#10b981",
+  C: "#71717a",
+  "C++": "#a1a1aa",
+  Java: "#52525b",
 };
 
 const monthKey = (date: string) => date.slice(0, 7);
@@ -64,7 +64,7 @@ function Bars({
               className="h-full"
               style={{
                 width: `${Math.max(4, Math.round((row.value / max) * 100))}%`,
-                backgroundColor: colorFor ? colorFor(row.label) : "#3b82f6",
+                backgroundColor: colorFor ? colorFor(row.label) : "#10b981",
               }}
             />
           </div>
@@ -181,7 +181,7 @@ export default async function StatsPage() {
                     const Icon = item.icon;
                     return (
                       <div key={item.label} className="card p-5 text-center">
-                        <Icon className="w-4 h-4 text-[#3b82f6] mx-auto mb-3" />
+                        <Icon className="w-4 h-4 text-[#10b981] mx-auto mb-3" />
                         <p className="font-heading text-2xl md:text-3xl font-bold text-white tracking-tight leading-none">
                           {item.value}
                         </p>
@@ -214,7 +214,7 @@ export default async function StatsPage() {
                     {languageRows.length > 0 ? (
                       <Bars
                         rows={languageRows}
-                        colorFor={(label) => languageColors[label] || "#3b82f6"}
+                        colorFor={(label) => languageColors[label] || "#10b981"}
                       />
                     ) : (
                       <p className="text-sm text-text-muted">

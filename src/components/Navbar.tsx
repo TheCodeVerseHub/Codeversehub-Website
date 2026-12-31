@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Github, Search } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
+import SoundToggle from "@/components/SoundToggle";
 import { LINKS } from "@/lib/constants";
 
 /* The reference design's link labels, mapped onto the existing site's routes. */
@@ -170,6 +171,7 @@ export default function Navbar() {
         >
           <DiscordIcon className="w-4 h-4" />
         </a>
+        <SoundToggle variant="icon" />
         <ThemeToggle />
       </div>
 

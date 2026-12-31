@@ -32,7 +32,7 @@ function TestimonialCard({ t }: { t: TestimonialEntry }) {
   return (
     <figure className="card testimonial-card relative p-6 md:p-8 flex flex-col h-full overflow-hidden">
       <Quote
-        className="w-16 h-16 absolute top-5 right-5 text-[#3b82f6]/10 pointer-events-none"
+        className="w-16 h-16 absolute top-5 right-5 text-[#10b981]/12 pointer-events-none"
         aria-hidden="true"
       />
 
@@ -71,7 +71,7 @@ function TestimonialCard({ t }: { t: TestimonialEntry }) {
           type="button"
           onClick={() => setExpanded((value) => !value)}
           aria-expanded={expanded}
-          className="relative mt-3 self-start text-[0.75rem] font-mono uppercase tracking-wider text-[#3b82f6] hover:text-white transition-colors duration-150"
+          className="relative mt-3 self-start text-[0.75rem] font-mono uppercase tracking-wider text-[#34d399] hover:text-white transition-colors duration-150"
         >
           {expanded ? "Show less" : "Show more"}
         </button>

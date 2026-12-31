@@ -44,7 +44,7 @@ export default function PagesIndex() {
                     {description}
                   </span>
                 </span>
-                <ArrowRight className="w-4 h-4 mt-1.5 shrink-0 text-white/25 group-hover:text-[#3b82f6] group-hover:translate-x-0.5 transition-all duration-150" />
+                <ArrowRight className="w-4 h-4 mt-1.5 shrink-0 text-white/25 group-hover:text-[#34d399] group-hover:translate-x-0.5 transition-all duration-150" />
               </Link>
             </li>
           ))}

@@ -114,7 +114,7 @@ export default function PartnershipPage() {
                         />
                       ) : (
                         <div className="w-12 h-12 flex items-center justify-center mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.03)]">
-                          <Handshake className="w-5 h-5 text-[#3b82f6]" />
+                          <Handshake className="w-5 h-5 text-[#10b981]" />
                         </div>
                       )}
                       <h3 className="font-heading text-sm font-semibold text-white mb-1.5 flex items-center gap-1.5">

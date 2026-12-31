@@ -8,7 +8,7 @@ const FORMSPREE_FORM_ID =
   process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID || "mdkvwgln";
 
 const inputClasses =
-  "w-full px-3.5 py-2.5 bg-[rgba(255,255,255,0.04)] border border-[#1a1a1a] text-white text-sm placeholder-[#666666] focus:border-[#3b82f6]/50 focus:ring-1 focus:ring-[#3b82f6]/30 outline-none transition-all duration-150";
+  "w-full px-3.5 py-2.5 rounded-[4px] bg-[rgba(255,255,255,0.04)] border border-white/10 text-white text-sm placeholder-[#666666] focus:border-[#10b981]/55 focus:ring-1 focus:ring-[#10b981]/25 outline-none transition-all duration-150";
 
 export default function TestimonialForm() {
   const [state, handleSubmit] = useForm(FORMSPREE_FORM_ID);

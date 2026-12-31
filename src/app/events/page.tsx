@@ -62,7 +62,7 @@ function EventCard({ event }: { event: CommunityEvent }) {
   return (
     <article className="card p-6 flex flex-col">
       <div className="flex flex-wrap items-center gap-2 mb-3">
-        <span className="text-[0.625rem] font-mono uppercase tracking-widest text-[#3b82f6] border border-[#3b82f6]/30 px-2 py-0.5">
+        <span className="text-[0.625rem] font-mono uppercase tracking-widest text-[#34d399] border border-[#10b981]/30 px-2 py-0.5">
           {event.kind}
         </span>
         <span className="text-[0.75rem] font-mono text-text-muted">
@@ -82,7 +82,7 @@ function EventCard({ event }: { event: CommunityEvent }) {
             href={event.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[0.75rem] text-white hover:text-[#3b82f6] transition-colors duration-150"
+            className="inline-flex items-center gap-1.5 text-[0.75rem] text-white hover:text-[#34d399] transition-colors duration-150"
           >
             Join session <ExternalLink className="w-3 h-3" />
           </a>
@@ -173,7 +173,7 @@ export default function EventsPage() {
                   return (
                     <div key={item.title} className="card p-6">
                       <div className="w-10 h-10 flex items-center justify-center mb-4 border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)]">
-                        <Icon className="w-5 h-5 text-[#3b82f6]" />
+                        <Icon className="w-5 h-5 text-[#10b981]" />
                       </div>
                       <h3 className="font-heading text-sm font-semibold text-white mb-2">
                         {item.title}

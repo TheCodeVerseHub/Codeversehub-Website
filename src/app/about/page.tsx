@@ -90,7 +90,7 @@ export default async function AboutPage() {
         <section className="mb-20 text-center max-w-2xl mx-auto">
           <h1 className="heading-xl text-4xl md:text-5xl text-white mb-6 tracking-tight">
             We build open-source software.{" "}
-            <span className="text-[#3b82f6]">Together.</span>
+            <span className="text-[#10b981]">Together.</span>
           </h1>
           <p className="text-text-secondary text-base md:text-lg leading-relaxed">
             The CodeVerse Hub is an open-source developer community, not just a
@@ -140,7 +140,7 @@ export default async function AboutPage() {
               return (
                 <div key={p.title} className="cvh-card p-6 group">
                   <div className="w-10 h-10 flex items-center justify-center mb-3.5 border border-[#1a1a1a] bg-[rgba(255,255,255,0.04)] transition-all duration-300 group-hover:scale-110">
-                    <Icon className="w-5 h-5 text-[#3b82f6]" />
+                    <Icon className="w-5 h-5 text-[#10b981]" />
                   </div>
                   <h3 className="text-white font-semibold mb-1.5">{p.title}</h3>
                   <p className="text-text-secondary text-sm leading-relaxed">
@@ -169,7 +169,7 @@ export default async function AboutPage() {
                   {step}
                 </span>
                 {i < journey.length - 1 && (
-                  <ArrowRight className="w-3.5 h-3.5 text-[#3b82f6]/60" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#10b981]/70" />
                 )}
               </div>
             ))}
@@ -213,7 +213,7 @@ export default async function AboutPage() {
         {/* Vision */}
         <section className="cvh-card p-8 md:p-10">
           <div className="w-11 h-11 rounded-lg bg-[rgba(255,255,255,0.06)] flex items-center justify-center mb-4">
-            <Eye className="w-5 h-5 text-[#3b82f6]" />
+            <Eye className="w-5 h-5 text-[#10b981]" />
           </div>
           <h2 className="text-xl font-bold text-white mb-3">
             The long-term vision

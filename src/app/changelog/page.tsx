@@ -59,7 +59,7 @@ export default function ChangelogPage() {
                   className="relative pl-8 pb-12 border-l border-[#1a1a1a] last:pb-0"
                 >
                   <span
-                    className="absolute left-0 top-1.5 w-2 h-2 -translate-x-1/2 rounded-full bg-[#3b82f6]"
+                    className="absolute left-0 top-1.5 w-2 h-2 -translate-x-1/2 rounded-full bg-[#10b981]"
                     aria-hidden="true"
                   />
                   <p className="text-[0.6875rem] font-mono uppercase tracking-widest text-text-muted mb-2">
@@ -77,7 +77,7 @@ export default function ChangelogPage() {
                         key={item}
                         className="flex gap-2.5 text-[0.8125rem] text-text-secondary leading-relaxed"
                       >
-                        <span className="text-[#3b82f6] mt-0.5" aria-hidden="true">
+                        <span className="text-[#10b981] mt-0.5" aria-hidden="true">
                           +
                         </span>
                         <span>{item}</span>

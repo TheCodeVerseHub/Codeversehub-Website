@@ -72,10 +72,10 @@ function Section({
   return (
     <section className="mb-16 md:mb-20" aria-labelledby={`section-${number}`}>
       <div className="flex items-center gap-3 mb-6">
-        <span className="font-mono text-[0.6875rem] text-[#3b82f6] tracking-wider">
+        <span className="font-mono text-[0.6875rem] text-[#34d399] tracking-wider">
           {number}
         </span>
-        <span className="w-8 h-px bg-[#3b82f6]/40" />
+        <span className="w-8 h-px bg-[#10b981]/40" />
         <div className="flex items-center gap-2 text-text-secondary">
           <span aria-hidden="true">{icon}</span>
           <h2
@@ -135,8 +135,8 @@ function ChallengePair({
       </div>
       <div className="px-5 py-4 border-t border-white/[0.05]">
         <div className="flex items-start gap-3">
-          <span className="flex h-6 w-6 items-center justify-center shrink-0 mt-0.5 border border-[#3b82f6]/25 bg-[#3b82f6]/[0.06]">
-            <Lightbulb className="w-3 h-3 text-[#3b82f6]" />
+          <span className="flex h-6 w-6 items-center justify-center shrink-0 mt-0.5 border border-[#10b981]/25 bg-[#10b981]/[0.06]">
+            <Lightbulb className="w-3 h-3 text-[#10b981]" />
           </span>
           <div>
             <p className="text-[0.625rem] font-mono text-text-muted tracking-wider uppercase mb-1">
@@ -297,7 +297,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <div className="space-y-3">
             {study.stages.map((stage) => (
               <div key={stage.title} className="cvh-card p-5">
-                <h3 className="font-mono text-[0.8125rem] font-semibold text-[#3b82f6] mb-1.5">
+                <h3 className="font-mono text-[0.8125rem] font-semibold text-[#34d399] mb-1.5">
                   {stage.title}
                 </h3>
                 <p className="text-[0.8125rem] text-text-secondary leading-relaxed">
@@ -341,7 +341,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 className="cvh-card p-5 flex items-start gap-4"
               >
                 <span className="flex h-8 w-8 items-center justify-center shrink-0 border border-white/[0.06] bg-[rgba(255,255,255,0.03)] mt-0.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#10b981]" />
                 </span>
                 <div>
                   <h3 className="font-mono text-[0.8125rem] font-semibold text-white mb-1">
@@ -431,7 +431,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <div className="space-y-3">
             {study.lessons.map((lesson, i) => (
               <div key={i} className="flex items-start gap-3">
-                <span className="font-mono text-[0.6875rem] text-[#3b82f6] mt-1 shrink-0">
+                <span className="font-mono text-[0.6875rem] text-[#34d399] mt-1 shrink-0">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <p className="text-[0.9375rem] text-text-secondary leading-relaxed">

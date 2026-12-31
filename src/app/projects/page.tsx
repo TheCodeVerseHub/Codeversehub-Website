@@ -160,7 +160,7 @@ function RepoCard({
         {study ? (
           <Link
             href={`/case-studies/${study.slug}`}
-            className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-[#3b82f6] hover:text-white transition-colors duration-150"
+            className="inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-[#34d399] hover:text-white transition-colors duration-150"
           >
             <FileText className="w-3.5 h-3.5" />
             Case Study

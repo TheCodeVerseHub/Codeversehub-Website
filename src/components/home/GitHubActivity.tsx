@@ -198,7 +198,7 @@ function FeedPanel({ feed }: { feed: Feed }) {
   return (
     <div className="border border-[#1a1a1a] bg-[#090909] flex flex-col min-h-[12rem]">
       <div className="flex items-center gap-2 px-4 py-2.5 border-b border-[#1a1a1a] bg-[rgba(255,255,255,0.02)]">
-        <Icon className="w-3.5 h-3.5 text-[#3b82f6]" />
+        <Icon className="w-3.5 h-3.5 text-[#10b981]" />
         <span className="text-[0.6875rem] font-mono text-text-secondary tracking-wider uppercase">
           {feed.label}
         </span>
@@ -226,7 +226,7 @@ function FeedPanel({ feed }: { feed: Feed }) {
                   {item.meta}
                 </p>
                 {item.sub && (
-                  <p className="text-[0.6875rem] text-[#3b82f6]/70 truncate">
+                  <p className="text-[0.6875rem] text-[#34d399]/80 truncate">
                     {item.sub}
                   </p>
                 )}
@@ -305,7 +305,7 @@ export default function GitHubActivity() {
               href="https://github.com/TheCodeVerseHub"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-auto inline-flex items-center gap-1.5 text-[0.6875rem] font-mono text-[#3b82f6] hover:text-white transition-colors duration-150"
+              className="ml-auto inline-flex items-center gap-1.5 text-[0.6875rem] font-mono text-[#34d399] hover:text-white transition-colors duration-150"
             >
               github.com/TheCodeVerseHub
               <ExternalLink className="w-3 h-3" />

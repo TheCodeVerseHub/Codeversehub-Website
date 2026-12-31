@@ -16,7 +16,7 @@ export function useSpotlight<T extends HTMLElement>() {
 export default function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(59, 130, 246, 0.14)",
+  spotlightColor = "rgba(255, 255, 255, 0.065)",
 }: {
   children: React.ReactNode;
   className?: string;

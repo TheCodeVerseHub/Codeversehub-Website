@@ -76,7 +76,7 @@ export default function CommunityPillars() {
               yoyo={true}
             />
             <br />
-            <span className="text-[#3b82f6]">for developers</span>
+            <span className="text-[#10b981]">for developers</span>
           </h2>
           <p className="text-text-muted text-base md:text-lg leading-relaxed">
             The CodeVerse Hub is an open-source developer community where people

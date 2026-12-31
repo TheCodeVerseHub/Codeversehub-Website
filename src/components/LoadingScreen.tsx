@@ -1,47 +1,42 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 interface Greeting {
   text: string;
+  language: string;
   lang: string;
-  code: string;
-  dir?: "rtl";
 }
 
-/* A world tour of "hello", from Apple's hello screen by way of the community. */
 const GREETINGS: Greeting[] = [
-  { text: "Hello", lang: "English", code: "EN" },
-  { text: "Bonjour", lang: "French", code: "FR" },
-  { text: "Hola", lang: "Spanish", code: "ES" },
-  { text: "Olá", lang: "Portuguese", code: "PT" },
-  { text: "Ciao", lang: "Italian", code: "IT" },
-  { text: "Hallo", lang: "German", code: "DE" },
-  { text: "Привет", lang: "Russian", code: "RU" },
-  { text: "Γεια σας", lang: "Greek", code: "EL" },
-  { text: "Merhaba", lang: "Turkish", code: "TR" },
-  { text: "नमस्ते", lang: "Hindi", code: "HI" },
-  { text: "こんにちは", lang: "Japanese", code: "JA" },
-  { text: "你好", lang: "Chinese", code: "ZH" },
-  { text: "안녕하세요", lang: "Korean", code: "KO" },
-  { text: "مرحبا", lang: "Arabic", code: "AR", dir: "rtl" },
-  { text: "שלום", lang: "Hebrew", code: "HE", dir: "rtl" },
-  { text: "Xin chào", lang: "Vietnamese", code: "VI" },
+  { text: "Hello", language: "English", lang: "en" },
+  { text: "नमस्ते", language: "Hindi", lang: "hi" },
+  { text: "こんにちは", language: "Japanese", lang: "ja" },
+  { text: "Hola", language: "Spanish", lang: "es" },
+  { text: "Bonjour", language: "French", lang: "fr" },
+  { text: "안녕하세요", language: "Korean", lang: "ko" },
+  { text: "Ciao", language: "Italian", lang: "it" },
+  { text: "Hallo", language: "German", lang: "de" },
+  { text: "你好", language: "Chinese", lang: "zh" },
+  { text: "مرحبا", language: "Arabic", lang: "ar" },
+  { text: "Olá", language: "Portuguese", lang: "pt" },
+  { text: "Привет", language: "Russian", lang: "ru" },
+  { text: "Γεια σου", language: "Greek", lang: "el" },
+  { text: "Merhaba", language: "Turkish", lang: "tr" },
+  { text: "Halló", language: "Icelandic", lang: "is" },
+  { text: "Habari", language: "Swahili", lang: "sw" },
 ];
 
-const GREETING_MS = 150;
-const WELCOME_HOLD_MS = 460;
+const FIRST_MS = 320;
+const STEP_MS = 140;
+const FINAL_HOLD_MS = 640;
 const EXIT_MS = 620;
-const TOTAL_MS = GREETINGS.length * GREETING_MS + WELCOME_HOLD_MS;
-
-type Stage = "greeting" | "welcome" | "leaving" | "hidden";
-
 const SEEN_KEY = "cvh-loader-seen";
+
+type Stage = "cycling" | "final" | "leaving" | "hidden";
 
 function shouldSkipIntro() {
   if (document.documentElement.dataset.loader === "skip") return true;
-  // Deep links like /#faq should jump straight to the section.
   if (window.location.hash.length > 1) return true;
   try {
     return sessionStorage.getItem(SEEN_KEY) === "1";
@@ -54,53 +49,53 @@ function markIntroSeen() {
   try {
     sessionStorage.setItem(SEEN_KEY, "1");
   } catch {
-    // Storage can be blocked; the intro simply plays again on the next load.
+    // Storage may be blocked.
   }
 }
 
 export default function LoadingScreen() {
-  const [stage, setStage] = useState<Stage>("greeting");
+  const [stage, setStage] = useState<Stage>("cycling");
   const [index, setIndex] = useState(0);
 
+  const totalDurationMs = useMemo(
+    () => FIRST_MS + (GREETINGS.length - 1) * STEP_MS + FINAL_HOLD_MS,
+    [],
+  );
+
   const skip = useCallback(() => {
-    setStage((current) => {
-      if (current === "hidden" || current === "leaving") return "hidden";
-      return "leaving";
-    });
+    setStage((current) =>
+      current === "hidden" || current === "leaving" ? current : "leaving",
+    );
   }, []);
 
-  // Cycle through the greetings, then hold on the welcome line.
   useEffect(() => {
-    if (stage !== "greeting") return;
+    if (stage !== "cycling") return;
 
-    if (shouldSkipIntro()) {
-      const id = window.setTimeout(() => setStage("hidden"), 0);
-      return () => window.clearTimeout(id);
-    }
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      index === 0 &&
+      (shouldSkipIntro() ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    ) {
       markIntroSeen();
       const id = window.setTimeout(() => setStage("hidden"), 0);
       return () => window.clearTimeout(id);
     }
 
-    let step = 0;
-    const id = window.setInterval(() => {
-      step += 1;
-      if (step >= GREETINGS.length) {
-        window.clearInterval(id);
-        setStage("welcome");
+    const delay = index === 0 ? FIRST_MS : STEP_MS;
+    const id = window.setTimeout(() => {
+      if (index < GREETINGS.length - 1) {
+        setIndex((i) => i + 1);
       } else {
-        setIndex(step);
+        setStage("final");
       }
-    }, GREETING_MS);
-    return () => window.clearInterval(id);
-  }, [stage]);
+    }, delay);
 
-  // Hold the final line, then slide the curtain up.
+    return () => window.clearTimeout(id);
+  }, [stage, index]);
+
   useEffect(() => {
-    if (stage !== "welcome") return;
-    const id = window.setTimeout(() => setStage("leaving"), WELCOME_HOLD_MS);
+    if (stage !== "final") return;
+    const id = window.setTimeout(() => setStage("leaving"), FINAL_HOLD_MS);
     return () => window.clearTimeout(id);
   }, [stage]);
 
@@ -121,80 +116,79 @@ export default function LoadingScreen() {
 
   if (stage === "hidden") return null;
 
-  const isWelcome = stage === "welcome" || stage === "leaving";
-  const current = GREETINGS[index];
-  const pad = (n: number) => String(n).padStart(2, "0");
+  const active = GREETINGS[index] ?? GREETINGS[0];
+  const isFinal = stage === "final" || stage === "leaving";
 
   return (
     <div
       className={`cvh-loader${stage === "leaving" ? " is-leaving" : ""}`}
-      onClick={skip}
+      role="status"
+      aria-label="Loading The CodeVerse Hub"
     >
-      <span className="sr-only" role="status">
-        Loading The CodeVerse Hub
-      </span>
-
       <div className="cvh-loader-grid" aria-hidden="true" />
       <div className="cvh-loader-glow" aria-hidden="true" />
 
-      <header className="cvh-loader-top" aria-hidden="true">
-        <div className="cvh-loader-brand">
-          <Image src="/logo.png" alt="" width={26} height={26} />
-          <span>CodeVerse Hub</span>
-        </div>
-        <span className="cvh-loader-cmd">
-          <i>$</i> say hello --all
+      <div className="cvh-loader-top">
+        <span className="cvh-loader-brand">
+          <img src="/logo.png" alt="" width={26} height={26} />
+          <span>The CodeVerse Hub</span>
         </span>
-      </header>
-
-      <div className="cvh-loader-center" aria-hidden="true">
-        {isWelcome ? (
-          <div key="welcome" className="cvh-loader-word-wrap">
-            <span className="cvh-loader-word is-final">Hello, developer.</span>
-            <span className="cvh-loader-meta">
-              <b>Welcome to The CodeVerse Hub</b>
-            </span>
-          </div>
-        ) : (
-          <div key={current.code} className="cvh-loader-word-wrap">
-            <span
-              className="cvh-loader-word"
-              lang={current.code.toLowerCase()}
-              dir={current.dir}
-            >
-              {current.text}
-            </span>
-            <span className="cvh-loader-meta">
-              <b>{current.lang}</b>
-              <i />
-              <span>{current.code}</span>
-              <i />
-              <span>
-                {pad(index + 1)} / {pad(GREETINGS.length)}
-              </span>
-            </span>
-          </div>
-        )}
+        <span className="cvh-loader-cmd">
+          <i>$</i> init open-source
+        </span>
       </div>
 
-      <footer className="cvh-loader-bottom">
-        <span className="cvh-loader-status" aria-hidden="true">
-          <i className="cvh-loader-dot" /> initializing experience
-        </span>
-        <div className="cvh-loader-progress" aria-hidden="true">
-          <span style={{ animationDuration: `${TOTAL_MS}ms` }} />
+      <div className="cvh-loader-center">
+        <div className="cvh-loader-word-wrap">
+          {isFinal ? (
+            <span className="cvh-loader-word is-final" lang="en">
+              Welcome.
+            </span>
+          ) : (
+            <span
+              key={`word-${active.language}`}
+              className="cvh-loader-word"
+              lang={active.lang}
+              dir={active.lang === "ar" ? "rtl" : undefined}
+            >
+              {active.text}
+            </span>
+          )}
+          <span
+            className="cvh-loader-meta"
+            key={`meta-${isFinal ? "final" : active.language}`}
+          >
+            <b>{isFinal ? "The CodeVerse Hub" : active.language}</b>
+            <i aria-hidden="true" />
+            <span>
+              {isFinal
+                ? "Building opensource softwares"
+                : `${String(index + 1).padStart(2, "0")} / ${String(GREETINGS.length).padStart(2, "0")}`}
+            </span>
+          </span>
         </div>
+      </div>
+
+      <div className="cvh-loader-bottom">
+        <span className="cvh-loader-status">
+          <span className="cvh-loader-dot" aria-hidden="true" />
+          <span>{isFinal ? "Ready" : "Greeting contributors"}</span>
+        </span>
+
+        <div className="cvh-loader-progress" aria-hidden="true">
+          <span style={{ animationDuration: `${totalDurationMs}ms` }} />
+        </div>
+
         <button
           type="button"
           className="cvh-loader-skip"
-          onClick={(event) => {
-            event.stopPropagation();
-            skip();
-          }}
+          onClick={skip}
+          aria-label="Skip intro"
         >
-          skip <kbd>esc</kbd>
+          <span>Skip</span>
+          <kbd>ESC</kbd>
         </button>
-      </footer>
+      </div>
     </div>
   );
 }

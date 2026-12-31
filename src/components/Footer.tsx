@@ -28,10 +28,6 @@ const categories: LinkCategory[] = [
       { name: "Changelog", href: "/changelog" },
       { name: "Open-source Stats", href: "/stats" },
       { name: "Join Discord", href: LINKS.DISCORD, external: true },
-      { name: "Community Guidelines", href: "/pages/code-of-conduct" },
-      { name: "Rules", href: "/pages/rules" },
-      { name: "Staff Roles", href: "/pages/staff-roles" },
-      { name: "Hall of Fame", href: "/pages/hall-of-fame" },
     ],
   },
   {
@@ -199,7 +195,7 @@ export default function Footer() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-[4px] border border-transparent text-text-muted hover:text-[#93c5fd] hover:border-[#93c5fd]/30 hover:bg-[rgba(59,130,246,0.08)] transition-all duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-[4px] border border-transparent text-text-muted hover:text-[#34d399] hover:border-[#10b981]/40 hover:bg-[rgba(16,185,129,0.09)] transition-all duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
                   aria-label={link.name}
                   title={link.name}
                 >
