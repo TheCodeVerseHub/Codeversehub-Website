@@ -10,7 +10,7 @@ type Listener = (enabled: boolean) => void;
 class DevSoundEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
-  private enabled = false;
+  private enabled = true;
   private initialized = false;
   private lastHoverAt = 0;
   private lastTickAt = 0;
@@ -45,7 +45,7 @@ class DevSoundEngine {
     this.ctx = ctx;
 
     const masterGain = ctx.createGain();
-    masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    masterGain.gain.setValueAtTime(this.enabled && !document.hidden ? 0.4 : 0.0001, ctx.currentTime);
     masterGain.connect(ctx.destination);
     this.masterGain = masterGain;
 
@@ -70,16 +70,21 @@ class DevSoundEngine {
     return this.enabled;
   }
 
-  async enable() {
+  async start() {
     this.init();
-    if (!this.ctx || !this.masterGain) return;
+    if (!this.ctx) return false;
     if (this.ctx.state === "suspended") {
       try {
         await this.ctx.resume();
       } catch {
-        return;
+        return false;
       }
     }
+    return true;
+  }
+
+  async enable() {
+    if (!(await this.start()) || !this.ctx || !this.masterGain) return;
     const now = this.ctx.currentTime;
     this.enabled = true;
     this.masterGain.gain.cancelScheduledValues(now);
@@ -135,7 +140,7 @@ class DevSoundEngine {
 
   /** Ultra-soft hover snap for interactive controls. */
   playHover() {
-    if (!this.enabled || !this.ctx || !this.masterGain) return;
+    if (!this.enabled || this.ctx?.state !== "running" || !this.masterGain) return;
     const nowMs = performance.now();
     if (nowMs - this.lastHoverAt < 95) return;
     this.lastHoverAt = nowMs;
@@ -183,17 +188,7 @@ class DevSoundEngine {
    * - toDark = true  (switching lights OFF): deeper downward clack
    */
   async playThemeSwitch(toDark: boolean) {
-    if (typeof window === "undefined") return;
-    this.init();
-    if (!this.ctx) return;
-
-    if (this.ctx.state === "suspended") {
-      try {
-        await this.ctx.resume();
-      } catch {
-        return;
-      }
-    }
+    if (!(await this.start()) || !this.ctx) return;
 
     const ctx = this.ctx;
     const now = ctx.currentTime;

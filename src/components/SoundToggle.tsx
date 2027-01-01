@@ -5,7 +5,7 @@ import { Volume2, VolumeX } from "lucide-react";
 import { soundEngine } from "@/lib/sound-engine";
 
 export default function SoundToggle({ variant = "icon" }: { variant?: "icon" | "inline" }) {
-  const [enabled, setEnabled] = useState(false);
+  const [enabled, setEnabled] = useState(() => soundEngine.isEnabled());
 
   useEffect(() => {
     return soundEngine.subscribe(setEnabled);

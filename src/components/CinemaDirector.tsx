@@ -68,6 +68,7 @@ export default function CinemaDirector() {
       if (e.target instanceof Element && e.target.closest(".cvh-theme-toggle")) {
         return;
       }
+      if (e.isTrusted && soundEngine.isEnabled()) void soundEngine.start();
       if (isInteractive(e.target)) soundEngine.playClick();
     };
 

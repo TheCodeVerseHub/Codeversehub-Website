@@ -199,6 +199,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="dark"
       suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${geist.variable} ${jetbrainsMono.variable} ${geistPixel.variable}`}
     >
