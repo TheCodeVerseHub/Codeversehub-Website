@@ -2,7 +2,7 @@
 
 /**
  * Tactile Web Audio API sound engine tailored for an open-source developer studio.
- * Synthesizes clicks, hover snaps, theme switch sounds, and sound toggle chimes.
+ * Synthesizes clicks, hover snaps, and sound toggle chimes.
  */
 
 type Listener = (enabled: boolean) => void;
@@ -223,44 +223,6 @@ class DevSoundEngine {
       tone.start(start);
       tone.stop(end);
     }
-  }
-
-  /**
-   * Mechanical feedback for the theme control, audible during mute.
-   * Switching off plays a deeper clack, and switching on plays a brighter snap.
-   */
-  async playSwitch(toOff: boolean) {
-    if (!(await this.start()) || !this.ctx) return;
-
-    const ctx = this.ctx;
-    const { sampleRate } = ctx;
-    const buffer = ctx.createBuffer(1, Math.ceil(sampleRate * 0.05), sampleRate);
-    const samples = buffer.getChannelData(0);
-    const bodyFrequency = toOff ? 390 : 620;
-    const snapFrequency = toOff ? 1350 : 2050;
-    const bodyDecay = toOff ? 0.007 : 0.0045;
-
-    // The rocker snaps over, then rebounds lightly against its stop.
-    const impacts = [
-      { delay: 0, level: 0.36 },
-      { delay: toOff ? 0.011 : 0.006, level: toOff ? 0.1 : 0.07 },
-    ];
-    for (const { delay, level } of impacts) {
-      const firstSample = Math.round(delay * sampleRate);
-      for (let i = firstSample; i < samples.length; i++) {
-        const time = (i - firstSample) / sampleRate;
-        const attack = Math.min(1, time / 0.0004);
-        const contact = (Math.random() * 2 - 1) * Math.exp(-time / 0.0012);
-        const snap = Math.sin(2 * Math.PI * snapFrequency * time) * Math.exp(-time / 0.0026);
-        const body = Math.sin(2 * Math.PI * bodyFrequency * time) * Math.exp(-time / bodyDecay);
-        samples[i] += level * attack * (0.45 * contact + 0.4 * snap + 0.45 * body);
-      }
-    }
-
-    const rocker = ctx.createBufferSource();
-    rocker.buffer = buffer;
-    rocker.connect(ctx.destination);
-    rocker.start();
   }
 }
 
