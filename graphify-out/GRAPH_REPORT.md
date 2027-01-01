@@ -1,7 +1,7 @@
 # Graph Report - site  (2027-01-01)
 
 ## Corpus Check
-- 164 files · ~102,456 words
+- 164 files · ~102,398 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 20 file(s) not represented in the graph (top: .ttf 12, (none) 3, .woff2 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `edc17fb3`
+- Built from commit: `ed157792`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -91,8 +91,6 @@
 10. `category()` - 18 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Home()` --calls--> `Hero()`  [EXTRACTED]
-  src/app/page.tsx → src/components/home/Hero.tsx
 - `ResourceCardProps` --references--> `Resource`  [EXTRACTED]
   src/app/resources/page.tsx → src/lib/resources/types.ts
 - `SearchItem` --references--> `Resource`  [EXTRACTED]
@@ -101,6 +99,8 @@
   src/components/home/CommunityStats.tsx → src/lib/community.ts
 - `AnalysisInput` --references--> `GitHubProfile`  [EXTRACTED]
   src/lib/application-analysis.ts → src/lib/github-profile.ts
+- `ResourcesPage()` --calls--> `Footer()`  [EXTRACTED]
+  src/app/resources/page.tsx → src/components/Footer.tsx
 
 ## Import Cycles
 - None detected.
@@ -346,15 +346,15 @@ Nodes (53): AboutPage(), journey, metadata, philosophy, revalidate, BanAppealPag
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `next` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `join-organization/route.ts`, `github.ts`, `FeaturedProjects.tsx`, `appeal-storage.ts`, `package.json`, `app/page.tsx`, `BanAppealForm.tsx`, `dependencies`, `app/layout.tsx`, `partnership/page.tsx`, `lucide-react`, `Testimonials.tsx`, `ShinyText.tsx`, `case-studies/index.ts`, `GitHubActivity.tsx`, `Navbar`?**
-  _High betweenness centrality (0.148) - this node is a cross-community bridge._
+  _High betweenness centrality (0.139) - this node is a cross-community bridge._
 - **Should `resources/page.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.09175920514319112 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `lucide-react` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `FeaturedProjects.tsx`, `package.json`, `app/page.tsx`, `BanAppealForm.tsx`, `theme.ts`, `dependencies`, `app/layout.tsx`, `Testimonials.tsx`, `ShinyText.tsx`, `DotGrid.tsx`, `case-studies/index.ts`, `next`, `GitHubActivity.tsx`, `world-map-data.ts`, `Navbar`?**
-  _High betweenness centrality (0.055) - this node is a cross-community bridge._
+- **Why does `lucide-react` connect `lucide-react` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `github.ts`, `FeaturedProjects.tsx`, `package.json`, `app/page.tsx`, `BanAppealForm.tsx`, `dependencies`, `partnership/page.tsx`, `Testimonials.tsx`, `ShinyText.tsx`, `case-studies/index.ts`, `next`, `GitHubActivity.tsx`, `world-map-data.ts`, `Navbar`?**
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
 - **Should `JoinOrganizationForm.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
-- **Why does `lucide-react` connect `lucide-react` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `github.ts`, `FeaturedProjects.tsx`, `package.json`, `app/page.tsx`, `BanAppealForm.tsx`, `dependencies`, `partnership/page.tsx`, `Testimonials.tsx`, `ShinyText.tsx`, `case-studies/index.ts`, `next`, `GitHubActivity.tsx`, `world-map-data.ts`, `Navbar`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
+- **Why does `react` connect `lucide-react` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `FeaturedProjects.tsx`, `package.json`, `app/page.tsx`, `BanAppealForm.tsx`, `theme.ts`, `dependencies`, `app/layout.tsx`, `Testimonials.tsx`, `ShinyText.tsx`, `DotGrid.tsx`, `case-studies/index.ts`, `next`, `GitHubActivity.tsx`, `world-map-data.ts`, `Navbar`?**
+  _High betweenness centrality (0.044) - this node is a cross-community bridge._
 - **Should `join-organization/route.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.054414414414414414 - nodes in this community are weakly interconnected._
 - **Should `with` be split into smaller, more focused modules?**

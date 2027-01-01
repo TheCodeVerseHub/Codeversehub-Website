@@ -233,64 +233,34 @@ class DevSoundEngine {
     if (!(await this.start()) || !this.ctx) return;
 
     const ctx = this.ctx;
-    const now = ctx.currentTime;
-    const out = ctx.destination;
+    const { sampleRate } = ctx;
+    const buffer = ctx.createBuffer(1, Math.ceil(sampleRate * 0.05), sampleRate);
+    const samples = buffer.getChannelData(0);
+    const bodyFrequency = toOff ? 390 : 620;
+    const snapFrequency = toOff ? 1350 : 2050;
+    const bodyDecay = toOff ? 0.007 : 0.0045;
 
-    // 1. Subtle pre-contact spring tick
-    const preLen = Math.floor(ctx.sampleRate * 0.01);
-    const preBuf = ctx.createBuffer(1, preLen, ctx.sampleRate);
-    const preData = preBuf.getChannelData(0);
-    for (let i = 0; i < preLen; i++) {
-      preData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (preLen * 0.25));
+    // The rocker snaps over, then rebounds lightly against its stop.
+    const impacts = [
+      { delay: 0, level: 0.36 },
+      { delay: toOff ? 0.011 : 0.006, level: toOff ? 0.1 : 0.07 },
+    ];
+    for (const { delay, level } of impacts) {
+      const firstSample = Math.round(delay * sampleRate);
+      for (let i = firstSample; i < samples.length; i++) {
+        const time = (i - firstSample) / sampleRate;
+        const attack = Math.min(1, time / 0.0004);
+        const contact = (Math.random() * 2 - 1) * Math.exp(-time / 0.0012);
+        const snap = Math.sin(2 * Math.PI * snapFrequency * time) * Math.exp(-time / 0.0026);
+        const body = Math.sin(2 * Math.PI * bodyFrequency * time) * Math.exp(-time / bodyDecay);
+        samples[i] += level * attack * (0.45 * contact + 0.4 * snap + 0.45 * body);
+      }
     }
-    const preSrc = ctx.createBufferSource();
-    preSrc.buffer = preBuf;
-    const preFilter = ctx.createBiquadFilter();
-    preFilter.type = "highpass";
-    preFilter.frequency.setValueAtTime(toOff ? 1600 : 2400, now);
-    const preGain = ctx.createGain();
-    preGain.gain.setValueAtTime(0.08, now);
-    preGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.012);
-    preSrc.connect(preFilter);
-    preFilter.connect(preGain);
-    preGain.connect(out);
-    preSrc.start(now);
 
-    // 2. Main mechanical rocker snap (~15ms later)
-    const snapAt = now + (toOff ? 0.016 : 0.014);
-    const snapLen = Math.floor(ctx.sampleRate * 0.032);
-    const snapBuf = ctx.createBuffer(1, snapLen, ctx.sampleRate);
-    const snapData = snapBuf.getChannelData(0);
-    for (let i = 0; i < snapLen; i++) {
-      snapData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (snapLen * 0.18));
-    }
-    const snapSrc = ctx.createBufferSource();
-    snapSrc.buffer = snapBuf;
-    const snapFilter = ctx.createBiquadFilter();
-    snapFilter.type = "bandpass";
-    snapFilter.frequency.setValueAtTime(toOff ? 1250 : 2550, snapAt);
-    snapFilter.Q.value = 1.6;
-    const snapGain = ctx.createGain();
-    snapGain.gain.setValueAtTime(toOff ? 0.26 : 0.24, snapAt);
-    snapGain.gain.exponentialRampToValueAtTime(0.0001, snapAt + 0.035);
-    snapSrc.connect(snapFilter);
-    snapFilter.connect(snapGain);
-    snapGain.connect(out);
-    snapSrc.start(snapAt);
-
-    // 3. Resonant switch body thump (upward for ON, downward for OFF)
-    const body = ctx.createOscillator();
-    const bodyGain = ctx.createGain();
-    body.type = "triangle";
-    body.frequency.setValueAtTime(toOff ? 240 : 260, snapAt);
-    body.frequency.exponentialRampToValueAtTime(toOff ? 88 : 440, snapAt + 0.048);
-    bodyGain.gain.setValueAtTime(0.0001, snapAt);
-    bodyGain.gain.exponentialRampToValueAtTime(toOff ? 0.2 : 0.13, snapAt + 0.004);
-    bodyGain.gain.exponentialRampToValueAtTime(0.0001, snapAt + 0.06);
-    body.connect(bodyGain);
-    bodyGain.connect(out);
-    body.start(snapAt);
-    body.stop(snapAt + 0.068);
+    const rocker = ctx.createBufferSource();
+    rocker.buffer = buffer;
+    rocker.connect(ctx.destination);
+    rocker.start();
   }
 }
 
