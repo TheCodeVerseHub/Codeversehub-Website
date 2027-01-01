@@ -175,7 +175,6 @@ export default function Hero() {
           <Link
             className="cvh-btn-primary"
             href="/projects"
-            onClick={() => soundEngine.playClick()}
             onMouseEnter={() => soundEngine.playHover()}
           >
             <span>Explore repositories</span>
@@ -186,7 +185,6 @@ export default function Hero() {
             href={LINKS.DISCORD}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => soundEngine.playClick()}
             onMouseEnter={() => soundEngine.playHover()}
           >
             Join the Discord
@@ -271,7 +269,6 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="cvh-wb-link shrink-0"
-                onClick={() => soundEngine.playClick()}
               >
                 View PR
                 <ArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -299,7 +296,6 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               className="cvh-repo-tile"
-              onClick={() => soundEngine.playClick()}
               onMouseEnter={() => soundEngine.playHover()}
             >
               <div className="cvh-repo-tile-top">
@@ -340,7 +336,6 @@ export default function Hero() {
         <a
           href="#stats"
           className="cvh-hero-scroll"
-          onClick={() => soundEngine.playClick()}
           onMouseEnter={() => soundEngine.playHover()}
         >
           <span>Scroll</span>

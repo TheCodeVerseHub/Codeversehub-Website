@@ -162,25 +162,43 @@ class DevSoundEngine {
     osc.stop(now + 0.045);
   }
 
-  /** Tactile switch click (low body thock + crisp top click). */
+  /** Short mechanical snap with a soft, damped body. */
   playClick() {
     if (!this.enabled || !this.ctx || !this.masterGain) return;
-    const now = this.ctx.currentTime;
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
 
-    const body = this.ctx.createOscillator();
-    const bodyGain = this.ctx.createGain();
-    body.type = "triangle";
-    body.frequency.setValueAtTime(220, now);
-    body.frequency.exponentialRampToValueAtTime(88, now + 0.048);
+    const snapBuffer = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.012), ctx.sampleRate);
+    const samples = snapBuffer.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) {
+      samples[i] = (Math.random() * 2 - 1) * Math.exp(-6 * i / samples.length);
+    }
+
+    const snap = ctx.createBufferSource();
+    snap.buffer = snapBuffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(2400, now);
+    const snapGain = ctx.createGain();
+    snapGain.gain.setValueAtTime(0.22, now);
+    snap.connect(filter);
+    filter.connect(snapGain);
+    snapGain.connect(this.masterGain);
+    snap.start(now);
+
+    const body = ctx.createOscillator();
+    const bodyGain = ctx.createGain();
+    const end = now + 0.032;
+    body.type = "sine";
+    body.frequency.setValueAtTime(380, now);
+    body.frequency.exponentialRampToValueAtTime(260, end);
     bodyGain.gain.setValueAtTime(0.0001, now);
-    bodyGain.gain.exponentialRampToValueAtTime(0.22, now + 0.004);
-    bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+    bodyGain.gain.exponentialRampToValueAtTime(0.11, now + 0.002);
+    bodyGain.gain.exponentialRampToValueAtTime(0.0001, end);
     body.connect(bodyGain);
     bodyGain.connect(this.masterGain);
     body.start(now);
-    body.stop(now + 0.07);
-
-    this.playTick(1.2);
+    body.stop(end);
   }
 
   private async playToggleChime(enabled: boolean) {
