@@ -1,17 +1,17 @@
 # Graph Report - site  (2027-01-01)
 
 ## Corpus Check
-- 164 files · ~102,213 words
+- 164 files · ~102,466 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 20 file(s) not represented in the graph (top: .ttf 12, (none) 3, .woff2 2)
 
 ## Summary
 - 1177 nodes · 2109 edges · 70 communities (67 shown, 3 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 5 edges (avg confidence: 0.78)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 5 edges (avg confidence: 0.79)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `307aa0af`
+- Built from commit: `8973403a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -97,19 +97,19 @@
 7. `POST()` - 22 edges
 8. `LINKS` - 22 edges
 9. `getRepos()` - 19 edges
-10. `subcategory()` - 18 edges
+10. `category()` - 18 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `AboutPage()` --calls--> `Footer()`  [EXTRACTED]
   src/app/about/page.tsx → src/components/Footer.tsx
-- `AboutPage()` --calls--> `Navbar()`  [EXTRACTED]
-  src/app/about/page.tsx → src/components/Navbar.tsx
-- `AboutPage()` --calls--> `getRepos()`  [EXTRACTED]
-  src/app/about/page.tsx → src/lib/github.ts
-- `GET()` --calls--> `getOrgContributors()`  [EXTRACTED]
-  src/app/api/github/contributors/route.ts → src/lib/github.ts
-- `GET()` --calls--> `getAllContentPages()`  [EXTRACTED]
-  src/app/api/search/route.ts → src/lib/content-pages.ts
+- `CaseStudiesIndex()` --calls--> `Footer()`  [EXTRACTED]
+  src/app/case-studies/page.tsx → src/components/Footer.tsx
+- `CaseStudyPage()` --calls--> `Footer()`  [EXTRACTED]
+  src/app/case-studies/[slug]/page.tsx → src/components/Footer.tsx
+- `ChangelogPage()` --calls--> `Footer()`  [EXTRACTED]
+  src/app/changelog/page.tsx → src/components/Footer.tsx
+- `EventsPage()` --calls--> `Footer()`  [EXTRACTED]
+  src/app/events/page.tsx → src/components/Footer.tsx
 
 ## Import Cycles
 - None detected.
@@ -391,15 +391,15 @@ Nodes (10): react, metadata, CommunityPillars(), features, CommunityStats(), sta
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `next` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `join-organization/route.ts`, `github.ts`, `projects/page.tsx`, `appeal-storage.ts`, `package.json`, `app/page.tsx`, `BanAppealForm.tsx`, `Footer.tsx`, `dependencies`, `app/layout.tsx`, `about/page.tsx`, `Testimonials.tsx`, `ShinyText`, `constants.ts`, `events/page.tsx`, `FeaturedProjects.tsx`, `react`, `changelog/page.tsx`, `GitHubActivity.tsx`, `Navbar`, `team/page.tsx`, `Footer.tsx`, `Navbar`, `react`?**
-  _High betweenness centrality (0.143) - this node is a cross-community bridge._
+  _High betweenness centrality (0.140) - this node is a cross-community bridge._
 - **Should `resources/page.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.09376890502117362 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `react` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `projects/page.tsx`, `package.json`, `app/page.tsx`, `BanAppealForm.tsx`, `Footer.tsx`, `dependencies`, `app/layout.tsx`, `next`, `Testimonials.tsx`, `ShinyText`, `DotGrid.tsx`, `FeaturedProjects.tsx`, `react`, `changelog/page.tsx`, `GitHubActivity.tsx`, `Navbar`, `theme.ts`, `world-map-data.ts`, `Footer.tsx`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
+- **Why does `lucide-react` connect `next` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `github.ts`, `projects/page.tsx`, `package.json`, `app/page.tsx`, `BanAppealForm.tsx`, `Footer.tsx`, `dependencies`, `about/page.tsx`, `Testimonials.tsx`, `ShinyText`, `constants.ts`, `events/page.tsx`, `FeaturedProjects.tsx`, `react`, `changelog/page.tsx`, `GitHubActivity.tsx`, `Navbar`, `team/page.tsx`, `world-map-data.ts`, `Footer.tsx`, `Navbar`, `react`?**
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
 - **Should `JoinOrganizationForm.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
-- **Why does `lucide-react` connect `next` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `github.ts`, `projects/page.tsx`, `package.json`, `app/page.tsx`, `BanAppealForm.tsx`, `Footer.tsx`, `dependencies`, `about/page.tsx`, `Testimonials.tsx`, `ShinyText`, `constants.ts`, `events/page.tsx`, `FeaturedProjects.tsx`, `react`, `changelog/page.tsx`, `GitHubActivity.tsx`, `Navbar`, `team/page.tsx`, `world-map-data.ts`, `Footer.tsx`, `Navbar`, `react`?**
-  _High betweenness centrality (0.034) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `resources/page.tsx`, `JoinOrganizationForm.tsx`, `projects/page.tsx`, `package.json`, `app/page.tsx`, `BanAppealForm.tsx`, `Footer.tsx`, `dependencies`, `app/layout.tsx`, `next`, `Testimonials.tsx`, `ShinyText`, `DotGrid.tsx`, `FeaturedProjects.tsx`, `react`, `changelog/page.tsx`, `GitHubActivity.tsx`, `Navbar`, `theme.ts`, `world-map-data.ts`, `Footer.tsx`?**
+  _High betweenness centrality (0.038) - this node is a cross-community bridge._
 - **Should `join-organization/route.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.054414414414414414 - nodes in this community are weakly interconnected._
 - **Should `with` be split into smaller, more focused modules?**

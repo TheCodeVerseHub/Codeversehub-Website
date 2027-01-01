@@ -105,11 +105,7 @@ const socialLinks: { name: string; href: string; icon: React.ReactNode }[] = [
   {
     name: "Fluxer",
     href: LINKS.FLUXER,
-    icon: (
-      <span className="font-mono text-xs font-bold tracking-tight leading-none">
-        {'{F}'}
-      </span>
-    ),
+    icon: <Image src="/assets/logos/fluxer.svg" alt="" width={16} height={16} unoptimized />,
   },
   {
     name: "Instagram",
