@@ -2,7 +2,7 @@
 
 /**
  * Tactile Web Audio API sound engine tailored for an open-source developer studio.
- * Synthesizes mechanical clicks, hover snaps, and theme switch sounds.
+ * Synthesizes clicks, hover snaps, theme switch sounds, and sound toggle chimes.
  */
 
 type Listener = (enabled: boolean) => void;
@@ -64,11 +64,11 @@ class DevSoundEngine {
   async toggle(): Promise<boolean> {
     if (this.enabled) {
       this.disable();
-      await this.playSwitch(true);
+      await this.playToggleChime(false);
       return false;
     }
     await this.enable();
-    if (this.enabled) await this.playSwitch(false);
+    if (this.enabled) await this.playToggleChime(true);
     return this.enabled;
   }
 
@@ -183,8 +183,32 @@ class DevSoundEngine {
     this.playTick(1.2);
   }
 
+  private async playToggleChime(enabled: boolean) {
+    if (!(await this.start()) || !this.ctx) return;
+
+    const ctx = this.ctx;
+    const notes = enabled ? [580, 870] : [870, 580];
+    const now = ctx.currentTime;
+
+    for (const [index, frequency] of notes.entries()) {
+      const start = now + index * 0.06;
+      const end = start + 0.17;
+      const tone = ctx.createOscillator();
+      const gain = ctx.createGain();
+      tone.type = "sine";
+      tone.frequency.setValueAtTime(frequency, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.08, start + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, end);
+      tone.connect(gain);
+      gain.connect(ctx.destination);
+      tone.start(start);
+      tone.stop(end);
+    }
+  }
+
   /**
-   * Mechanical feedback for the sound and theme controls, audible during mute.
+   * Mechanical feedback for the theme control, audible during mute.
    * Switching off plays a deeper clack, and switching on plays a brighter snap.
    */
   async playSwitch(toOff: boolean) {

@@ -3610,6 +3610,19 @@ html[data-theme="light"] [class*="hover:text-[#34d399]"]:hover {
     color: #065f46 !important;
 }
 
+.cvh-footer-socials a:hover {
+    color: #34d399;
+}
+
+html[data-theme="light"] .cvh-footer-socials a {
+    color: #000;
+    outline-color: currentColor;
+}
+
+html[data-theme="light"] .cvh-footer-socials img {
+    filter: brightness(0);
+}
+
 /* Placeholder text sits on a light field in day mode, so keep it readable. */
 html[data-theme="light"] input::placeholder,
 html[data-theme="light"] textarea::placeholder {

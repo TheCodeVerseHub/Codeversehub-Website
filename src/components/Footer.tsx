@@ -184,14 +184,14 @@ export default function Footer() {
             </p>
 
             {/* Social links inline with brand */}
-            <nav className="mt-5 flex items-center gap-2.5" aria-label="Social media links">
+            <nav className="cvh-footer-socials mt-5 flex items-center gap-2.5" aria-label="Social media links">
               {socialLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center w-8 h-8 rounded-[4px] border border-transparent text-text-muted hover:text-[#34d399] hover:border-[#10b981]/40 hover:bg-[rgba(16,185,129,0.09)] transition-all duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-[4px] border border-transparent text-text-muted hover:border-[#10b981]/40 hover:bg-[rgba(16,185,129,0.09)] transition-all duration-150 focus-visible:outline-1 focus-visible:outline-white focus-visible:outline-offset-2"
                   aria-label={link.name}
                   title={link.name}
                 >
