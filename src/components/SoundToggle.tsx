@@ -22,7 +22,7 @@ export default function SoundToggle({ variant = "icon" }: { variant?: "icon" | "
         onClick={handleToggle}
         className="cvh-sound-inline"
         aria-pressed={enabled}
-        aria-label={enabled ? "Mute ambient audio" : "Enable ambient audio"}
+        aria-label={enabled ? "Mute sound effects" : "Enable sound effects"}
       >
         {enabled ? (
           <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -40,7 +40,7 @@ export default function SoundToggle({ variant = "icon" }: { variant?: "icon" | "
       className={`cvh-icon-btn${enabled ? " is-audio-active" : ""}`}
       onClick={handleToggle}
       aria-pressed={enabled}
-      aria-label={enabled ? "Mute ambient audio" : "Enable ambient audio"}
+      aria-label={enabled ? "Mute sound effects" : "Enable sound effects"}
       title={enabled ? "Mute audio" : "Enable audio"}
     >
       {enabled ? (

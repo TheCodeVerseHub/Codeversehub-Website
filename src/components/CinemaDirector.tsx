@@ -7,7 +7,7 @@ import { soundEngine } from "@/lib/sound-engine";
 /**
  * Global site-wide motion & audio director.
  * - Renders the razor-thin event-horizon scroll progress beam along the top viewport edge.
- * - Drives scroll-reactive Web Audio filter acoustics & CSS scroll progress variable.
+ * - Updates the CSS scroll progress variable.
  * - Wires delegated subtle hover/click audio feedback across all buttons & links.
  * - Applies smooth 70mm optical scroll-reveal focus pulls to sections and cards site-wide.
  */
@@ -15,9 +15,8 @@ export default function CinemaDirector() {
   const progressBarRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
-  // Scroll progress bar + ambient hue var + scroll-reactive Web Audio
+  // Scroll progress bar and CSS variable
   useEffect(() => {
-    let lastY = window.scrollY;
     let rafId = 0;
 
     const update = () => {
@@ -28,8 +27,6 @@ export default function CinemaDirector() {
         document.documentElement.scrollHeight - window.innerHeight,
       );
       const progress = Math.max(0, Math.min(1, y / maxScroll));
-      const velocity = Math.min(1, Math.abs(y - lastY) / 140);
-      lastY = y;
 
       if (progressBarRef.current) {
         progressBarRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
@@ -38,7 +35,6 @@ export default function CinemaDirector() {
         "--cvh-scroll-p",
         progress.toFixed(4),
       );
-      soundEngine.updateScrollAcoustics(progress, velocity);
     };
 
     const onScroll = () => {

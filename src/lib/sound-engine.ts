@@ -11,8 +11,6 @@ type Listener = (enabled: boolean) => void;
 class DevSoundEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
-  private humGain: GainNode | null = null;
-  private humFilter: BiquadFilterNode | null = null;
   private enabled = false;
   private initialized = false;
   private lastHoverAt = 0;
@@ -53,39 +51,6 @@ class DevSoundEngine {
     masterGain.connect(ctx.destination);
     this.masterGain = masterGain;
 
-    // Very subtle low studio room-tone bed (warm, non-intrusive)
-    const humGain = ctx.createGain();
-    humGain.gain.setValueAtTime(0.0001, ctx.currentTime);
-
-    const humFilter = ctx.createBiquadFilter();
-    humFilter.type = "lowpass";
-    humFilter.frequency.setValueAtTime(160, ctx.currentTime);
-    humFilter.Q.value = 0.7;
-
-    humFilter.connect(humGain);
-    humGain.connect(masterGain);
-
-    const oscA = ctx.createOscillator();
-    oscA.type = "sine";
-    oscA.frequency.setValueAtTime(110, ctx.currentTime);
-    const oscAGain = ctx.createGain();
-    oscAGain.gain.value = 0.06;
-    oscA.connect(oscAGain);
-    oscAGain.connect(humFilter);
-    oscA.start();
-
-    const oscB = ctx.createOscillator();
-    oscB.type = "triangle";
-    oscB.frequency.setValueAtTime(164.81, ctx.currentTime);
-    const oscBGain = ctx.createGain();
-    oscBGain.gain.value = 0.028;
-    oscB.connect(oscBGain);
-    oscBGain.connect(humFilter);
-    oscB.start();
-
-    this.humGain = humGain;
-    this.humFilter = humFilter;
-
     document.addEventListener("visibilitychange", () => {
       if (!this.ctx || !this.masterGain) return;
       if (document.hidden && this.enabled) {
@@ -109,7 +74,7 @@ class DevSoundEngine {
 
   async enable() {
     this.init();
-    if (!this.ctx || !this.masterGain || !this.humGain) return;
+    if (!this.ctx || !this.masterGain) return;
     if (this.ctx.state === "suspended") {
       try {
         await this.ctx.resume();
@@ -121,32 +86,21 @@ class DevSoundEngine {
     this.enabled = true;
     this.masterGain.gain.cancelScheduledValues(now);
     this.masterGain.gain.setTargetAtTime(0.4, now, 0.16);
-    this.humGain.gain.cancelScheduledValues(now);
-    this.humGain.gain.setTargetAtTime(0.24, now, 0.5);
     this.playMergeChime();
     this.emit();
   }
 
   disable() {
-    if (!this.ctx || !this.masterGain || !this.humGain) {
+    if (!this.ctx || !this.masterGain) {
       this.enabled = false;
       this.emit();
       return;
     }
     const now = this.ctx.currentTime;
     this.enabled = false;
-    this.humGain.gain.cancelScheduledValues(now);
-    this.humGain.gain.setTargetAtTime(0.0001, now, 0.18);
     this.masterGain.gain.cancelScheduledValues(now);
     this.masterGain.gain.setTargetAtTime(0.0001, now, 0.2);
     this.emit();
-  }
-
-  /** Subtle low-pass response to scroll progress/velocity. */
-  updateScrollAcoustics(progress: number, velocity: number) {
-    if (!this.enabled || !this.ctx || !this.humFilter) return;
-    const cutoff = 130 + Math.max(0, Math.min(1, progress)) * 120 + Math.min(1, velocity) * 260;
-    this.humFilter.frequency.setTargetAtTime(cutoff, this.ctx.currentTime, 0.12);
   }
 
   /** Crisp tactile mechanical key-switch tap. */
@@ -270,7 +224,7 @@ class DevSoundEngine {
 
   /**
    * Physical rocker switch sound for light/dark theme toggling.
-   * Plays directly on the user click gesture even when ambient sound is muted.
+   * Plays directly on the user click gesture even when sound effects are muted.
    * - toDark = false (switching lights ON): brighter upward snap
    * - toDark = true  (switching lights OFF): deeper downward clack
    */
