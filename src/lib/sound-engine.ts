@@ -64,9 +64,11 @@ class DevSoundEngine {
   async toggle(): Promise<boolean> {
     if (this.enabled) {
       this.disable();
+      await this.playSwitch(true);
       return false;
     }
     await this.enable();
+    if (this.enabled) await this.playSwitch(false);
     return this.enabled;
   }
 
@@ -182,12 +184,10 @@ class DevSoundEngine {
   }
 
   /**
-   * Physical rocker switch sound for light/dark theme toggling.
-   * Plays directly on the user click gesture even when sound effects are muted.
-   * - toDark = false (switching lights ON): brighter upward snap
-   * - toDark = true  (switching lights OFF): deeper downward clack
+   * Mechanical feedback for the sound and theme controls, audible during mute.
+   * Switching off plays a deeper clack, and switching on plays a brighter snap.
    */
-  async playThemeSwitch(toDark: boolean) {
+  async playSwitch(toOff: boolean) {
     if (!(await this.start()) || !this.ctx) return;
 
     const ctx = this.ctx;
@@ -205,7 +205,7 @@ class DevSoundEngine {
     preSrc.buffer = preBuf;
     const preFilter = ctx.createBiquadFilter();
     preFilter.type = "highpass";
-    preFilter.frequency.setValueAtTime(toDark ? 1600 : 2400, now);
+    preFilter.frequency.setValueAtTime(toOff ? 1600 : 2400, now);
     const preGain = ctx.createGain();
     preGain.gain.setValueAtTime(0.08, now);
     preGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.012);
@@ -215,7 +215,7 @@ class DevSoundEngine {
     preSrc.start(now);
 
     // 2. Main mechanical rocker snap (~15ms later)
-    const snapAt = now + (toDark ? 0.016 : 0.014);
+    const snapAt = now + (toOff ? 0.016 : 0.014);
     const snapLen = Math.floor(ctx.sampleRate * 0.032);
     const snapBuf = ctx.createBuffer(1, snapLen, ctx.sampleRate);
     const snapData = snapBuf.getChannelData(0);
@@ -226,10 +226,10 @@ class DevSoundEngine {
     snapSrc.buffer = snapBuf;
     const snapFilter = ctx.createBiquadFilter();
     snapFilter.type = "bandpass";
-    snapFilter.frequency.setValueAtTime(toDark ? 1250 : 2550, snapAt);
+    snapFilter.frequency.setValueAtTime(toOff ? 1250 : 2550, snapAt);
     snapFilter.Q.value = 1.6;
     const snapGain = ctx.createGain();
-    snapGain.gain.setValueAtTime(toDark ? 0.26 : 0.24, snapAt);
+    snapGain.gain.setValueAtTime(toOff ? 0.26 : 0.24, snapAt);
     snapGain.gain.exponentialRampToValueAtTime(0.0001, snapAt + 0.035);
     snapSrc.connect(snapFilter);
     snapFilter.connect(snapGain);
@@ -240,10 +240,10 @@ class DevSoundEngine {
     const body = ctx.createOscillator();
     const bodyGain = ctx.createGain();
     body.type = "triangle";
-    body.frequency.setValueAtTime(toDark ? 240 : 260, snapAt);
-    body.frequency.exponentialRampToValueAtTime(toDark ? 88 : 440, snapAt + 0.048);
+    body.frequency.setValueAtTime(toOff ? 240 : 260, snapAt);
+    body.frequency.exponentialRampToValueAtTime(toOff ? 88 : 440, snapAt + 0.048);
     bodyGain.gain.setValueAtTime(0.0001, snapAt);
-    bodyGain.gain.exponentialRampToValueAtTime(toDark ? 0.2 : 0.13, snapAt + 0.004);
+    bodyGain.gain.exponentialRampToValueAtTime(toOff ? 0.2 : 0.13, snapAt + 0.004);
     bodyGain.gain.exponentialRampToValueAtTime(0.0001, snapAt + 0.06);
     body.connect(bodyGain);
     bodyGain.connect(out);

@@ -65,7 +65,7 @@ export default function CinemaDirector() {
     };
 
     const onClick = (e: MouseEvent) => {
-      if (e.target instanceof Element && e.target.closest(".cvh-theme-toggle")) {
+      if (e.target instanceof Element && e.target.closest(".cvh-theme-toggle, [data-sound-toggle]")) {
         return;
       }
       if (e.isTrusted && soundEngine.isEnabled()) void soundEngine.start();

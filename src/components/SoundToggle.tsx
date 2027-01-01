@@ -19,6 +19,7 @@ export default function SoundToggle({ variant = "icon" }: { variant?: "icon" | "
     return (
       <button
         type="button"
+        data-sound-toggle
         onClick={handleToggle}
         className="cvh-sound-inline"
         aria-pressed={enabled}
@@ -37,6 +38,7 @@ export default function SoundToggle({ variant = "icon" }: { variant?: "icon" | "
   return (
     <button
       type="button"
+      data-sound-toggle
       className={`cvh-icon-btn${enabled ? " is-audio-active" : ""}`}
       onClick={handleToggle}
       aria-pressed={enabled}
