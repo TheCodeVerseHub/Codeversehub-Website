@@ -2,8 +2,7 @@
 
 /**
  * Tactile Web Audio API sound engine tailored for an open-source developer studio.
- * Synthesizes crisp mechanical key switches, soft diff-expand snaps, subtle
- * chapter ticks, and a warm git-merge harmonic chime — zero external audio files.
+ * Synthesizes mechanical clicks, hover snaps, and theme switch sounds.
  */
 
 type Listener = (enabled: boolean) => void;
@@ -15,7 +14,6 @@ class DevSoundEngine {
   private initialized = false;
   private lastHoverAt = 0;
   private lastTickAt = 0;
-  private lastSwellAt = 0;
   private listeners = new Set<Listener>();
 
   subscribe(listener: Listener): () => void {
@@ -86,7 +84,6 @@ class DevSoundEngine {
     this.enabled = true;
     this.masterGain.gain.cancelScheduledValues(now);
     this.masterGain.gain.setTargetAtTime(0.4, now, 0.16);
-    this.playMergeChime();
     this.emit();
   }
 
@@ -177,49 +174,6 @@ class DevSoundEngine {
     body.stop(now + 0.07);
 
     this.playTick(1.2);
-  }
-
-  /** Clean two-note confirmation chime for merges / enabling audio / chapters. */
-  playMergeChime() {
-    if (!this.enabled || !this.ctx || !this.masterGain) return;
-    const now = this.ctx.currentTime;
-    const notes = [523.25, 659.25];
-    notes.forEach((freq, i) => {
-      if (!this.ctx || !this.masterGain) return;
-      const start = now + i * 0.065;
-      const osc = this.ctx.createOscillator();
-      const gain = this.ctx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, start);
-      gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(0.08, start + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.34);
-      osc.connect(gain);
-      gain.connect(this.masterGain);
-      osc.start(start);
-      osc.stop(start + 0.36);
-    });
-  }
-
-  /** Subtle harmonic pulse when entering a new engineering section band. */
-  playChapterSwell(noteFreq = 329.63) {
-    if (!this.enabled || !this.ctx || !this.masterGain) return;
-    const nowMs = performance.now();
-    if (nowMs - this.lastSwellAt < 900) return;
-    this.lastSwellAt = nowMs;
-
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(noteFreq, now);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.055, now + 0.03);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
-    osc.connect(gain);
-    gain.connect(this.masterGain);
-    osc.start(now);
-    osc.stop(now + 0.6);
   }
 
   /**

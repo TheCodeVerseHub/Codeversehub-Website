@@ -32,7 +32,6 @@ export default function Home() {
           title="Every pull request lands in public."
           caption="Fork, branch, open a PR, and iterate with maintainers directly in the repository history."
           variant="branches"
-          swellFreq={293.66}
         />
 
         <FeaturedProjects />
@@ -45,7 +44,6 @@ export default function Home() {
           title="Reviewed line by line before merge."
           caption="Constructive engineering feedback focused on clarity, performance, and maintainability—not gatekeeping."
           variant="review"
-          swellFreq={329.63}
         />
 
         <DiscordSection />
@@ -58,7 +56,6 @@ export default function Home() {
           title="Small fixes that compound over time."
           caption="Steady open-source contributions across Linux packages, bots, web apps, and developer tooling."
           variant="heatmap"
-          swellFreq={392.0}
         />
 
         <OpenSourceJourney />

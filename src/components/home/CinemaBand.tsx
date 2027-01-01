@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useInView } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { GitBranch, GitMerge, GitPullRequest, MessageSquareCode } from "lucide-react";
-import { soundEngine } from "@/lib/sound-engine";
 import type { WorkbenchSample } from "@/lib/github";
 import {
   fetchCommunitySnapshot,
@@ -15,7 +14,6 @@ interface CinemaBandProps {
   title: string;
   caption: string;
   variant: "branches" | "review" | "heatmap";
-  swellFreq?: number;
   id?: string;
 }
 
@@ -41,12 +39,9 @@ export default function CinemaBand({
   title,
   caption,
   variant,
-  swellFreq = 329.63,
   id,
 }: CinemaBandProps) {
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { amount: 0.3, once: false });
-  const prevInView = useRef(false);
 
   const [samples, setSamples] = useState<WorkbenchSample[] | null>(null);
   const [workbenchFailed, setWorkbenchFailed] = useState(false);
@@ -60,13 +55,6 @@ export default function CinemaBand({
 
   const highlightProgress = useTransform(scrollYProgress, [0.05, 0.55], [0, 1]);
   const copyY = useTransform(scrollYProgress, [0, 1], [16, -16]);
-
-  useEffect(() => {
-    if (inView && !prevInView.current) {
-      soundEngine.playChapterSwell(swellFreq);
-    }
-    prevInView.current = inView;
-  }, [inView, swellFreq]);
 
   useEffect(() => {
     let active = true;
